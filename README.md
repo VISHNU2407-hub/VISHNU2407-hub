@@ -10,36 +10,53 @@ I'm **P. Vishnu Vardhan Reddy**, a 3rd-year CSE (AI & ML) student at **G. Pulla 
 
 ### Flagship Project
 
-**BunkMate**
-Offline-first university attendance companion that separates theory and lab rules, calculates safe bunks, and builds to Android.
-- **Stack:** `React` · `TypeScript` · `Tailwind CSS` · `Capacitor` · `Firebase` · `Recharts` · `Vitest`
-- **Links:** [Code](https://github.com/VISHNU2407-hub/BunkMate) · [Demo](https://bunkmate-vks.vercel.app)
+<p align="center">
+  <a href="https://github.com/VISHNU2407-hub/BunkMate">
+    <img src="./assets/showcase-bunkmate.svg" alt="BunkMate — Offline-First Student Attendance Companion" width="100%" />
+  </a>
+</p>
+
+<p align="center">
+  <strong>BunkMate</strong> — <a href="https://github.com/VISHNU2407-hub/BunkMate">Code</a> · <a href="https://bunkmate-vks.vercel.app">Demo</a>
+</p>
 
 ---
 
 ### Selected Projects
 
-**AutoCorrect AI**
-Chrome MV3 extension for real-time spelling correction with an offline edit-distance dictionary and an optional Groq AI context pass.
-- **Stack:** `TypeScript` · `Chrome MV3` · `Shadow DOM` · `Groq AI`
-- **Links:** [Code](https://github.com/VISHNU2407-hub/spell-check-extension)
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://github.com/VISHNU2407-hub/spell-check-extension">
+        <img src="./assets/card-autocorrect.svg" alt="AutoCorrect AI — Chrome MV3 Spelling Extension" width="100%" />
+      </a>
+      <sub><a href="https://github.com/VISHNU2407-hub/spell-check-extension">Code</a></sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="https://github.com/VISHNU2407-hub/skrible">
+        <img src="./assets/card-skrible.svg" alt="Collaborative Scribble — Real-Time 2-Player Shared Canvas" width="100%" />
+      </a>
+      <sub><a href="https://github.com/VISHNU2407-hub/skrible">Code</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://github.com/VISHNU2407-hub/focus-player">
+        <img src="./assets/card-stillness.svg" alt="Stillness (focus-player) — Focus & Relax Audio Mixer" width="100%" />
+      </a>
+      <sub><a href="https://github.com/VISHNU2407-hub/focus-player">Code</a></sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="https://github.com/VISHNU2407-hub/yt-downloader">
+        <img src="./assets/card-yt.svg" alt="yt-downloader — Full-Stack Media Pipeline and Chrome Extension" width="100%" />
+      </a>
+      <sub><a href="https://github.com/VISHNU2407-hub/yt-downloader">Code</a></sub>
+    </td>
+  </tr>
+</table>
 
-**Collaborative Scribble**
-Real-time 2-player drawing web app where both players draw simultaneously on one shared HTML Canvas.
-- **Stack:** `React` · `JavaScript` · `HTML Canvas` · `Node.js` · `Express` · `Socket.IO`
-- **Links:** [Code](https://github.com/VISHNU2407-hub/skrible)
+### Other Projects
 
-**Stillness (`focus-player`)**
-Minimal, offline-first focus and relax audio mixer blending ambient sound, music, and brainwave entrainment.
-- **Stack:** `React` · `TypeScript` · `Vite`
-- **Links:** [Code](https://github.com/VISHNU2407-hub/focus-player)
-
-**yt-downloader**
-Local YouTube downloader pairing a web UI and Chrome extension with a Python media-processing backend.
-- **Stack:** `React` · `TypeScript` · `Tailwind CSS` · `Python` · `FastAPI` · `yt-dlp` · `FFmpeg`
-- **Links:** [Code](https://github.com/VISHNU2407-hub/yt-downloader)
-
-**Other Projects**
 - **Fake-Seed-Detector** — AI model to detect fake and genuine seeds. ([Code](https://github.com/VISHNU2407-hub/Fake-Seed-Detector))
 - **GenQr** — QR code generator and manager supporting URL, WiFi, vCard, batch creation, and usage stats (`React`, `TypeScript`, `Tailwind CSS`, `Firebase`). ([Code](https://github.com/VISHNU2407-hub/GenQr) · [Demo](https://genqr-vks.vercel.app/))
 - **cn-roadmap** — 4-week Computer Networks study tracker with 28 daily lessons and progress sync (`React`, `TypeScript`, `Firebase`). ([Code](https://github.com/VISHNU2407-hub/cn-roadmap) · [Demo](https://cn-vks.vercel.app))
@@ -54,9 +71,8 @@ Local YouTube downloader pairing a web UI and Chrome extension with a Python med
 
 ### Tech Stack
 
-- **Frontend:** TypeScript, JavaScript, React, Vite, Tailwind CSS, HTML Canvas
-- **Mobile & Extensions:** Capacitor (Android), Dart, Flutter, Chrome Extensions (MV3)
-- **Backend & Databases:** Python, FastAPI, Node.js, Express, Socket.IO, Firebase (Auth & Firestore)
-- **Tools & Testing:** Groq AI, yt-dlp, FFmpeg, Recharts, Vitest
+<p align="center">
+  <img src="./assets/stack-matrix.svg" alt="Technology Ecosystem" width="100%" />
+</p>
 
 [All repositories](https://github.com/VISHNU2407-hub?tab=repositories)
