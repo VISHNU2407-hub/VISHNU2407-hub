@@ -1,32 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 584 220" width="100%" height="100%" role="img" aria-label="Collaborative Scribble — Real-Time 2-Player Canvas">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 584 250" width="100%" height="100%" role="img" aria-label="Collaborative Scribble — Real-time 2-player HTML Canvas app">
   <defs>
-    <path id="sP1" d="M 44 146 C 92 118, 138 162, 198 132 C 232 116, 260 150, 296 136"/>
-    <path id="sP2" d="M 326 148 C 368 118, 408 158, 458 128 C 488 114, 512 142, 536 132"/>
+    <pattern id="g2" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#111927" stroke-width="0.7"/>
+    </pattern>
+    <path id="cP1" d="M 46 168 C 96 138, 142 182, 202 152 C 236 136, 266 170, 300 156"/>
+    <path id="cP2" d="M 332 168 C 372 138, 412 178, 462 148 C 492 134, 514 162, 536 152"/>
   </defs>
-  <rect width="584" height="220" rx="16" fill="#0D1117" stroke="#30363D" stroke-width="1.2"/>
+  <rect width="584" height="250" rx="12" fill="#05080D"/>
+  <rect width="584" height="250" rx="12" fill="url(#g2)"/>
+  <rect x="1" y="1" width="582" height="248" rx="11" fill="none" stroke="#1E2D3D" stroke-width="1.2"/>
 
-  <text x="24" y="34" fill="#D29922" font-family="ui-monospace, monospace" font-size="10.5" letter-spacing="0.8">WEBSOCKETS · SHARED CANVAS</text>
-  <text x="560" y="34" text-anchor="end" fill="#8B949E" font-family="ui-monospace, monospace" font-size="12">↗</text>
+  <text x="24" y="34" fill="#10B981" font-family="ui-monospace, monospace" font-size="12" font-weight="700">WEBSOCKETS // HTML_CANVAS</text>
+  <text x="560" y="34" text-anchor="end" fill="#64748B" font-family="ui-monospace, monospace" font-size="13">[02]</text>
 
-  <text x="24" y="66" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="23" font-weight="700">Collaborative Scribble</text>
-  <text x="24" y="92" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5">Simultaneous 2-player drawing on one shared HTML Canvas</text>
+  <text x="24" y="72" fill="#F1F5F9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="25" font-weight="800">Collaborative Scribble</text>
+  <text x="24" y="102" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5">Two players draw simultaneously on one shared HTML Canvas.</text>
 
-  <rect x="24" y="110" width="536" height="54" rx="10" fill="#161B22" stroke="#30363D"/>
-  <use href="#sP1" fill="none" stroke="#58A6FF" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="270" stroke-dashoffset="270">
-    <animate attributeName="stroke-dashoffset" values="270;0;0;270" dur="4s" repeatCount="indefinite"/>
+  <!-- Live Two-Cursor Drawing Canvas -->
+  <rect x="24" y="122" width="536" height="68" rx="8" fill="#080D14" stroke="#1E2D3D"/>
+  <text x="42" y="142" fill="#64748B" font-family="ui-monospace, monospace" font-size="11">SOCKET.IO_ROOM // 2 CURSORS SYNCED</text>
+
+  <use href="#cP1" fill="none" stroke="#00E5FF" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="280" stroke-dashoffset="140">
+    <animate attributeName="stroke-dashoffset" values="280;0;0;280" dur="5.5s" begin="-1.8s" repeatCount="indefinite"/>
   </use>
-  <use href="#sP2" fill="none" stroke="#D29922" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="230" stroke-dashoffset="230">
-    <animate attributeName="stroke-dashoffset" values="230;0;0;230" dur="4s" repeatCount="indefinite" begin="0.4s"/>
+  <use href="#cP2" fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="240" stroke-dashoffset="100">
+    <animate attributeName="stroke-dashoffset" values="240;0;0;240" dur="5.5s" begin="-1.2s" repeatCount="indefinite"/>
   </use>
 
   <g>
-    <circle r="4" fill="#58A6FF"/>
-    <animateMotion dur="4s" repeatCount="indefinite"><mpath href="#sP1"/></animateMotion>
+    <circle r="4.5" fill="#00E5FF"/>
+    <rect x="8" y="-14" width="24" height="15" rx="3" fill="#05080D" stroke="#00E5FF"/>
+    <text x="20" y="-3" text-anchor="middle" fill="#00E5FF" font-family="ui-monospace, monospace" font-size="9.5">P1</text>
+    <animateMotion dur="5.5s" begin="-1.8s" repeatCount="indefinite"><mpath href="#cP1"/></animateMotion>
   </g>
   <g>
-    <circle r="4" fill="#D29922"/>
-    <animateMotion dur="4s" repeatCount="indefinite" begin="0.4s"><mpath href="#sP2"/></animateMotion>
+    <circle r="4.5" fill="#10B981"/>
+    <rect x="-32" y="-14" width="24" height="15" rx="3" fill="#05080D" stroke="#10B981"/>
+    <text x="-20" y="-3" text-anchor="middle" fill="#10B981" font-family="ui-monospace, monospace" font-size="9.5">P2</text>
+    <animateMotion dur="5.5s" begin="-1.2s" repeatCount="indefinite"><mpath href="#cP2"/></animateMotion>
   </g>
 
-  <text x="24" y="194" fill="#8B949E" font-family="ui-monospace, monospace" font-size="11.5">React 18 · HTML Canvas · Socket.IO · Node.js</text>
+  <text x="24" y="222" fill="#00E5FF" font-family="ui-monospace, monospace" font-size="12.5">React · JavaScript · HTML Canvas · Node.js · Socket.IO</text>
 </svg>

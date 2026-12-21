@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="100%" height="100%" role="img" aria-label="Share of code by bytes across own public repositories">
+  <defs>
+    <clipPath id="barClip"><rect x="32" y="92" width="1136" height="34" rx="6"/></clipPath>
+  </defs>
+  <rect width="1200" height="220" rx="12" fill="#05080D" stroke="#1E2D3D" stroke-width="1.2"/>
+
+  <text x="32" y="38" fill="#00E5FF" font-family="ui-monospace, monospace" font-size="13" font-weight="700">04 // CODE_SHARE_BY_BYTES (NOT SKILL LEVEL)</text>
+  <text x="1168" y="38" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="12.5">Sampled 45/71 non-fork public repos · Excludes forks &amp; vendored files</text>
+
+  <text x="32" y="72" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15">Share of source code bytes across own public repositories</text>
+
+  <g clip-path="url(#barClip)">
+  <rect x="32.0" y="92" width="263.0" height="34" fill="#22D3EE"/>
+  <rect x="295.0" y="92" width="236.6" height="34" fill="#00E5FF"/>
+  <rect x="531.5" y="92" width="225.4" height="34" fill="#FACC15"/>
+  <rect x="757.0" y="92" width="160.9" height="34" fill="#38BDF8"/>
+  <rect x="917.9" y="92" width="113.3" height="34" fill="#60A5FA"/>
+  <rect x="1031.2" y="92" width="136.8" height="34" fill="#64748B"/>
+  </g>
+  <rect x="32" y="92" width="1136" height="34" rx="6" fill="none" stroke="#1E2D3D" stroke-width="1"/>
+
+  <rect x="32" y="146" width="12" height="12" rx="2" fill="#22D3EE"/>
+  <text x="50" y="157" fill="#F1F5F9" font-family="ui-monospace, monospace" font-size="13">Dart <tspan fill="#94A3B8">23.1%</tspan></text>
+  <rect x="220" y="146" width="12" height="12" rx="2" fill="#00E5FF"/>
+  <text x="238" y="157" fill="#F1F5F9" font-family="ui-monospace, monospace" font-size="13">TypeScript <tspan fill="#94A3B8">20.8%</tspan></text>
+  <rect x="408" y="146" width="12" height="12" rx="2" fill="#FACC15"/>
+  <text x="426" y="157" fill="#F1F5F9" font-family="ui-monospace, monospace" font-size="13">JavaScript <tspan fill="#94A3B8">19.8%</tspan></text>
+  <rect x="596" y="146" width="12" height="12" rx="2" fill="#38BDF8"/>
+  <text x="614" y="157" fill="#F1F5F9" font-family="ui-monospace, monospace" font-size="13">HTML <tspan fill="#94A3B8">14.2%</tspan></text>
+  <rect x="784" y="146" width="12" height="12" rx="2" fill="#60A5FA"/>
+  <text x="802" y="157" fill="#F1F5F9" font-family="ui-monospace, monospace" font-size="13">CSS <tspan fill="#94A3B8">10.0%</tspan></text>
+  <rect x="972" y="146" width="12" height="12" rx="2" fill="#64748B"/>
+  <text x="990" y="157" fill="#F1F5F9" font-family="ui-monospace, monospace" font-size="13">Other <tspan fill="#94A3B8">12.0%</tspan></text>
+
+  <text x="32" y="198" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14">Takeaway: Dart (23.1%) leads code share by bytes across non-fork repos. Jupyter Notebooks tracked separately: 2219 KB.</text>
+</svg>

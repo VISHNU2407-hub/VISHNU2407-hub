@@ -1,47 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 584 220" width="100%" height="100%" role="img" aria-label="Stillness — Focus and Relax Audio Mixer">
-  <rect width="584" height="220" rx="16" fill="#0D1117" stroke="#30363D" stroke-width="1.2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 584 250" width="100%" height="100%" role="img" aria-label="Stillness focus-player — Offline-first Focus and Relax audio mixer">
+  <defs>
+    <pattern id="g3" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#111927" stroke-width="0.7"/>
+    </pattern>
+  </defs>
+  <rect width="584" height="250" rx="12" fill="#05080D"/>
+  <rect width="584" height="250" rx="12" fill="url(#g3)"/>
+  <rect x="1" y="1" width="582" height="248" rx="11" fill="none" stroke="#1E2D3D" stroke-width="1.2"/>
 
-  <text x="24" y="34" fill="#3FB950" font-family="ui-monospace, monospace" font-size="10.5" letter-spacing="0.8">OFFLINE-FIRST · AUDIO MIXER</text>
-  <text x="560" y="34" text-anchor="end" fill="#8B949E" font-family="ui-monospace, monospace" font-size="12">↗</text>
+  <text x="24" y="34" fill="#00E5FF" font-family="ui-monospace, monospace" font-size="12" font-weight="700">AUDIO_MIXER // OFFLINE</text>
+  <text x="560" y="34" text-anchor="end" fill="#64748B" font-family="ui-monospace, monospace" font-size="13">[03]</text>
 
-  <text x="24" y="66" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="23" font-weight="700">Stillness (focus-player)</text>
-  <text x="24" y="92" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5">Minimal Focus &amp; Relax mixer with ambient &amp; brainwave audio</text>
+  <text x="24" y="72" fill="#F1F5F9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="25" font-weight="800">Stillness (focus-player)</text>
+  <text x="24" y="102" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5">Offline-first Focus &amp; Relax mixer for ambient, music &amp; focus.</text>
 
-  <rect x="24" y="110" width="536" height="54" rx="10" fill="#161B22" stroke="#30363D"/>
-  <text x="42" y="132" fill="#8B949E" font-family="ui-monospace, monospace" font-size="10.5">Rain</text>
-  <rect x="108" y="125" width="230" height="5" rx="2.5" fill="#21262D"/>
-  <rect x="108" y="125" width="150" height="5" rx="2.5" fill="#3FB950">
-    <animate attributeName="width" values="120;180;120" dur="4.4s" repeatCount="indefinite"/>
+  <!-- Smooth Slow Audio Bars -->
+  <rect x="24" y="122" width="536" height="68" rx="8" fill="#080D14" stroke="#1E2D3D"/>
+  <text x="42" y="148" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="11.5">RAIN</text>
+  <rect x="116" y="140" width="220" height="6" rx="2" fill="#131D2E"/>
+  <rect x="116" y="140" width="150" height="6" rx="2" fill="#10B981">
+    <animate attributeName="width" values="120;175;120" dur="6s" repeatCount="indefinite"/>
   </rect>
 
-  <text x="42" y="151" fill="#8B949E" font-family="ui-monospace, monospace" font-size="10.5">Alpha Hz</text>
-  <rect x="108" y="144" width="230" height="5" rx="2.5" fill="#21262D"/>
-  <rect x="108" y="144" width="180" height="5" rx="2.5" fill="#58A6FF">
-    <animate attributeName="width" values="195;135;195" dur="5s" repeatCount="indefinite"/>
+  <text x="42" y="172" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="11.5">ALPHA</text>
+  <rect x="116" y="164" width="220" height="6" rx="2" fill="#131D2E"/>
+  <rect x="116" y="164" width="180" height="6" rx="2" fill="#00E5FF">
+    <animate attributeName="width" values="195;140;195" dur="7s" repeatCount="indefinite"/>
   </rect>
 
-  <g transform="translate(428, 121)">
-    <rect x="0" y="8" width="5" height="24" rx="2.5" fill="#3FB950">
-      <animate attributeName="height" values="10;30;12;26;10" dur="1.4s" repeatCount="indefinite"/>
-      <animate attributeName="y" values="22;2;20;6;22" dur="1.4s" repeatCount="indefinite"/>
+  <!-- Slow Equalizer Bars -->
+  <g transform="translate(418, 134)">
+    <rect x="0" y="12" width="6" height="32" rx="2" fill="#00E5FF">
+      <animate attributeName="height" values="14;38;18;32;14" dur="2.6s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="30;6;26;12;30" dur="2.6s" repeatCount="indefinite"/>
     </rect>
-    <rect x="12" y="4" width="5" height="28" rx="2.5" fill="#58A6FF">
-      <animate attributeName="height" values="28;10;30;14;28" dur="1.2s" repeatCount="indefinite"/>
-      <animate attributeName="y" values="4;22;2;18;4" dur="1.2s" repeatCount="indefinite"/>
+    <rect x="14" y="6" width="6" height="38" rx="2" fill="#10B981">
+      <animate attributeName="height" values="36;14;40;18;36" dur="2.2s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="8;30;4;26;8" dur="2.2s" repeatCount="indefinite"/>
     </rect>
-    <rect x="24" y="10" width="5" height="22" rx="2.5" fill="#3FB950">
-      <animate attributeName="height" values="14;30;8;24;14" dur="1.5s" repeatCount="indefinite"/>
-      <animate attributeName="y" values="18;2;24;8;18" dur="1.5s" repeatCount="indefinite"/>
+    <rect x="28" y="14" width="6" height="30" rx="2" fill="#00E5FF">
+      <animate attributeName="height" values="18;38;12;34;18" dur="2.8s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="26;6;32;10;26" dur="2.8s" repeatCount="indefinite"/>
     </rect>
-    <rect x="36" y="6" width="5" height="26" rx="2.5" fill="#D2A8FF">
-      <animate attributeName="height" values="24;10;28;14;24" dur="1.3s" repeatCount="indefinite"/>
-      <animate attributeName="y" values="8;22;4;18;8" dur="1.3s" repeatCount="indefinite"/>
+    <rect x="42" y="10" width="6" height="34" rx="2" fill="#22D3EE">
+      <animate attributeName="height" values="32;14;36;20;32" dur="2.4s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="12;30;8;24;12" dur="2.4s" repeatCount="indefinite"/>
     </rect>
-    <rect x="48" y="8" width="5" height="24" rx="2.5" fill="#58A6FF">
-      <animate attributeName="height" values="12;28;10;30;12" dur="1.6s" repeatCount="indefinite"/>
-      <animate attributeName="y" values="20;4;22;2;20" dur="1.6s" repeatCount="indefinite"/>
+    <rect x="56" y="16" width="6" height="28" rx="2" fill="#10B981">
+      <animate attributeName="height" values="16;34;14;38;16" dur="2.9s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="28;10;30;6;28" dur="2.9s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="70" y="12" width="6" height="32" rx="2" fill="#00E5FF">
+      <animate attributeName="height" values="28;12;34;16;28" dur="2.5s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="16;32;10;28;16" dur="2.5s" repeatCount="indefinite"/>
     </rect>
   </g>
 
-  <text x="24" y="194" fill="#8B949E" font-family="ui-monospace, monospace" font-size="11.5">TypeScript · React · Web Audio API</text>
+  <text x="24" y="222" fill="#00E5FF" font-family="ui-monospace, monospace" font-size="12.5">React · TypeScript · Vite</text>
 </svg>
