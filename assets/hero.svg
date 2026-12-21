@@ -1,159 +1,185 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="100%" height="100%" role="img" aria-label="P. Vishnu Vardhan Reddy — Full-Stack, Mobile, and Browser Extension Engineer">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="100%" height="100%" role="img" aria-label="P. Vishnu Vardhan Reddy — Full-Stack, Cross-Platform &amp; Browser-Extension Engineer">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#05070B"/>
-      <stop offset="50%" stop-color="#0B101B"/>
-      <stop offset="100%" stop-color="#0F172A"/>
+    <linearGradient id="heroBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#04060B"/>
+      <stop offset="55%" stop-color="#090E1A"/>
+      <stop offset="100%" stop-color="#0E1729"/>
     </linearGradient>
 
-    <radialGradient id="aurora1" cx="18%" cy="22%" r="55%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.24"/>
+    <radialGradient id="orbCyan" cx="22%" cy="28%" r="55%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
       <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
     </radialGradient>
 
-    <radialGradient id="aurora2" cx="84%" cy="76%" r="52%">
+    <radialGradient id="orbViolet" cx="80%" cy="68%" r="55%">
       <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.22"/>
       <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
     </radialGradient>
 
-    <linearGradient id="borderFlow" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.6"/>
-      <stop offset="50%" stop-color="#1E293B" stop-opacity="0.7"/>
-      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.6"/>
+    <linearGradient id="frameBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#1E293B" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.55"/>
     </linearGradient>
 
-    <linearGradient id="accentBar" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="barGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#38BDF8"/>
       <stop offset="50%" stop-color="#818CF8"/>
       <stop offset="100%" stop-color="#34D399"/>
     </linearGradient>
 
-    <linearGradient id="scanSweep" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+    <linearGradient id="wireGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.15"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.25"/>
     </linearGradient>
 
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E293B" stroke-width="0.6" stroke-opacity="0.45"/>
+    <pattern id="fineGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1E293B" stroke-width="0.6" stroke-opacity="0.4"/>
     </pattern>
 
-    <clipPath id="cardClip">
-      <rect width="1200" height="400" rx="22"/>
+    <clipPath id="heroClip">
+      <rect width="1200" height="440" rx="24"/>
     </clipPath>
+
+    <!-- Bezier Paths for Animated Data Packets (edge-to-edge) -->
+    <path id="p1" d="M 816 128 C 840 128, 848 130, 872 130"/>
+    <path id="p2" d="M 816 220 C 840 220, 848 220, 872 220"/>
+    <path id="p3" d="M 816 312 C 840 312, 848 306, 872 306"/>
+    <path id="p4" d="M 978 130 C 1012 130, 1016 196, 1038 210"/>
+    <path id="p5" d="M 978 306 C 1012 306, 1016 244, 1038 230"/>
   </defs>
 
-  <g clip-path="url(#cardClip)">
-    <!-- Background & Ambient Aurora -->
-    <rect width="1200" height="400" fill="url(#bg)"/>
-    <rect width="1200" height="400" fill="url(#grid)"/>
+  <g clip-path="url(#heroClip)">
+    <rect width="1200" height="440" fill="url(#heroBg)"/>
+    <rect width="1200" height="440" fill="url(#fineGrid)"/>
 
-    <circle cx="220" cy="90" r="320" fill="url(#aurora1)">
-      <animate attributeName="cx" values="200;290;200" dur="10s" repeatCount="indefinite"/>
-      <animate attributeName="cy" values="80;140;80" dur="12s" repeatCount="indefinite"/>
+    <!-- Breathing Ambient Orbs -->
+    <circle cx="240" cy="110" r="340" fill="url(#orbCyan)">
+      <animate attributeName="cx" values="220;300;220" dur="12s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="100;160;100" dur="14s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="980" cy="310" r="310" fill="url(#aurora2)">
-      <animate attributeName="cx" values="980;880;980" dur="11s" repeatCount="indefinite"/>
-      <animate attributeName="cy" values="310;240;310" dur="9s" repeatCount="indefinite"/>
+    <circle cx="960" cy="300" r="340" fill="url(#orbViolet)">
+      <animate attributeName="cx" values="980;890;980" dur="11s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="300;240;300" dur="13s" repeatCount="indefinite"/>
     </circle>
 
-    <!-- Subtle Animated Scan Line -->
-    <rect x="-400" y="0" width="400" height="2" fill="url(#scanSweep)">
-      <animate attributeName="x" values="-400;1200" dur="6s" repeatCount="indefinite"/>
+    <!-- Top Edge Shimmer -->
+    <rect x="-300" y="0" width="300" height="2.5" fill="url(#barGrad)" opacity="0.85">
+      <animate attributeName="x" values="-300;1200" dur="5.5s" repeatCount="indefinite"/>
     </rect>
   </g>
 
-  <!-- Outer Frame -->
-  <rect x="1" y="1" width="1198" height="398" rx="21" fill="none" stroke="url(#borderFlow)" stroke-width="1.5"/>
+  <rect x="1" y="1" width="1198" height="438" rx="23" fill="none" stroke="url(#frameBorder)" stroke-width="1.5"/>
 
-  <!-- Left Column: Identity -->
-  <rect x="54" y="46" width="214" height="30" rx="15" fill="#0F172A" stroke="#1E293B" stroke-width="1.2"/>
-  <circle cx="74" cy="61" r="4.5" fill="#34D399">
-    <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/>
+  <!-- Left Column: Editorial Identity -->
+  <rect x="56" y="48" width="218" height="30" rx="15" fill="#0B1220" stroke="#1E293B" stroke-width="1.2"/>
+  <circle cx="76" cy="63" r="4.5" fill="#34D399">
+    <animate attributeName="opacity" values="1;0.35;1" dur="2s" repeatCount="indefinite"/>
   </circle>
-  <circle cx="74" cy="61" r="8" fill="none" stroke="#34D399" stroke-width="1" opacity="0.5">
-    <animate attributeName="r" values="4.5;11;4.5" dur="2.2s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.7;0;0.7" dur="2.2s" repeatCount="indefinite"/>
+  <circle cx="76" cy="63" r="9" fill="none" stroke="#34D399" stroke-width="1" opacity="0.6">
+    <animate attributeName="r" values="4.5;12;4.5" dur="2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.7;0;0.7" dur="2s" repeatCount="indefinite"/>
   </circle>
-  <text x="90" y="65" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" letter-spacing="1.2">VISHNU2407-HUB · LIVE</text>
+  <text x="92" y="67" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" letter-spacing="1.2">VISHNU2407-HUB · ACTIVE</text>
 
-  <text x="54" y="142" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="800" letter-spacing="-1.2">P. Vishnu Vardhan</text>
-  <text x="54" y="194" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="800" letter-spacing="-1.2">Reddy</text>
+  <text x="56" y="148" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="48" font-weight="800" letter-spacing="-1.2">P. Vishnu Vardhan</text>
+  <text x="56" y="202" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="48" font-weight="800" letter-spacing="-1.2">Reddy</text>
 
-  <!-- Animated Accent Underline -->
-  <rect x="54" y="218" width="96" height="3.5" rx="1.75" fill="url(#accentBar)">
-    <animate attributeName="width" values="72;132;72" dur="5s" repeatCount="indefinite"/>
+  <rect x="56" y="226" width="110" height="3.5" rx="1.75" fill="url(#barGrad)">
+    <animate attributeName="width" values="76;148;76" dur="5.5s" repeatCount="indefinite"/>
   </rect>
 
-  <text x="54" y="256" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18.5" font-weight="500">
+  <text x="56" y="268" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="500">
     Full-Stack, Cross-Platform &amp; Browser-Extension Engineer
   </text>
-  <text x="54" y="286" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5">
-    Shipping React/TS web apps, Capacitor Android builds, Chrome MV3 extensions &amp; FastAPI tools.
+  <text x="56" y="296" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+    Offline-first Android apps, Socket.IO canvases, Chrome MV3 AI &amp; FastAPI tools.
   </text>
 
-  <!-- Bottom Focus Pills -->
-  <rect x="54" y="320" width="108" height="28" rx="7" fill="#0B1220" stroke="#1E293B"/>
-  <text x="108" y="338" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="11.5">TypeScript</text>
+  <!-- Verified Metadata Strip -->
+  <rect x="56" y="342" width="590" height="46" rx="12" fill="#080D17" stroke="#1E293B"/>
+  <text x="78" y="370" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="13" font-weight="700">69</text>
+  <text x="102" y="370" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="12">Public Repos</text>
+  <line x1="212" y1="354" x2="212" y2="376" stroke="#1E293B"/>
+  <text x="232" y="370" fill="#A78BFA" font-family="ui-monospace, monospace" font-size="12">TS · React · Python · Dart</text>
+  <line x1="444" y1="354" x2="444" y2="376" stroke="#1E293B"/>
+  <text x="464" y="370" fill="#34D399" font-family="ui-monospace, monospace" font-size="12">Shipping since Aug 2025</text>
 
-  <rect x="172" y="320" width="84" height="28" rx="7" fill="#0B1220" stroke="#1E293B"/>
-  <text x="214" y="338" text-anchor="middle" fill="#A78BFA" font-family="ui-monospace, monospace" font-size="11.5">React 18</text>
+  <!-- Right Column: Kinetic Ecosystem Constellation -->
+  <rect x="676" y="48" width="468" height="340" rx="18" fill="#070B13" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="702" y="78" fill="#64748B" font-family="ui-monospace, monospace" font-size="11" letter-spacing="1.4">SYSTEMS &amp; ARCHITECTURE MAP</text>
 
-  <rect x="266" y="320" width="104" height="28" rx="7" fill="#0B1220" stroke="#1E293B"/>
-  <text x="318" y="338" text-anchor="middle" fill="#34D399" font-family="ui-monospace, monospace" font-size="11.5">FastAPI</text>
+  <!-- Connecting Wires -->
+  <use href="#p1" fill="none" stroke="url(#wireGrad)" stroke-width="1.5"/>
+  <use href="#p2" fill="none" stroke="url(#wireGrad)" stroke-width="1.5"/>
+  <use href="#p3" fill="none" stroke="url(#wireGrad)" stroke-width="1.5"/>
+  <use href="#p4" fill="none" stroke="url(#wireGrad)" stroke-width="1.5"/>
+  <use href="#p5" fill="none" stroke="url(#wireGrad)" stroke-width="1.5"/>
 
-  <rect x="380" y="320" width="114" height="28" rx="7" fill="#0B1220" stroke="#1E293B"/>
-  <text x="437" y="338" text-anchor="middle" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="11.5">Capacitor</text>
+  <!-- Animated Flowing Packets -->
+  <circle r="3.5" fill="#38BDF8">
+    <animateMotion dur="2.6s" repeatCount="indefinite">
+      <mpath href="#p1"/>
+    </animateMotion>
+  </circle>
+  <circle r="3.5" fill="#34D399">
+    <animateMotion dur="2.2s" repeatCount="indefinite" begin="0.4s">
+      <mpath href="#p2"/>
+    </animateMotion>
+  </circle>
+  <circle r="3.5" fill="#A78BFA">
+    <animateMotion dur="2.9s" repeatCount="indefinite" begin="0.8s">
+      <mpath href="#p3"/>
+    </animateMotion>
+  </circle>
+  <circle r="3" fill="#FBBF24">
+    <animateMotion dur="2.1s" repeatCount="indefinite" begin="0.3s">
+      <mpath href="#p4"/>
+    </animateMotion>
+  </circle>
+  <circle r="3" fill="#38BDF8">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.1s">
+      <mpath href="#p5"/>
+    </animateMotion>
+  </circle>
 
-  <rect x="504" y="320" width="106" height="28" rx="7" fill="#0B1220" stroke="#1E293B"/>
-  <text x="557" y="338" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="11.5">Chrome MV3</text>
+  <!-- Input Nodes (Left of Constellation) -->
+  <rect x="698" y="106" width="118" height="44" rx="10" fill="#0F172A" stroke="#1E3A8A"/>
+  <text x="757" y="125" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">WEB &amp; UI</text>
+  <text x="757" y="141" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10">React · TS · Vite</text>
 
-  <!-- Right Column: Animated Live Terminal Card -->
-  <rect x="684" y="46" width="462" height="306" rx="16" fill="#080C14" stroke="#1E293B" stroke-width="1.5"/>
-  <rect x="684" y="46" width="462" height="38" rx="16" fill="#111827"/>
-  <rect x="684" y="72" width="462" height="12" fill="#111827"/>
-  <circle cx="710" cy="65" r="5" fill="#FF5F56"/>
-  <circle cx="728" cy="65" r="5" fill="#FFBD2E"/>
-  <circle cx="746" cy="65" r="5" fill="#27C93F"/>
-  <text x="915" y="69" text-anchor="middle" fill="#64748B" font-family="ui-monospace, monospace" font-size="11.5">vishnu.config.ts</text>
+  <rect x="698" y="198" width="118" height="44" rx="10" fill="#0F172A" stroke="#065F46"/>
+  <text x="757" y="217" text-anchor="middle" fill="#34D399" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">MOBILE</text>
+  <text x="757" y="233" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10">Capacitor · Flutter</text>
 
-  <!-- Animated Orbital Emblem in Terminal Header Right -->
-  <g transform="translate(1112, 65)">
-    <circle r="8" fill="none" stroke="#38BDF8" stroke-width="1" stroke-dasharray="14 6" opacity="0.8">
-      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="8s" repeatCount="indefinite"/>
+  <rect x="698" y="290" width="118" height="44" rx="10" fill="#0F172A" stroke="#4C1D95"/>
+  <text x="757" y="309" text-anchor="middle" fill="#C4B5FD" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">CHROME MV3</text>
+  <text x="757" y="325" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10">Shadow DOM · Groq</text>
+
+  <!-- Mid Hub Nodes -->
+  <rect x="872" y="108" width="106" height="44" rx="10" fill="#0B111E" stroke="#334155"/>
+  <text x="925" y="127" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace, monospace" font-size="11" font-weight="700">REALTIME</text>
+  <text x="925" y="143" text-anchor="middle" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="10">Socket.IO</text>
+
+  <rect x="872" y="198" width="106" height="44" rx="10" fill="#0B111E" stroke="#334155"/>
+  <text x="925" y="217" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace, monospace" font-size="11" font-weight="700">BACKEND</text>
+  <text x="925" y="233" text-anchor="middle" fill="#34D399" font-family="ui-monospace, monospace" font-size="10">FastAPI · Node</text>
+
+  <rect x="872" y="284" width="106" height="44" rx="10" fill="#0B111E" stroke="#334155"/>
+  <text x="925" y="303" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace, monospace" font-size="11" font-weight="700">DATA &amp; ML</text>
+  <text x="925" y="319" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="10">Firebase · NumPy</text>
+
+  <!-- Core Output Reactor (Right) -->
+  <g transform="translate(1078, 220)">
+    <circle r="42" fill="#0B1220" stroke="#1E293B" stroke-width="1.5"/>
+    <circle r="34" fill="none" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="16 8" opacity="0.8">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="10s" repeatCount="indefinite"/>
     </circle>
-    <circle r="2.5" fill="#A78BFA"/>
+    <circle r="24" fill="none" stroke="#A78BFA" stroke-width="1.5" stroke-dasharray="10 6" opacity="0.8">
+      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="7s" repeatCount="indefinite"/>
+    </circle>
+    <text y="-2" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">SHIP</text>
+    <text y="12" text-anchor="middle" fill="#34D399" font-family="ui-monospace, monospace" font-size="9">PROD</text>
   </g>
-
-  <!-- Terminal Syntax Lines -->
-  <text x="710" y="116" fill="#79C0FF" font-family="ui-monospace, monospace" font-size="13">export const</text>
-  <text x="814" y="116" fill="#F8FAFC" font-family="ui-monospace, monospace" font-size="13">engineer = {</text>
-
-  <text x="732" y="148" fill="#64748B" font-family="ui-monospace, monospace" font-size="13">craft:</text>
-  <text x="810" y="148" fill="#A5D6FF" font-family="ui-monospace, monospace" font-size="13">"Web · Android · MV3 · Realtime"</text>
-  <text x="1064" y="148" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="13">,</text>
-
-  <text x="732" y="178" fill="#64748B" font-family="ui-monospace, monospace" font-size="13">repos:</text>
-  <text x="810" y="178" fill="#79C0FF" font-family="ui-monospace, monospace" font-size="13">69</text>
-  <text x="830" y="178" fill="#64748B" font-family="ui-monospace, monospace" font-size="12"> // shipping since Aug 2025</text>
-
-  <text x="732" y="208" fill="#64748B" font-family="ui-monospace, monospace" font-size="13">stack:</text>
-  <text x="810" y="208" fill="#A5D6FF" font-family="ui-monospace, monospace" font-size="13">["TS", "React", "Python", "Dart"]</text>
-  <text x="1076" y="208" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="13">,</text>
-
-  <text x="732" y="238" fill="#64748B" font-family="ui-monospace, monospace" font-size="13">engines:</text>
-  <text x="810" y="238" fill="#A5D6FF" font-family="ui-monospace, monospace" font-size="13">["Socket.IO", "Firebase", "Groq"]</text>
-  <text x="1076" y="238" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="13">,</text>
-
-  <text x="732" y="268" fill="#64748B" font-family="ui-monospace, monospace" font-size="13">state:</text>
-  <text x="810" y="268" fill="#34D399" font-family="ui-monospace, monospace" font-size="13">"building_practical_tools"</text>
-
-  <text x="710" y="298" fill="#F8FAFC" font-family="ui-monospace, monospace" font-size="13">};</text>
-
-  <!-- Blinking Terminal Prompt -->
-  <text x="710" y="332" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="12.5">❯</text>
-  <text x="728" y="332" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="12.5">ready to collaborate</text>
-  <rect x="894" y="320" width="8" height="15" rx="1.5" fill="#38BDF8">
-    <animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/>
-  </rect>
 </svg>
