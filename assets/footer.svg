@@ -1,19 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" width="100%" height="100%" role="img" aria-label="Footer — P. Vishnu Vardhan Reddy">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 140" width="100%" height="100%" role="img" aria-label="Footer — P. Vishnu Vardhan Reddy">
   <defs>
+    <filter id="fGlow" x="-30%" y="-40%" width="160%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
     <linearGradient id="fBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#05070B"/>
-      <stop offset="100%" stop-color="#0D1424"/>
+      <stop offset="0%" stop-color="#04070D"/>
+      <stop offset="100%" stop-color="#0B1424"/>
     </linearGradient>
     <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.7"/>
-      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00E5FF" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <rect width="1200" height="120" rx="18" fill="url(#fBg)" stroke="#1E293B" stroke-width="1.5"/>
-  <path d="M 0 88 Q 300 62 600 88 T 1200 88" fill="none" stroke="url(#waveGrad)" stroke-width="2">
-    <animate attributeName="d" values="M 0 88 Q 300 62 600 88 T 1200 88; M 0 88 Q 300 108 600 88 T 1200 88; M 0 88 Q 300 62 600 88 T 1200 88" dur="7s" repeatCount="indefinite"/>
+  <rect width="1200" height="140" rx="20" fill="url(#fBg)" stroke="#1E293B" stroke-width="1.5"/>
+  <path d="M 0 102 Q 300 72 600 102 T 1200 102" fill="none" stroke="url(#waveGrad)" stroke-width="2.5" filter="url(#fGlow)">
+    <animate attributeName="d" values="M 0 102 Q 300 72 600 102 T 1200 102; M 0 102 Q 300 124 600 102 T 1200 102; M 0 102 Q 300 72 600 102 T 1200 102" dur="6.5s" repeatCount="indefinite"/>
   </path>
-  <text x="600" y="52" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="13" letter-spacing="2">VISHNU2407-HUB · ENGINEERED FOR CLARITY &amp; CRAFT</text>
-  <text x="600" y="76" text-anchor="middle" fill="#64748B" font-family="ui-monospace, monospace" font-size="11.5">Web Apps · Android Companions · Chrome Extensions · Python &amp; ML</text>
+  <text x="600" y="56" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace, monospace" font-size="14" font-weight="700" letter-spacing="2.2" filter="url(#fGlow)">VISHNU2407-HUB · ENGINEERED FOR CLARITY &amp; CRAFT</text>
+  <text x="600" y="82" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="12">Web Systems · Android Companions · Chrome Extensions · Python &amp; ML</text>
 </svg>

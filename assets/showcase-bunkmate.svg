@@ -1,69 +1,85 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="100%" height="100%" role="img" aria-label="BunkMate — Flagship Offline-First Student Attendance Companion">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 290" width="100%" height="100%" role="img" aria-label="BunkMate — Flagship Offline-First Student Attendance Companion">
   <defs>
+    <style>
+      .bmFloat { animation: bmFloat 5.5s ease-in-out infinite alternate; }
+      @keyframes bmFloat { from { transform: translateY(-4px); } to { transform: translateY(4px); } }
+      .bmSweep { animation: bmSweep 8s ease-in-out infinite; }
+      @keyframes bmSweep { 0% { transform: translateX(-340px) skewX(-20deg); opacity: 0; } 15% { opacity: 0.9; } 55%, 100% { transform: translateX(1450px) skewX(-20deg); opacity: 0; } }
+    </style>
+    <filter id="bmNeon" x="-30%" y="-40%" width="160%" height="180%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
     <linearGradient id="bmBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#070B14"/>
-      <stop offset="100%" stop-color="#0F172A"/>
+      <stop offset="0%" stop-color="#050811"/>
+      <stop offset="100%" stop-color="#0D1628"/>
     </linearGradient>
     <radialGradient id="bmGlow" cx="78%" cy="35%" r="55%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.20"/>
-      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="bmSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00E5FF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#FFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="bmClip"><rect width="1200" height="290" rx="20"/></clipPath>
   </defs>
 
-  <rect width="1200" height="280" rx="20" fill="url(#bmBg)"/>
-  <rect width="1200" height="280" rx="20" fill="url(#bmGlow)"/>
-  <rect x="1" y="1" width="1198" height="278" rx="19" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+  <g clip-path="url(#bmClip)">
+    <rect width="1200" height="290" fill="url(#bmBg)"/>
+    <rect width="1200" height="290" fill="url(#bmGlow)"/>
+    <rect x="0" y="0" width="220" height="290" fill="url(#bmSheen)" class="bmSweep"/>
+  </g>
+  <rect x="1" y="1" width="1198" height="288" rx="19" fill="none" stroke="#1E293B" stroke-width="1.5"/>
 
   <!-- Left Narrative -->
-  <rect x="40" y="34" width="212" height="26" rx="13" fill="#0F172A" stroke="#1E3A8A"/>
-  <text x="146" y="51" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="11" letter-spacing="1">01 // FLAGSHIP PRODUCT</text>
+  <rect x="40" y="36" width="212" height="26" rx="13" fill="#0B1528" stroke="#0284C7"/>
+  <text x="146" y="53" text-anchor="middle" fill="#00E5FF" font-family="ui-monospace, monospace" font-size="11" letter-spacing="1">ANDROID · OFFLINE-FIRST</text>
 
-  <text x="40" y="106" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="36" font-weight="800" letter-spacing="-0.6">BunkMate</text>
-  <text x="40" y="142" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16">
-    Offline-first university attendance &amp; detention-avoidance companion.
+  <text x="40" y="110" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="38" font-weight="800" letter-spacing="-0.6" filter="url(#bmNeon)">BunkMate</text>
+  <text x="40" y="146" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16">
+    University attendance &amp; detention-avoidance companion.
   </text>
-  <text x="40" y="168" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5">
+  <text x="40" y="174" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5">
     Isolates theory &amp; lab rules, computes safe bunks, and ships as a native Android APK.
   </text>
 
-  <!-- Tech Pills -->
-  <rect x="40" y="214" width="108" height="28" rx="7" fill="#0B111E" stroke="#1E293B"/>
-  <text x="94" y="232" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="11.5">React + TS</text>
-  <rect x="158" y="214" width="118" height="28" rx="7" fill="#0B111E" stroke="#1E293B"/>
-  <text x="217" y="232" text-anchor="middle" fill="#A78BFA" font-family="ui-monospace, monospace" font-size="11.5">Capacitor APK</text>
-  <rect x="286" y="214" width="94" height="28" rx="7" fill="#0B111E" stroke="#1E293B"/>
-  <text x="333" y="232" text-anchor="middle" fill="#34D399" font-family="ui-monospace, monospace" font-size="11.5">Firebase</text>
-  <rect x="390" y="214" width="92" height="28" rx="7" fill="#0B111E" stroke="#1E293B"/>
-  <text x="436" y="232" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="11.5">Recharts</text>
-  <rect x="492" y="214" width="80" height="28" rx="7" fill="#0B111E" stroke="#1E293B"/>
-  <text x="532" y="232" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="11.5">Vitest</text>
+  <rect x="40" y="220" width="108" height="28" rx="7" fill="#09101D" stroke="#1E293B"/>
+  <text x="94" y="238" text-anchor="middle" fill="#00E5FF" font-family="ui-monospace, monospace" font-size="11.5">React + TS</text>
+  <rect x="158" y="220" width="118" height="28" rx="7" fill="#09101D" stroke="#1E293B"/>
+  <text x="217" y="238" text-anchor="middle" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="11.5">Capacitor APK</text>
+  <rect x="286" y="220" width="94" height="28" rx="7" fill="#09101D" stroke="#1E293B"/>
+  <text x="333" y="238" text-anchor="middle" fill="#10B981" font-family="ui-monospace, monospace" font-size="11.5">Firebase</text>
+  <rect x="390" y="220" width="92" height="28" rx="7" fill="#09101D" stroke="#1E293B"/>
+  <text x="436" y="238" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="11.5">Recharts</text>
+  <rect x="492" y="220" width="80" height="28" rx="7" fill="#09101D" stroke="#1E293B"/>
+  <text x="532" y="238" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="11.5">Vitest</text>
 
-  <!-- Right Side: Animated Mobile App UI Mockup -->
-  <rect x="740" y="28" width="416" height="224" rx="16" fill="#060911" stroke="#334155" stroke-width="1.5"/>
-  <text x="764" y="56" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="12" font-weight="700">SEMESTER COMPLIANCE</text>
-  <rect x="1038" y="38" width="96" height="22" rx="11" fill="#064E3B" stroke="#059669"/>
-  <text x="1086" y="53" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="10.5">SAFE · 84%</text>
+  <!-- Right Floating Mobile Compliance Mockup -->
+  <g class="bmFloat">
+    <rect x="740" y="32" width="416" height="226" rx="16" fill="#050811" stroke="#334155" stroke-width="1.5"/>
+    <text x="764" y="60" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="12" font-weight="700">SEMESTER COMPLIANCE</text>
+    <rect x="1038" y="42" width="96" height="22" rx="11" fill="#064E3B" stroke="#10B981"/>
+    <text x="1086" y="57" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="10.5">SAFE · 84%</text>
 
-  <!-- Row 1: Theory -->
-  <text x="764" y="94" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="11.5">Theory Lectures</text>
-  <text x="1132" y="94" text-anchor="end" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="11.5">82% (Safe: 3)</text>
-  <rect x="764" y="104" width="368" height="10" rx="5" fill="#1E293B"/>
-  <rect x="764" y="104" width="302" height="10" rx="5" fill="#38BDF8">
-    <animate attributeName="width" values="260;310;260" dur="5s" repeatCount="indefinite"/>
-  </rect>
+    <text x="764" y="98" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="11.5">Theory Lectures</text>
+    <text x="1132" y="98" text-anchor="end" fill="#00E5FF" font-family="ui-monospace, monospace" font-size="11.5">82% (Safe: 3)</text>
+    <rect x="764" y="108" width="368" height="10" rx="5" fill="#1E293B"/>
+    <rect x="764" y="108" width="302" height="10" rx="5" fill="#00E5FF" filter="url(#bmNeon)">
+      <animate attributeName="width" values="258;314;258" dur="4.8s" repeatCount="indefinite"/>
+    </rect>
 
-  <!-- Row 2: Labs -->
-  <text x="764" y="146" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="11.5">Practical Labs</text>
-  <text x="1132" y="146" text-anchor="end" fill="#34D399" font-family="ui-monospace, monospace" font-size="11.5">91% (Safe: 2)</text>
-  <rect x="764" y="156" width="368" height="10" rx="5" fill="#1E293B"/>
-  <rect x="764" y="156" width="335" height="10" rx="5" fill="#34D399">
-    <animate attributeName="width" values="305;342;305" dur="4.2s" repeatCount="indefinite"/>
-  </rect>
+    <text x="764" y="150" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="11.5">Practical Labs</text>
+    <text x="1132" y="150" text-anchor="end" fill="#10B981" font-family="ui-monospace, monospace" font-size="11.5">91% (Safe: 2)</text>
+    <rect x="764" y="160" width="368" height="10" rx="5" fill="#1E293B"/>
+    <rect x="764" y="160" width="335" height="10" rx="5" fill="#10B981" filter="url(#bmNeon)">
+      <animate attributeName="width" values="304;346;304" dur="4s" repeatCount="indefinite"/>
+    </rect>
 
-  <!-- Alert Pill -->
-  <rect x="764" y="192" width="368" height="38" rx="10" fill="#0F172A" stroke="#1E293B"/>
-  <circle cx="786" cy="211" r="4" fill="#38BDF8">
-    <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
-  </circle>
-  <text x="802" y="215" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="11.5">Dual-rule engine active · Offline sync ready</text>
+    <rect x="764" y="196" width="368" height="38" rx="10" fill="#0B1324" stroke="#1E293B"/>
+    <circle cx="786" cy="215" r="4" fill="#00E5FF" filter="url(#bmNeon)">
+      <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <text x="802" y="219" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="11.5">Dual-rule engine active · Offline sync ready</text>
+  </g>
 </svg>

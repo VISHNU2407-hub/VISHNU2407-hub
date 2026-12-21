@@ -3,10 +3,8 @@
 </p>
 
 <p align="center">
-  <img src="./assets/section-rule.svg" alt="" width="100%" />
+  <img src="./assets/header-flagship.svg" alt="01 Flagship Build" width="100%" />
 </p>
-
-### Flagship Build
 
 <p align="center">
   <a href="https://github.com/VISHNU2407-hub/BunkMate">
@@ -14,7 +12,9 @@
   </a>
 </p>
 
-### Selected Engineering
+<p align="center">
+  <img src="./assets/header-projects.svg" alt="02 Selected Engineering" width="100%" />
+</p>
 
 <table>
   <tr>
@@ -56,17 +56,11 @@
 </details>
 
 <p align="center">
-  <img src="./assets/section-rule.svg" alt="" width="100%" />
+  <img src="./assets/header-stack.svg" alt="03 Technology Ecosystem" width="100%" />
 </p>
-
-### Technology Ecosystem
 
 <p align="center">
   <img src="./assets/stack-matrix.svg" alt="Technology Ecosystem Matrix" width="100%" />
-</p>
-
-<p align="center">
-  <img src="./assets/section-rule.svg" alt="" width="100%" />
 </p>
 
 <p align="center">
