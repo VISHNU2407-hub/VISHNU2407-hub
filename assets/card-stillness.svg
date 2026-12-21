@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 235" width="100%" height="100%" role="img" aria-label="Stillness — Focus and Relax Audio Mixer">
+  <defs>
+    <linearGradient id="bgS" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090D16"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <radialGradient id="glowS" cx="88%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="560" height="235" rx="18" fill="url(#bgS)"/>
+  <rect width="560" height="235" rx="18" fill="url(#glowS)"/>
+  <rect x="1" y="1" width="558" height="233" rx="17" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+
+  <rect x="26" y="24" width="150" height="24" rx="12" fill="#064E3B" stroke="#047857"/>
+  <text x="101" y="40" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="10.5" letter-spacing="0.8">AUDIO MIXER · FOCUS</text>
+
+  <!-- Animated Audio Equalizer Bars -->
+  <g transform="translate(480, 32)">
+    <rect x="0" y="12" width="4" height="18" rx="2" fill="#34D399">
+      <animate attributeName="height" values="8;24;10;20;8" dur="1.4s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="22;6;20;10;22" dur="1.4s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="8" y="6" width="4" height="24" rx="2" fill="#38BDF8">
+      <animate attributeName="height" values="24;10;26;12;24" dur="1.2s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="6;20;4;18;6" dur="1.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="16" y="14" width="4" height="16" rx="2" fill="#34D399">
+      <animate attributeName="height" values="12;26;8;22;12" dur="1.6s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="18;4;22;8;18" dur="1.6s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="24" y="10" width="4" height="20" rx="2" fill="#A78BFA">
+      <animate attributeName="height" values="20;8;22;14;20" dur="1.3s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="10;22;8;16;10" dur="1.3s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <text x="26" y="88" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="26" font-weight="800">Stillness (focus-player)</text>
+  <text x="26" y="118" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.8">Minimal, offline-first Focus &amp; Relax audio mixer blending</text>
+  <text x="26" y="140" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.8">ambient soundscapes, music, and brainwave entrainment.</text>
+
+  <rect x="26" y="182" width="88" height="25" rx="6" fill="#0F172A" stroke="#1E293B"/>
+  <text x="70" y="199" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="11">TypeScript</text>
+  <rect x="122" y="182" width="66" height="25" rx="6" fill="#0F172A" stroke="#1E293B"/>
+  <text x="155" y="199" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="11">React</text>
+  <rect x="196" y="182" width="90" height="25" rx="6" fill="#0F172A" stroke="#1E293B"/>
+  <text x="241" y="199" text-anchor="middle" fill="#34D399" font-family="ui-monospace, monospace" font-size="11">Web Audio</text>
+</svg>

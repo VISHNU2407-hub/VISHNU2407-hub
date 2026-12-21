@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="100%" height="100%" role="img" aria-label="Technology Ecosystem Matrix">
+  <defs>
+    <linearGradient id="bgM" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070A12"/>
+      <stop offset="100%" stop-color="#0E1525"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="220" rx="18" fill="url(#bgM)" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Card 1: Frontend & Motion -->
+  <rect x="20" y="20" width="275" height="180" rx="14" fill="#0B111E" stroke="#1E293B"/>
+  <circle cx="44" cy="46" r="5" fill="#38BDF8">
+    <animate attributeName="opacity" values="1;0.4;1" dur="2.5s" repeatCount="indefinite"/>
+  </circle>
+  <text x="58" y="50" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="700">Frontend &amp; Motion</text>
+  <text x="40" y="88" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="12.5">TypeScript · JavaScript</text>
+  <text x="40" y="116" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="12.5">React 18 · Vite</text>
+  <text x="40" y="144" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="12.5">Tailwind CSS · Framer Motion</text>
+  <text x="40" y="172" fill="#64748B" font-family="ui-monospace, monospace" font-size="12.5">HTML Canvas · Recharts</text>
+
+  <!-- Card 2: Mobile & Extensions -->
+  <rect x="315" y="20" width="275" height="180" rx="14" fill="#0B111E" stroke="#1E293B"/>
+  <circle cx="339" cy="46" r="5" fill="#A78BFA">
+    <animate attributeName="opacity" values="0.4;1;0.4" dur="2.5s" repeatCount="indefinite"/>
+  </circle>
+  <text x="353" y="50" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="700">Mobile &amp; Extensions</text>
+  <text x="335" y="88" fill="#A78BFA" font-family="ui-monospace, monospace" font-size="12.5">Capacitor (Android APK)</text>
+  <text x="335" y="116" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="12.5">Chrome Extensions (MV3)</text>
+  <text x="335" y="144" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="12.5">Shadow DOM · Content Scripts</text>
+  <text x="335" y="172" fill="#64748B" font-family="ui-monospace, monospace" font-size="12.5">Dart · Flutter</text>
+
+  <!-- Card 3: Backend & Realtime -->
+  <rect x="610" y="20" width="275" height="180" rx="14" fill="#0B111E" stroke="#1E293B"/>
+  <circle cx="634" cy="46" r="5" fill="#34D399">
+    <animate attributeName="opacity" values="1;0.4;1" dur="2.8s" repeatCount="indefinite"/>
+  </circle>
+  <text x="648" y="50" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="700">Backend &amp; Realtime</text>
+  <text x="630" y="88" fill="#34D399" font-family="ui-monospace, monospace" font-size="12.5">Python · FastAPI</text>
+  <text x="630" y="116" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="12.5">Node.js · Express</text>
+  <text x="630" y="144" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="12.5">Socket.IO WebSockets</text>
+  <text x="630" y="172" fill="#64748B" font-family="ui-monospace, monospace" font-size="12.5">Firebase Auth &amp; Firestore</text>
+
+  <!-- Card 4: AI, Media & ML -->
+  <rect x="905" y="20" width="275" height="180" rx="14" fill="#0B111E" stroke="#1E293B"/>
+  <circle cx="929" cy="46" r="5" fill="#FBBF24">
+    <animate attributeName="opacity" values="0.4;1;0.4" dur="2.8s" repeatCount="indefinite"/>
+  </circle>
+  <text x="943" y="50" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="700">AI, Media &amp; ML</text>
+  <text x="925" y="88" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="12.5">Groq AI · Edit-Distance</text>
+  <text x="925" y="116" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="12.5">yt-dlp · FFmpeg Pipelines</text>
+  <text x="925" y="144" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="12.5">Jupyter · NumPy · CV/ML</text>
+  <text x="925" y="172" fill="#64748B" font-family="ui-monospace, monospace" font-size="12.5">Vitest · Vercel · Render</text>
+</svg>

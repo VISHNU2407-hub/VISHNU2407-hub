@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 235" width="100%" height="100%" role="img" aria-label="AutoCorrect AI — Real-Time Chrome MV3 Spelling Extension">
+  <defs>
+    <linearGradient id="bgA" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090D16"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="88%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="560" height="235" rx="18" fill="url(#bgA)"/>
+  <rect width="560" height="235" rx="18" fill="url(#glowA)"/>
+  <rect x="1" y="1" width="558" height="233" rx="17" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+
+  <rect x="26" y="24" width="152" height="24" rx="12" fill="#1E1B4B" stroke="#4C1D95"/>
+  <text x="102" y="40" text-anchor="middle" fill="#C4B5FD" font-family="ui-monospace, monospace" font-size="10.5" letter-spacing="0.8">CHROME MV3 · GROQ AI</text>
+
+  <!-- Animated Sparkle Pulse -->
+  <g transform="translate(504, 48)">
+    <circle r="20" fill="#1E1B4B" stroke="#6D28D9" stroke-width="1.2">
+      <animate attributeName="r" values="18;22;18" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <path d="M0 -10 L2.5 -2.5 L10 0 L2.5 2.5 L0 10 L-2.5 2.5 L-10 0 L-2.5 -2.5 Z" fill="#C4B5FD">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="90" dur="6s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <text x="26" y="88" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="26" font-weight="800">AutoCorrect AI</text>
+  <text x="26" y="118" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.8">Offline edit-distance dictionary engine + optional Groq AI</text>
+  <text x="26" y="140" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.8">context pass with a Shadow-DOM floating overlay in Chrome.</text>
+
+  <rect x="26" y="182" width="88" height="25" rx="6" fill="#0F172A" stroke="#1E293B"/>
+  <text x="70" y="199" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="11">TypeScript</text>
+  <rect x="122" y="182" width="96" height="25" rx="6" fill="#0F172A" stroke="#1E293B"/>
+  <text x="170" y="199" text-anchor="middle" fill="#C4B5FD" font-family="ui-monospace, monospace" font-size="11">Shadow DOM</text>
+  <rect x="226" y="182" width="76" height="25" rx="6" fill="#0F172A" stroke="#1E293B"/>
+  <text x="264" y="199" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="11">Groq AI</text>
+</svg>
