@@ -1,57 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 300" width="100%" height="100%" role="img" aria-label="AutoCorrect AI — Chrome MV3 Spelling Extension">
-  <defs>
-    <linearGradient id="acBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#070B14"/>
-      <stop offset="100%" stop-color="#111827"/>
-    </linearGradient>
-    <radialGradient id="acGlow" cx="85%" cy="20%" r="60%">
-      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 584 220" width="100%" height="100%" role="img" aria-label="AutoCorrect AI — Chrome MV3 Extension">
+  <rect width="584" height="220" rx="16" fill="#0D1117" stroke="#30363D" stroke-width="1.2"/>
 
-  <rect width="580" height="300" rx="20" fill="url(#acBg)"/>
-  <rect width="580" height="300" rx="20" fill="url(#acGlow)"/>
-  <rect x="1" y="1" width="578" height="298" rx="19" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="24" y="34" fill="#D2A8FF" font-family="ui-monospace, monospace" font-size="10.5" letter-spacing="0.8">CHROME MV3 · GROQ AI</text>
+  <text x="560" y="34" text-anchor="end" fill="#8B949E" font-family="ui-monospace, monospace" font-size="12">↗</text>
 
-  <rect x="28" y="26" width="166" height="24" rx="12" fill="#1E1B4B" stroke="#4C1D95"/>
-  <text x="111" y="42" text-anchor="middle" fill="#C4B5FD" font-family="ui-monospace, monospace" font-size="10.5" letter-spacing="0.8">02 // CHROME MV3 + AI</text>
+  <text x="24" y="66" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="23" font-weight="700">AutoCorrect AI</text>
+  <text x="24" y="92" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5">Offline edit-distance dictionary + debounced Groq AI pass</text>
 
-  <text x="28" y="88" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="27" font-weight="800">AutoCorrect AI</text>
-  <text x="28" y="116" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14">Offline edit-distance dictionary + debounced Groq AI pass</text>
-  <text x="28" y="136" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5">with Shadow-DOM overlay &amp; React-safe cursor preservation.</text>
-
-  <!-- Mini Animated Browser Input Mockup -->
-  <rect x="28" y="158" width="524" height="78" rx="12" fill="#060911" stroke="#334155"/>
-  <text x="46" y="182" fill="#64748B" font-family="ui-monospace, monospace" font-size="10.5">ACTIVE INPUT FIELD · SHADOW DOM</text>
-
-  <!-- Animated Text Correction Simulation -->
-  <text x="46" y="214" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="13.5">Shipping</text>
-  <text x="122" y="214" fill="#F87171" font-family="ui-monospace, monospace" font-size="13.5" text-decoration="line-through">
+  <!-- Compact Live Demo Bar -->
+  <rect x="24" y="110" width="536" height="54" rx="10" fill="#161B22" stroke="#30363D"/>
+  <text x="40" y="142" fill="#8B949E" font-family="ui-monospace, monospace" font-size="13">Shipping</text>
+  <text x="114" y="142" fill="#F85149" font-family="ui-monospace, monospace" font-size="13" text-decoration="line-through">
     teh
     <animate attributeName="opacity" values="1;1;0.15;0.15;1" dur="4.5s" repeatCount="indefinite"/>
   </text>
-  <text x="156" y="214" fill="#34D399" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700">
+  <text x="148" y="142" fill="#3FB950" font-family="ui-monospace, monospace" font-size="13" font-weight="700">
     the
     <animate attributeName="opacity" values="0.15;0.15;1;1;0.15" dur="4.5s" repeatCount="indefinite"/>
   </text>
-  <text x="190" y="214" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="13.5">cleanest Chrome extension</text>
+  <text x="182" y="142" fill="#E6EDF3" font-family="ui-monospace, monospace" font-size="13">Shadow-DOM overlay in Chrome</text>
+  <circle cx="534" cy="137" r="13" fill="#21262D" stroke="#D2A8FF" stroke-width="1"/>
+  <path d="M534 130 L535.6 135.4 L541 137 L535.6 138.6 L534 144 L532.4 138.6 L527 137 L532.4 135.4 Z" fill="#D2A8FF"/>
 
-  <!-- Floating AI Sparkle Button -->
-  <g transform="translate(514, 198)">
-    <circle r="17" fill="#2E1065" stroke="#8B5CF6" stroke-width="1.2">
-      <animate attributeName="r" values="16;19;16" dur="2.6s" repeatCount="indefinite"/>
-    </circle>
-    <path d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2 Z" fill="#DDD6FE">
-      <animateTransform attributeName="transform" type="rotate" from="0" to="90" dur="5s" repeatCount="indefinite"/>
-    </path>
-  </g>
-
-  <!-- Stack Pills -->
-  <rect x="28" y="252" width="94" height="26" rx="6" fill="#0B111E" stroke="#1E293B"/>
-  <text x="75" y="269" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="11">TypeScript</text>
-  <rect x="130" y="252" width="102" height="26" rx="6" fill="#0B111E" stroke="#1E293B"/>
-  <text x="181" y="269" text-anchor="middle" fill="#C4B5FD" font-family="ui-monospace, monospace" font-size="11">Shadow DOM</text>
-  <rect x="240" y="252" width="82" height="26" rx="6" fill="#0B111E" stroke="#1E293B"/>
-  <text x="281" y="269" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="11">Groq AI</text>
+  <text x="24" y="194" fill="#8B949E" font-family="ui-monospace, monospace" font-size="11.5">TypeScript · Shadow DOM · Groq AI · MV3</text>
 </svg>
