@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" width="100%" height="100%" role="img" aria-label="skrible and type-racer — Interactive Browser Games">
+  <defs>
+    <linearGradient id="c4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1117"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <radialGradient id="g4" cx="90%" cy="10%" r="60%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="560" height="220" rx="16" fill="url(#c4)"/>
+  <rect width="560" height="220" rx="16" fill="url(#g4)"/>
+  <rect x="1" y="1" width="558" height="218" rx="15" fill="none" stroke="#30363D" stroke-width="1.5"/>
+
+  <rect x="28" y="24" width="138" height="22" rx="11" fill="#451A03" stroke="#78350F"/>
+  <text x="97" y="39" text-anchor="middle" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="10" letter-spacing="0.8">INTERACTIVE WEB</text>
+  <text x="532" y="39" text-anchor="end" fill="#6E7681" font-family="ui-monospace, monospace" font-size="12">↗</text>
+
+  <text x="28" y="84" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="26" font-weight="700">skrible &amp; type-racer</text>
+  <text x="28" y="114" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14">Real-time drawing and typing-speed browser games</text>
+  <text x="28" y="136" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14">exploring responsive state &amp; low-latency UI feedback.</text>
+
+  <rect x="28" y="168" width="92" height="24" rx="6" fill="#161B22" stroke="#30363D"/>
+  <text x="74" y="184" text-anchor="middle" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="11">JavaScript</text>
+  <rect x="128" y="168" width="88" height="24" rx="6" fill="#161B22" stroke="#30363D"/>
+  <text x="172" y="184" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="11">TypeScript</text>
+</svg>
