@@ -13,7 +13,7 @@
 
   <!-- KPI Strip -->
   <text x="32" y="72" fill="#F8FAFC" font-family="ui-monospace, monospace" font-size="22" font-weight="800">359 <tspan fill="#94A3B8" font-size="14" font-weight="400">total contributions</tspan></text>
-  <text x="390" y="72" fill="#10B981" font-family="ui-monospace, monospace" font-size="22" font-weight="800">84 <tspan fill="#94A3B8" font-size="14" font-weight="400">active days (368d window)</tspan></text>
+  <text x="390" y="72" fill="#10B981" font-family="ui-monospace, monospace" font-size="22" font-weight="800">84 <tspan fill="#94A3B8" font-size="14" font-weight="400">active days (369d window)</tspan></text>
 
   <!-- Axis Baseline -->
   <line x1="48" y1="242" x2="1160" y2="242" stroke="#1E2D3D" stroke-width="1"/>
