@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 44" width="1050" height="44" role="img" aria-label="Selected Projects by Category">
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+  </style>
+  <rect width="1050" height="44" fill="#0d1117"/>
+  <text x="38" y="29" class="mono" font-size="13.5" font-weight="600"><tspan fill="#8b949e">vishnu@github</tspan><tspan fill="#79c0ff"> ~ </tspan><tspan fill="#3fb950">$</tspan><tspan fill="#e6edf3"> ls ./projects --by-category</tspan></text>
+  <text x="1012" y="29" text-anchor="end" class="mono" font-size="11.5" fill="#484f58">5 categories · 15 builds</text>
+</svg>

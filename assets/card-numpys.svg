@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 146" width="500" height="146" role="img" aria-label="Numpys">
+  <defs>
+    <linearGradient id="bg_numpys" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#161b22"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </linearGradient>
+    <linearGradient id="top_numpys" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.95"/>
+      <stop offset="60%" stop-color="#79c0ff" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.12"/>
+    </linearGradient>
+    <clipPath id="clip_numpys">
+      <rect x="1" y="1" width="498" height="144" rx="12"/>
+    </clipPath>
+    <filter id="liveGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+    .pulse { animation: pulse 2.2s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+  </style>
+
+  <rect x="1" y="1" width="498" height="144" rx="12" fill="url(#bg_numpys)" stroke="#30363d" stroke-width="1"/>
+  <g clip-path="url(#clip_numpys)">
+    <rect x="0" y="0" width="500" height="3" fill="url(#top_numpys)"/>
+  </g>
+
+  <!-- Repo logo (real asset or clean fallback mark) -->
+  <rect x="22" y="22" width="46" height="46" rx="10" fill="#111720" stroke="#28323e" stroke-width="1"/>
+  <g transform="translate(32,32)"><rect x="3" y="3" width="7" height="7" rx="1.5" fill="none" stroke="#79c0ff" stroke-width="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.5" fill="none" stroke="#a78bfa" stroke-width="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.5" fill="none" stroke="#a78bfa" stroke-width="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="none" stroke="#79c0ff" stroke-width="1.6"/></g>
+
+  <!-- Title & 1-line description -->
+  <text x="82" y="42" class="sans" font-size="18.5" font-weight="700" letter-spacing="-0.2" fill="#e6edf3">Numpys</text>
+  <text x="82" y="64" class="sans" font-size="12.2" fill="#8b949e">Numerical computing &amp; array programming notebooks in Python.</text>
+
+
+  <!-- Real tech pills -->
+  <rect x="22" y="104" width="70" height="23" rx="11.5" fill="#0d1117" stroke="#28323e" stroke-width="1"/>
+  <circle cx="33" cy="115.5" r="2.5" fill="#f37626"/>
+  <text x="42" y="119" class="mono" font-size="10.5" fill="#c9d1d9">Jupyter</text>
+  <rect x="100" y="104" width="64" height="23" rx="11.5" fill="#0d1117" stroke="#28323e" stroke-width="1"/>
+  <circle cx="111" cy="115.5" r="2.5" fill="#3776ab"/>
+  <text x="120" y="119" class="mono" font-size="10.5" fill="#c9d1d9">Python</text>
+  <rect x="172" y="104" width="58" height="23" rx="11.5" fill="#0d1117" stroke="#28323e" stroke-width="1"/>
+  <circle cx="183" cy="115.5" r="2.5" fill="#4dabcf"/>
+  <text x="192" y="119" class="mono" font-size="10.5" fill="#c9d1d9">NumPy</text>
+
+  <!-- Subtle vector arrow indicator -->
+  <path d="M466 119l8-8m0 0h-6m6 0v6" fill="none" stroke="#484f58" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

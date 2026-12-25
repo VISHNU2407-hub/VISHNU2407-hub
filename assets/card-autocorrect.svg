@@ -1,46 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 584 250" width="100%" height="100%" role="img" aria-label="AutoCorrect AI — Chrome MV3 spelling extension">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 146" width="500" height="146" role="img" aria-label="AutoCorrect AI">
   <defs>
-    <pattern id="g1" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#111927" stroke-width="0.7"/>
-    </pattern>
+    <linearGradient id="bg_autocorrect" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#161b22"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </linearGradient>
+    <linearGradient id="top_autocorrect" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.95"/>
+      <stop offset="60%" stop-color="#fbbf24" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.12"/>
+    </linearGradient>
+    <clipPath id="clip_autocorrect">
+      <rect x="1" y="1" width="498" height="144" rx="12"/>
+    </clipPath>
+    <filter id="liveGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
   </defs>
-  <rect width="584" height="250" rx="12" fill="#05080D"/>
-  <rect width="584" height="250" rx="12" fill="url(#g1)"/>
-  <rect x="1" y="1" width="582" height="248" rx="11" fill="none" stroke="#1E2D3D" stroke-width="1.2"/>
 
-  <text x="24" y="34" fill="#00E5FF" font-family="ui-monospace, monospace" font-size="12" font-weight="700">CHROME_MV3 // GROQ_AI</text>
-  <text x="560" y="34" text-anchor="end" fill="#64748B" font-family="ui-monospace, monospace" font-size="13">[01]</text>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+    .pulse { animation: pulse 2.2s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+  </style>
 
-  <text x="24" y="72" fill="#F1F5F9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="25" font-weight="800">AutoCorrect AI</text>
-  <text x="24" y="102" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5">Offline edit-distance dictionary + Groq AI pass in Chrome.</text>
+  <rect x="1" y="1" width="498" height="144" rx="12" fill="url(#bg_autocorrect)" stroke="#30363d" stroke-width="1"/>
+  <g clip-path="url(#clip_autocorrect)">
+    <rect x="0" y="0" width="500" height="3" fill="url(#top_autocorrect)"/>
+  </g>
 
-  <!-- Live Spell Correction Animation Box -->
-  <rect x="24" y="122" width="536" height="68" rx="8" fill="#080D14" stroke="#1E2D3D"/>
-  <text x="42" y="144" fill="#64748B" font-family="ui-monospace, monospace" font-size="11">INPUT_ENGINE // WORD_BOUNDARY_PASS</text>
+  <!-- Repo logo (real asset or clean fallback mark) -->
+  <rect x="22" y="22" width="46" height="46" rx="10" fill="#111720" stroke="#28323e" stroke-width="1"/>
+  <g transform="translate(32,32)"><path d="M5 17 10.5 5l5.5 12M7.2 13h6.6" fill="none" stroke="#f59e0b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 4v5m-2.5-2.5h5" stroke="#e6edf3" stroke-width="1.6" stroke-linecap="round"/></g>
 
-  <text x="42" y="172" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="14.5">fix:</text>
-  <text x="84" y="172" fill="#EF4444" font-family="ui-monospace, monospace" font-size="14.5" text-decoration="line-through">
-    teh
-    <animate attributeName="opacity" values="1;1;0.2;0.2;1" dur="5s" repeatCount="indefinite"/>
-  </text>
-  <text x="122" y="172" fill="#10B981" font-family="ui-monospace, monospace" font-size="14.5" font-weight="700">
-    the
-    <animate attributeName="opacity" values="0.2;0.2;1;1;0.2" dur="5s" repeatCount="indefinite"/>
-  </text>
+  <!-- Title & 1-line description -->
+  <text x="82" y="42" class="sans" font-size="18.5" font-weight="700" letter-spacing="-0.2" fill="#e6edf3">AutoCorrect AI</text>
+  <text x="82" y="64" class="sans" font-size="12.2" fill="#8b949e">Browser spelling corrector with offline edit-distance &amp; Groq AI.</text>
 
-  <text x="180" y="172" fill="#64748B" font-family="ui-monospace, monospace" font-size="14">|</text>
 
-  <text x="206" y="172" fill="#EF4444" font-family="ui-monospace, monospace" font-size="14.5" text-decoration="line-through">
-    recieve
-    <animate attributeName="opacity" values="1;1;0.2;0.2;1" dur="5s" repeatCount="indefinite" begin="1.2s"/>
-  </text>
-  <text x="280" y="172" fill="#10B981" font-family="ui-monospace, monospace" font-size="14.5" font-weight="700">
-    receive
-    <animate attributeName="opacity" values="0.2;0.2;1;1;0.2" dur="5s" repeatCount="indefinite" begin="1.2s"/>
-  </text>
+  <!-- Real tech pills -->
+  <rect x="22" y="104" width="88" height="23" rx="11.5" fill="#0d1117" stroke="#28323e" stroke-width="1"/>
+  <circle cx="33" cy="115.5" r="2.5" fill="#3178c6"/>
+  <text x="42" y="119" class="mono" font-size="10.5" fill="#c9d1d9">TypeScript</text>
+  <rect x="118" y="104" width="88" height="23" rx="11.5" fill="#0d1117" stroke="#28323e" stroke-width="1"/>
+  <circle cx="129" cy="115.5" r="2.5" fill="#9aa4b2"/>
+  <text x="138" y="119" class="mono" font-size="10.5" fill="#c9d1d9">Shadow DOM</text>
+  <rect x="214" y="104" width="70" height="23" rx="11.5" fill="#0d1117" stroke="#28323e" stroke-width="1"/>
+  <circle cx="225" cy="115.5" r="2.5" fill="#f59e0b"/>
+  <text x="234" y="119" class="mono" font-size="10.5" fill="#c9d1d9">Groq AI</text>
 
-  <rect x="476" y="152" width="68" height="24" rx="4" fill="#06281E" stroke="#10B981"/>
-  <text x="510" y="168" text-anchor="middle" fill="#10B981" font-family="ui-monospace, monospace" font-size="11">FIXED</text>
-
-  <text x="24" y="222" fill="#00E5FF" font-family="ui-monospace, monospace" font-size="12.5">TypeScript · Chrome MV3 · Shadow DOM · Groq AI</text>
+  <!-- Subtle vector arrow indicator -->
+  <path d="M466 119l8-8m0 0h-6m6 0v6" fill="none" stroke="#484f58" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
