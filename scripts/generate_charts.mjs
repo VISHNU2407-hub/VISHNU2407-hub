@@ -219,13 +219,26 @@ async function fetchAchievements() {
     });
     if (!res.ok) return [];
     const html = await res.text();
-    const found = new Set();
-    const re = /alt="Achievement:\s*([^"]+)"/gi;
+    const seen = new Set();
+    const items = [];
+    const re = /<img[^>]+src="([^"]+)"[^>]*alt="Achievement:\s*([^"]+)"/gi;
     let m;
     while ((m = re.exec(html)) !== null) {
-      found.add(m[1].trim());
+      const imgUrl = m[1].trim();
+      const name = m[2].trim();
+      if (seen.has(name)) continue;
+      seen.add(name);
+      let dataUri = null;
+      try {
+        const ir = await fetch(imgUrl, { headers: { "User-Agent": "Mozilla/5.0" } });
+        if (ir.ok) {
+          const buf = Buffer.from(await ir.arrayBuffer());
+          dataUri = `data:image/png;base64,${buf.toString("base64")}`;
+        }
+      } catch {}
+      items.push({ name, imgUrl, dataUri });
     }
-    return [...found];
+    return items;
   } catch {
     return [];
   }
@@ -245,37 +258,66 @@ function donutArcPath(cx, cy, rOuter, rInner, startDeg, endDeg) {
   return `M ${x1o.toFixed(2)} ${y1o.toFixed(2)} A ${rOuter} ${rOuter} 0 ${large} 1 ${x2o.toFixed(2)} ${y2o.toFixed(2)} L ${x1i.toFixed(2)} ${y1i.toFixed(2)} A ${rInner} ${rInner} 0 ${large} 0 ${x2i.toFixed(2)} ${y2i.toFixed(2)} Z`;
 }
 
-function achievementBadgeSvg(name, x, y) {
-  const key = name.toLowerCase();
-  let c1 = "#6366f1", c2 = "#38bdf8", icon = "";
-  if (key.includes("galaxy")) {
-    c1 = "#8b5cf6"; c2 = "#22d3ee";
-    icon = `<ellipse cx="0" cy="0" rx="16" ry="6.5" transform="rotate(-24)" fill="none" stroke="#c4b5fd" stroke-width="2"/><circle cx="0" cy="0" r="9" fill="#6366f1"/><circle cx="-3" cy="-2" r="2" fill="#e0e7ff"/>`;
-  } else if (key.includes("pull shark")) {
-    c1 = "#3b82f6"; c2 = "#38bdf8";
-    icon = `<path d="M-8-10v20M8-4v14M-8-10a3 3 0 1 0 0 .1M-8 10a3 3 0 1 0 0 .1M8-4a3 3 0 1 0 0 .1M8 10a3 3 0 1 0 0 .1M-5-8c6 0 13 0 13 4" fill="none" stroke="#e0f2fe" stroke-width="2.1" stroke-linecap="round"/>`;
-  } else if (key.includes("quickdraw")) {
-    c1 = "#f59e0b"; c2 = "#fbbf24";
-    icon = `<path d="M2-13-8 2h7l-2 11L9-2H2l0-11Z" fill="#fef08a" stroke="#f59e0b" stroke-width="1"/>`;
-  } else if (key.includes("yolo")) {
-    c1 = "#ec4899"; c2 = "#a855f7";
-    icon = `<path d="M0-12l3.4 6.9 7.6 1.1-5.5 5.4 1.3 7.6L0 5.4-6.8 9-5.5 1.4-11-4l7.6-1.1Z" fill="#fbcfe8" stroke="#f472b6" stroke-width="1"/>`;
-  } else if (key.includes("starstruck")) {
-    c1 = "#facc15"; c2 = "#f59e0b";
-    icon = `<path d="M0-13l3.6 7.4 8.2 1.2-5.9 5.8 1.4 8.1L0 5.7-7.3 9.5-5.9 1.4-11.8-4.4-3.6-5.6Z" fill="#fef08a"/>`;
-  } else if (key.includes("pair")) {
-    c1 = "#14b8a6"; c2 = "#38bdf8";
-    icon = `<circle cx="-6" cy="-4" r="4.5" fill="#99f6e4"/><circle cx="6" cy="-4" r="4.5" fill="#7dd3fc"/><path d="M-13 9c0-4 3-7 7-7s7 3 7 7M-1 9c0-4 3-7 7-7s7 3 7 7" fill="none" stroke="#e0f2fe" stroke-width="2"/>`;
-  } else {
-    icon = `<circle cx="0" cy="0" r="10" fill="none" stroke="#cbd5e1" stroke-width="2"/><path d="M-4 0l3 3 6-6" fill="none" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round"/>`;
-  }
-
-  return `  <g transform="translate(${x}, ${y})">
-    <polygon points="0,-32 28,-16 28,16 0,32 -28,16 -28,-16" fill="#10182b" stroke="${c1}" stroke-width="2"/>
-    <polygon points="0,-27 23,-13.5 23,13.5 0,27 -23,13.5 -23,-13.5" fill="${c2}" fill-opacity="0.16" stroke="${c2}" stroke-opacity="0.45" stroke-width="1"/>
-    ${icon}
-    <text x="0" y="50" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="#e2e8f0">${escXml(name)}</text>
+function achievementBadgeSvg(ach, x, y, idx = 0) {
+  const name = typeof ach === "string" ? ach : ach.name;
+  const dataUri = typeof ach === "string" ? null : ach.dataUri;
+  const floatDur = (3.8 + (idx % 3) * 0.6).toFixed(1);
+  if (dataUri) {
+    return `  <g transform="translate(${x}, ${y})">
+    <g class="badge-float" style="animation-duration:${floatDur}s;animation-delay:${(idx * 0.4).toFixed(1)}s">
+      <circle cx="0" cy="0" r="36" fill="#0f172a" fill-opacity="0.35" filter="url(#softGlow)"/>
+      <image href="${dataUri}" x="-36" y="-36" width="72" height="72" preserveAspectRatio="xMidYMid meet"/>
+    </g>
+    <text x="0" y="54" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="#e2e8f0">${escXml(name)}</text>
   </g>`;
+  }
+  return `  <g transform="translate(${x}, ${y})">
+    <g class="badge-float" style="animation-duration:${floatDur}s;animation-delay:${(idx * 0.4).toFixed(1)}s">
+      <circle cx="0" cy="0" r="30" fill="#10182b" stroke="#6366f1" stroke-width="2" class="hex-pulse"/>
+      <path d="M-8 0l5 5 11-11" fill="none" stroke="#7dd3fc" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <text x="0" y="54" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="#e2e8f0">${escXml(name)}</text>
+  </g>`;
+}
+
+function buildNeuralNetworkSvg() {
+  // Subtle ambient neural network nodes around edges, header & section gaps (low opacity, behind content!)
+  const nodes = [
+    [18, 48, "#38bdf8"], [16, 152, "#6366f1"], [20, 290, "#22d3ee"], [16, 442, "#a855f7"], [22, 600, "#3b82f6"],
+    [1032, 54, "#a855f7"], [1034, 178, "#38bdf8"], [1028, 326, "#6366f1"], [1034, 480, "#22d3ee"], [1028, 622, "#8b5cf6"],
+    [220, 107, "#38bdf8"], [525, 107, "#818cf8"], [820, 107, "#a855f7"],
+    [275, 220, "#22d3ee"], [525, 220, "#3b82f6"], [775, 220, "#a855f7"],
+    [275, 464, "#38bdf8"], [525, 464, "#a855f7"], [775, 464, "#22d3ee"],
+  ];
+  const edges = [
+    [0,1],[1,2],[2,3],[3,4],
+    [5,6],[6,7],[7,8],[8,9],
+    [0,10],[10,11],[11,12],[12,5],
+    [1,13],[13,14],[14,15],[15,6],
+    [3,16],[16,17],[17,18],[18,8],
+    [10,13],[11,14],[12,15],[14,17],[13,16],[15,18],
+  ];
+  let edgeLines = "";
+  let particles = "";
+  edges.forEach(([a, b], i) => {
+    const [x1, y1, c1] = nodes[a];
+    const [x2, y2] = nodes[b];
+    const dur = (5.0 + (i % 5) * 1.1).toFixed(1);
+    const begin = (i * 0.45).toFixed(2);
+    const pid = `np_${i}`;
+    edgeLines += `<path id="${pid}" d="M ${x1} ${y1} L ${x2} ${y2}" fill="none" stroke="${c1}" stroke-opacity="0.22" stroke-width="0.9"/>\n`;
+    if (i % 2 === 0) {
+      particles += `<circle r="1.9" fill="${c1}" opacity="0.85" filter="url(#nnGlow)"><animateMotion dur="${dur}s" begin="${begin}s" repeatCount="indefinite"><mpath href="#${pid}"/></animateMotion></circle>\n`;
+    }
+  });
+  let nodeDots = "";
+  nodes.forEach(([cx, cy, col], i) => {
+    const begin = (i * 0.35).toFixed(2);
+    nodeDots += `<circle cx="${cx}" cy="${cy}" r="2.2" fill="${col}" opacity="0.55" filter="url(#nnGlow)"><animate attributeName="opacity" values="0.28;0.85;0.28" dur="${(3.2 + (i % 4) * 0.7).toFixed(1)}s" begin="${begin}s" repeatCount="indefinite"/></circle>\n`;
+  });
+  return `  <!-- Subtle animated neural network background layer (behind all cards) -->
+  <g opacity="0.72">
+${edgeLines}${particles}${nodeDots}  </g>`;
 }
 
 function buildDashboardSvg({ profile, totalStars, contrib, streaks, langInfo, achievements }) {
@@ -319,7 +361,9 @@ function buildDashboardSvg({ profile, totalStars, contrib, streaks, langInfo, ac
       else if (ratio <= 0.75) fill = "#26a641";
       else fill = "#39d353";
     }
-    cellsSvg += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cell}" height="${cell}" rx="2.6" fill="${fill}"/>`;
+    const cls = d.count > 0 && d.count / maxDay > 0.5 ? "cell-hot" : "cell-in";
+    const cDelay = (0.1 + col * 0.022).toFixed(2);
+    cellsSvg += `<rect class="${cls}" style="animation-delay:${cDelay}s" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cell}" height="${cell}" rx="2.6" fill="${fill}"/>`;
 
     const ym = d.date.slice(0, 7);
     if (ym !== lastMonth && row === 0 && col >= 2 && col < 51) {
@@ -350,9 +394,8 @@ function buildDashboardSvg({ profile, totalStars, contrib, streaks, langInfo, ac
     curDeg += sweep;
 
     const ly = 72 + idx * 29;
-    legendSvg += `  <circle cx="244" cy="${ly - 4}" r="4.8" fill="${color}"/>\n`;
-    legendSvg += `  <text x="258" y="${ly}" class="sans" font-size="13" fill="#e2e8f0">${escXml(lang)}</text>\n`;
-    legendSvg += `  <text x="454" y="${ly}" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#cbd5e1">${pct}%</text>\n`;
+    const lDelay = (0.4 + idx * 0.1).toFixed(2);
+    legendSvg += `  <g class="legend-in" style="animation-delay:${lDelay}s"><circle cx="244" cy="${ly - 4}" r="4.8" fill="${color}"/><text x="258" y="${ly}" class="sans" font-size="13" fill="#e2e8f0">${escXml(lang)}</text><text x="454" y="${ly}" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#cbd5e1">${pct}%</text></g>\n`;
   });
 
   // Real GitHub Achievements badges (no fakes!)
@@ -362,7 +405,7 @@ function buildDashboardSvg({ profile, totalStars, contrib, streaks, langInfo, ac
     const span = Math.min(410, show.length * 100);
     const startX = 242 - span / 2 + span / (show.length * 2);
     const stepX = span / show.length;
-    achSvg = show.map((name, i) => achievementBadgeSvg(name, startX + i * stepX, 118)).join("\n");
+    achSvg = show.map((name, i) => achievementBadgeSvg(name, startX + i * stepX, 118, i)).join("\n");
   } else {
     achSvg = `  <text x="242" y="128" text-anchor="middle" class="mono" font-size="12" fill="#94a3b8">No public achievements yet</text>`;
   }
@@ -405,6 +448,19 @@ function buildDashboardSvg({ profile, totalStars, contrib, streaks, langInfo, ac
       <stop offset="0%" stop-color="#34d399"/>
       <stop offset="100%" stop-color="#06b6d4"/>
     </linearGradient>
+    <filter id="nnGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="1.6" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="cardSheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#79c0ff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#e0f2fe" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#79c0ff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="donutRevealMask">
+      <circle cx="136" cy="128" r="58" fill="none" stroke="#ffffff" stroke-width="30"
+        stroke-dasharray="365" stroke-dashoffset="365" transform="rotate(-90 136 128)" class="donut-draw"/>
+    </mask>
     <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
       <feGaussianBlur stdDeviation="3.5" result="blur"/>
       <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
@@ -445,10 +501,27 @@ function buildDashboardSvg({ profile, totalStars, contrib, streaks, langInfo, ac
   <style>
     .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
     .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+    .cell-in { animation: cellWave 5.5s ease-in-out infinite; }
+    .cell-hot { animation: cellPulse 2.8s ease-in-out infinite; }
+    .badge-float { animation: floatY 4.2s ease-in-out infinite; }
+    .hex-pulse { animation: borderBreathe 4.2s ease-in-out infinite; }
+    .donut-pulse { animation: donutGlow 5s ease-in-out infinite; }
+    @keyframes cellWave { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
+    @keyframes cellPulse { 0%, 100% { opacity: 0.72; } 50% { opacity: 1; } }
+    @keyframes floatY { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-3.5px); } }
+    @keyframes borderBreathe { 0%, 100% { stroke-opacity: 0.68; } 50% { stroke-opacity: 1; } }
+    @keyframes donutGlow { 0%, 100% { opacity: 0.92; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .cell-in, .cell-hot, .badge-float, .hex-pulse, .donut-pulse {
+        animation: none !important; opacity: 1 !important; transform: none !important;
+      }
+    }
   </style>
 
   <!-- Deep dark obsidian canvas -->
   <rect width="${W}" height="${H}" fill="#0d1117"/>
+
+${buildNeuralNetworkSvg()}
 
   <!-- 1. Header Banner -->
   <g transform="translate(34, 16)">
@@ -486,8 +559,11 @@ function buildDashboardSvg({ profile, totalStars, contrib, streaks, langInfo, ac
       <rect width="232" height="96" fill="url(#g_${id})"/>
       <rect width="232" height="96" fill="url(#statDots)" mask="url(#dotMask)"/>
       <circle cx="248" cy="112" r="78" fill="none" stroke="${ac}" stroke-opacity="0.16" stroke-width="1.2"/>
+      <rect x="-80" y="0" width="76" height="96" fill="url(#cardSheen)">
+        <animate attributeName="x" values="-90;300;300" keyTimes="0;0.32;1" dur="9s" begin="${(idx * 0.7).toFixed(1)}s" repeatCount="indefinite"/>
+      </rect>
     </g>
-    <rect x="0.7" y="0.7" width="230.6" height="94.6" rx="13" fill="none" stroke="url(#b_${id})" stroke-width="1.3"/>
+    <rect x="0.7" y="0.7" width="230.6" height="94.6" rx="13" fill="none" stroke="url(#b_${id})" stroke-width="1.3" class="hex-pulse"/>
     <g transform="translate(22, 34) scale(1.15)">${ico}</g>
     <text x="66" y="48" class="sans" font-size="29" font-weight="700" fill="#f8fafc">${escXml(val)}</text>
     <text x="66" y="70" class="sans" font-size="12.5" fill="#b4c0d4">${escXml(lbl)}</text>
@@ -521,7 +597,9 @@ function buildDashboardSvg({ profile, totalStars, contrib, streaks, langInfo, ac
       <circle cx="0" cy="0" r="${ringR}" fill="none" stroke="#18263d" stroke-width="6.5"/>
       <circle cx="0" cy="0" r="${ringR}" fill="none" stroke="url(#streakGrad)" stroke-width="6.5"
         stroke-linecap="round" stroke-dasharray="${ringCirc.toFixed(1)}" stroke-dashoffset="${dashOffset.toFixed(1)}"
-        transform="rotate(-90)" filter="url(#softGlow)"/>
+        transform="rotate(-90)" filter="url(#softGlow)">
+        <animate attributeName="stroke-dashoffset" from="${ringCirc.toFixed(1)}" to="${dashOffset.toFixed(1)}" dur="1.4s" fill="freeze"/>
+      </circle>
       <!-- Flame glyph -->
       <path d="M0-14c2 6 8 7 8 14a8 8 0 1 1-16 0c0-3 1.5-5.5 3.5-7 0 2.5 1.5 3.5 2.5 3.5-1-3.5 0-7.5 2-10.5Z" fill="#4ade80"/>
       <text x="0" y="56" text-anchor="middle" class="sans" font-size="24" font-weight="700" fill="#f8fafc">${streaks.current}</text>
@@ -539,7 +617,8 @@ function buildDashboardSvg({ profile, totalStars, contrib, streaks, langInfo, ac
     <path d="M24 22l-5 5 5 5m10-10 5 5-5 5m-3-12-4 14" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="50" y="33" class="sans" font-size="16" font-weight="700" fill="#f8fafc">Top Languages</text>
     <text x="456" y="32" text-anchor="end" class="mono" font-size="10.5" fill="#60a5fa">${langInfo.sampled} repos</text>
-${donutSvg}
+    <g class="donut-pulse">
+${donutSvg}    </g>
     <circle cx="136" cy="128" r="44" fill="#0c1221"/>
     <text x="136" y="126" text-anchor="middle" class="mono" font-size="11" fill="#94a3b8">CODE</text>
     <text x="136" y="140" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#e2e8f0">SHARE</text>
