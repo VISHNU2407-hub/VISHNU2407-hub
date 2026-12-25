@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 48" width="1050" height="48" role="img" aria-label="Featured Work — vishnu@github ~ $ cat featured_work.md">
-  <style>
-    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
-  </style>
-  <rect width="1050" height="48" fill="#0d1117"/>
-  <text x="38" y="31" class="mono" font-size="13.5" font-weight="600"><tspan fill="#8b949e">vishnu@github</tspan><tspan fill="#79c0ff"> ~ </tspan><tspan fill="#3fb950">$</tspan><tspan fill="#e6edf3"> cat featured_work.md</tspan></text>
-  <text x="1012" y="31" text-anchor="end" class="mono" font-size="11.5" fill="#484f58">top 3 builds · engineering depth</text>
-</svg>

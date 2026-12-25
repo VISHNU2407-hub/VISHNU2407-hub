@@ -14,17 +14,6 @@
   <img src="./assets/stack-categories.svg" alt="Tech Stack by Category — Frontend, Backend, Mobile/Desktop, Database/Cloud, AI/ML, Tools" width="100%" />
 </p>
 
-<p align="center">
-  <img src="./assets/featured-work-header.svg" alt="Featured Work — vishnu@github ~ $ cat featured_work.md" width="100%" />
-</p>
-<table align="center" width="100%">
-  <tr>
-    <td width="33.33%" valign="top"><a href="https://github.com/VISHNU2407-hub/BunkMate"><img src="./assets/fw-bunkmate-top.svg" alt="BunkMate" width="100%" align="top" /></a><a href="https://github.com/VISHNU2407-hub/BunkMate"><img src="./assets/fw-bunkmate-code.svg" alt="BunkMate GitHub Code" width="64%" align="top" /></a><a href="https://bunkmate-vks.vercel.app"><img src="./assets/fw-bunkmate-live.svg" alt="BunkMate Live Demo" width="36%" align="top" /></a></td>
-    <td width="33.33%" valign="top"><a href="https://github.com/VISHNU2407-hub/spell-check-extension"><img src="./assets/fw-autocorrect.svg" alt="AutoCorrect AI" width="100%" align="top" /></a></td>
-    <td width="33.33%" valign="top"><a href="https://github.com/VISHNU2407-hub/dairy"><img src="./assets/fw-diary-top.svg" alt="Digital Diary" width="100%" align="top" /></a><a href="https://github.com/VISHNU2407-hub/dairy"><img src="./assets/fw-diary-code.svg" alt="Digital Diary GitHub Code" width="64%" align="top" /></a><a href="https://my-dairy-vks.vercel.app"><img src="./assets/fw-diary-live.svg" alt="Digital Diary Live Demo" width="36%" align="top" /></a></td>
-  </tr>
-</table>
-
 <!--
   PROJECT DASHBOARD & LOGO SOURCE MAP
   Every project card is self-contained with its GitHub Code (and Live Demo, where deployed) buttons INSIDE the card.
