@@ -120,9 +120,46 @@
 
   <!-- 1. Header Banner -->
   <g transform="translate(34, 16)">
-    <rect width="982" height="82" rx="14" fill="url(#hdrBg)" stroke="url(#hdrBrd)" stroke-width="1.35"/>
-    <rect width="982" height="82" rx="14" fill="url(#hdrGlowL)"/>
-    <rect width="982" height="82" rx="14" fill="url(#hdrGlowR)"/>
+    <clipPath id="hdrClip"><rect width="982" height="82" rx="14"/></clipPath>
+    <g clip-path="url(#hdrClip)">
+      <rect width="982" height="82" fill="url(#hdrBg)"/>
+      <rect width="982" height="82" fill="url(#hdrGlowL)"/>
+      <rect width="982" height="82" fill="url(#hdrGlowR)"/>
+  <!-- Subtle animated neural network clipped strictly inside header open space -->
+  <g opacity="0.88">
+<path id="np_0" d="M 446 22 L 488 60" fill="none" stroke="#38bdf8" stroke-opacity="0.28" stroke-width="0.9"/>
+<path id="np_1" d="M 446 22 L 536 18" fill="none" stroke="#38bdf8" stroke-opacity="0.28" stroke-width="0.9"/>
+<path id="np_2" d="M 488 60 L 536 18" fill="none" stroke="#818cf8" stroke-opacity="0.28" stroke-width="0.9"/>
+<path id="np_3" d="M 488 60 L 578 58" fill="none" stroke="#818cf8" stroke-opacity="0.28" stroke-width="0.9"/>
+<path id="np_4" d="M 536 18 L 626 26" fill="none" stroke="#22d3ee" stroke-opacity="0.28" stroke-width="0.9"/>
+<path id="np_5" d="M 578 58 L 626 26" fill="none" stroke="#a855f7" stroke-opacity="0.28" stroke-width="0.9"/>
+<path id="np_6" d="M 578 58 L 668 62" fill="none" stroke="#a855f7" stroke-opacity="0.28" stroke-width="0.9"/>
+<path id="np_7" d="M 626 26 L 668 62" fill="none" stroke="#3b82f6" stroke-opacity="0.28" stroke-width="0.9"/>
+<path id="np_8" d="M 626 26 L 714 20" fill="none" stroke="#3b82f6" stroke-opacity="0.28" stroke-width="0.9"/>
+<path id="np_9" d="M 668 62 L 714 20" fill="none" stroke="#22d3ee" stroke-opacity="0.28" stroke-width="0.9"/>
+<path id="np_10" d="M 668 62 L 756 54" fill="none" stroke="#22d3ee" stroke-opacity="0.28" stroke-width="0.9"/>
+<path id="np_11" d="M 714 20 L 756 54" fill="none" stroke="#a855f7" stroke-opacity="0.28" stroke-width="0.9"/>
+<path id="np_12" d="M 714 20 L 794 24" fill="none" stroke="#a855f7" stroke-opacity="0.28" stroke-width="0.9"/>
+<path id="np_13" d="M 756 54 L 794 24" fill="none" stroke="#38bdf8" stroke-opacity="0.28" stroke-width="0.9"/>
+<circle r="1.8" fill="#38bdf8" opacity="0.9" filter="url(#nnGlow)"><animateMotion dur="4.2s" begin="0.00s" repeatCount="indefinite"><mpath href="#np_0"/></animateMotion></circle>
+<circle r="1.8" fill="#818cf8" opacity="0.9" filter="url(#nnGlow)"><animateMotion dur="6.0s" begin="0.70s" repeatCount="indefinite"><mpath href="#np_2"/></animateMotion></circle>
+<circle r="1.8" fill="#22d3ee" opacity="0.9" filter="url(#nnGlow)"><animateMotion dur="4.2s" begin="1.40s" repeatCount="indefinite"><mpath href="#np_4"/></animateMotion></circle>
+<circle r="1.8" fill="#a855f7" opacity="0.9" filter="url(#nnGlow)"><animateMotion dur="6.0s" begin="2.10s" repeatCount="indefinite"><mpath href="#np_6"/></animateMotion></circle>
+<circle r="1.8" fill="#3b82f6" opacity="0.9" filter="url(#nnGlow)"><animateMotion dur="4.2s" begin="2.80s" repeatCount="indefinite"><mpath href="#np_8"/></animateMotion></circle>
+<circle r="1.8" fill="#22d3ee" opacity="0.9" filter="url(#nnGlow)"><animateMotion dur="6.0s" begin="3.50s" repeatCount="indefinite"><mpath href="#np_10"/></animateMotion></circle>
+<circle r="1.8" fill="#a855f7" opacity="0.9" filter="url(#nnGlow)"><animateMotion dur="4.2s" begin="4.20s" repeatCount="indefinite"><mpath href="#np_12"/></animateMotion></circle>
+<circle cx="446" cy="22" r="2.2" fill="#38bdf8" opacity="0.65" filter="url(#nnGlow)"><animate attributeName="opacity" values="0.3;0.9;0.3" dur="3.0s" begin="0.00s" repeatCount="indefinite"/></circle>
+<circle cx="488" cy="60" r="2.2" fill="#818cf8" opacity="0.65" filter="url(#nnGlow)"><animate attributeName="opacity" values="0.3;0.9;0.3" dur="3.6s" begin="0.30s" repeatCount="indefinite"/></circle>
+<circle cx="536" cy="18" r="2.2" fill="#22d3ee" opacity="0.65" filter="url(#nnGlow)"><animate attributeName="opacity" values="0.3;0.9;0.3" dur="4.2s" begin="0.60s" repeatCount="indefinite"/></circle>
+<circle cx="578" cy="58" r="2.2" fill="#a855f7" opacity="0.65" filter="url(#nnGlow)"><animate attributeName="opacity" values="0.3;0.9;0.3" dur="4.8s" begin="0.90s" repeatCount="indefinite"/></circle>
+<circle cx="626" cy="26" r="2.2" fill="#3b82f6" opacity="0.65" filter="url(#nnGlow)"><animate attributeName="opacity" values="0.3;0.9;0.3" dur="3.0s" begin="1.20s" repeatCount="indefinite"/></circle>
+<circle cx="668" cy="62" r="2.2" fill="#22d3ee" opacity="0.65" filter="url(#nnGlow)"><animate attributeName="opacity" values="0.3;0.9;0.3" dur="3.6s" begin="1.50s" repeatCount="indefinite"/></circle>
+<circle cx="714" cy="20" r="2.2" fill="#a855f7" opacity="0.65" filter="url(#nnGlow)"><animate attributeName="opacity" values="0.3;0.9;0.3" dur="4.2s" begin="1.80s" repeatCount="indefinite"/></circle>
+<circle cx="756" cy="54" r="2.2" fill="#38bdf8" opacity="0.65" filter="url(#nnGlow)"><animate attributeName="opacity" values="0.3;0.9;0.3" dur="4.8s" begin="2.10s" repeatCount="indefinite"/></circle>
+<circle cx="794" cy="24" r="2.2" fill="#6366f1" opacity="0.65" filter="url(#nnGlow)"><animate attributeName="opacity" values="0.3;0.9;0.3" dur="3.0s" begin="2.40s" repeatCount="indefinite"/></circle>
+  </g>
+    </g>
+    <rect width="982" height="82" rx="14" fill="none" stroke="url(#hdrBrd)" stroke-width="1.35"/>
   <!-- Subtle animated neural network inside header open space only -->
   <g opacity="0.88">
 <path id="np_0" d="M 446 22 L 488 60" fill="none" stroke="#38bdf8" stroke-opacity="0.28" stroke-width="0.9"/>

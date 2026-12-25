@@ -560,10 +560,14 @@ function buildDashboardSvg({ profile, totalStars, contrib, streaks, langSegments
 
   <!-- 1. Header Banner -->
   <g transform="translate(34, 16)">
-    <rect width="982" height="82" rx="14" fill="url(#hdrBg)" stroke="url(#hdrBrd)" stroke-width="1.35"/>
-    <rect width="982" height="82" rx="14" fill="url(#hdrGlowL)"/>
-    <rect width="982" height="82" rx="14" fill="url(#hdrGlowR)"/>
+    <clipPath id="hdrClip"><rect width="982" height="82" rx="14"/></clipPath>
+    <g clip-path="url(#hdrClip)">
+      <rect width="982" height="82" fill="url(#hdrBg)"/>
+      <rect width="982" height="82" fill="url(#hdrGlowL)"/>
+      <rect width="982" height="82" fill="url(#hdrGlowR)"/>
 ${buildNeuralNetworkSvg()}
+    </g>
+    <rect width="982" height="82" rx="14" fill="none" stroke="url(#hdrBrd)" stroke-width="1.35"/>
     <!-- Bars icon -->
     <g transform="translate(26, 25)" fill="#38bdf8">
       <rect x="0" y="13" width="6.5" height="17" rx="2.5"/>
