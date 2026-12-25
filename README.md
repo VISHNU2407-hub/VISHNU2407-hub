@@ -104,3 +104,8 @@
     </tr>
   </table>
 </details>
+
+
+<p align="center">
+  <img src="./assets/stats-dashboard.svg" alt="Dynamic GitHub Stats Dashboard — VISHNU2407-hub" width="100%" />
+</p>

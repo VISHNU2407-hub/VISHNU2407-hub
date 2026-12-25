@@ -1,15 +1,37 @@
-name: Refresh GitHub Data Charts
+name: Refresh GitHub Stats Dashboard
 
 on:
   schedule:
+    # Daily fallback refresh captures activity across all repositories
     - cron: "0 2 * * *"
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "assets/stats-dashboard.svg"
+  watch:
+    types: [started]
+  fork:
+  issues:
+    types: [opened, edited, closed, reopened]
+  pull_request:
+    types: [opened, closed, reopened, synchronize]
+  pull_request_review:
+    types: [submitted]
+  create:
+  repository_dispatch:
+    types: [refresh-stats]
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: stats-dashboard
+  cancel-in-progress: true
+
 jobs:
-  update-charts:
+  update-stats:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -20,19 +42,20 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Generate real-data SVGs
+      - name: Generate real-data GitHub Stats Dashboard
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          GITHUB_OWNER: ${{ github.repository_owner }}
         run: node scripts/generate_charts.mjs
 
-      - name: Commit updated charts
+      - name: Commit updated stats dashboard
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/activity.svg assets/languages.svg assets/timeline.svg assets/commits.svg
+          git add assets/stats-dashboard.svg
           if git diff --cached --quiet; then
-            echo "No chart changes to commit."
+            echo "No stats changes to commit."
           else
-            git commit -m "chore: refresh GitHub data charts"
+            git commit -m "chore: refresh GitHub stats dashboard"
             git push
           fi

@@ -1,38 +1,28 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const OWNER = "VISHNU2407-hub";
+const OWNER = process.env.GITHUB_OWNER || "VISHNU2407-hub";
 const TOKEN = process.env.GITHUB_TOKEN || "";
 const ASSETS_DIR = path.resolve("assets");
 fs.mkdirSync(ASSETS_DIR, { recursive: true });
 
-const MAIN_REPOS = [
-  { repo: "BunkMate", label: "BunkMate" },
-  { repo: "spell-check-extension", label: "AutoCorrect AI" },
-  { repo: "skrible", label: "Collaborative Scribble" },
-  { repo: "focus-player", label: "Stillness" },
-  { repo: "yt-downloader", label: "yt-downloader" },
-  { repo: "GenQr", label: "GenQr" },
-  { repo: "cn-roadmap", label: "cn-roadmap" },
-  { repo: "dairy", label: "Digital Diary" },
-  { repo: "tracker", label: "Life System" },
-  { repo: "intern", label: "InternIQ" },
-  { repo: "Fake-Seed-Detector", label: "Fake-Seed-Detector" },
-];
-
 const LANG_COLORS = {
-  TypeScript: "#00E5FF",
-  JavaScript: "#FACC15",
-  Python: "#10B981",
-  HTML: "#38BDF8",
-  CSS: "#60A5FA",
-  Dart: "#22D3EE",
-  Other: "#64748B",
+  JavaScript: "#3b82f6",
+  TypeScript: "#38bdf8",
+  Dart: "#14b8a6",
+  Python: "#facc15",
+  HTML: "#f97316",
+  CSS: "#a855f7",
+  "Jupyter Notebook": "#fb923c",
+  Others: "#64748b",
+  Other: "#64748b",
 };
+
+const PALETTE_FALLBACK = ["#3b82f6", "#a855f7", "#facc15", "#14b8a6", "#f43f5e", "#64748b"];
 
 function apiHeaders(extra = {}) {
   const h = {
-    "User-Agent": "VISHNU2407-hub-chart-generator",
+    "User-Agent": `${OWNER}-stats-dashboard`,
     Accept: "application/vnd.github+json",
     ...extra,
   };
@@ -48,92 +38,27 @@ function escXml(s) {
     .replaceAll('"', "&quot;");
 }
 
+function formatNum(n) {
+  if (typeof n !== "number" || Number.isNaN(n)) return "—";
+  if (n >= 1000000) return `${(n / 1000000).toFixed(1).replace(/\.0$/, "")}M`;
+  if (n >= 1000) return `${(n / 1000).toFixed(1).replace(/\.0$/, "")}k`;
+  return String(n);
+}
+
 async function fetchJson(url) {
   const res = await fetch(url, { headers: apiHeaders() });
   const remaining = res.headers.get("x-ratelimit-remaining");
-  if (!res.ok) {
-    throw new Error(`HTTP ${res.status} for ${url} (remaining=${remaining})`);
-  }
-  return { data: await res.json(), remaining: remaining ? Number(remaining) : null, headers: res.headers };
+  if (!res.ok) throw new Error(`HTTP ${res.status} for ${url} (remaining=${remaining})`);
+  return { data: await res.json(), remaining: remaining ? Number(remaining) : null };
 }
 
-async function fetchContributions() {
-  if (TOKEN) {
-    const query = `
-      query($login: String!) {
-        user(login: $login) {
-          contributionsCollection {
-            contributionCalendar {
-              totalContributions
-              weeks {
-                contributionDays {
-                  date
-                  contributionCount
-                }
-              }
-            }
-          }
-        }
-      }
-    `;
-    const res = await fetch("https://api.github.com/graphql", {
-      method: "POST",
-      headers: apiHeaders({ "Content-Type": "application/json" }),
-      body: JSON.stringify({ query, variables: { login: OWNER } }),
-    });
-    if (res.ok) {
-      const json = await res.json();
-      const cal = json?.data?.user?.contributionsCollection?.contributionCalendar;
-      if (cal) {
-        const days = cal.weeks.flatMap((w) =>
-          w.contributionDays.map((d) => ({ date: d.date, count: d.contributionCount }))
-        );
-        return { source: "graphql", total: cal.totalContributions, days };
-      }
-    }
-  }
-
-  // Public fallback: parse GitHub contributions calendar HTML
-  const res = await fetch(`https://github.com/users/${OWNER}/contributions`, {
-    headers: { "User-Agent": "Mozilla/5.0" },
-  });
-  if (!res.ok) throw new Error(`Failed contributions HTML: ${res.status}`);
-  const html = await res.text();
-
-  const totalMatch = html.match(/(\d[\d,]*)\s+contributions?\s+in\s+the\s+last\s+year/i);
-  const totalFromHeading = totalMatch ? Number(totalMatch[1].replaceAll(",", "")) : null;
-
-  // Match td cells with data-date and their id -> tool-tip for="id"
-  const idToDate = new Map();
-  const tdRegex = /id="(contribution-day-component-[^"]+)"[^>]*data-date="(\d{4}-\d{2}-\d{2})"/g;
-  let m;
-  while ((m = tdRegex.exec(html)) !== null) {
-    idToDate.set(m[1], m[2]);
-  }
-  // Also handle reversed attribute order (data-date before id)
-  const tdRegex2 = /data-date="(\d{4}-\d{2}-\d{2})"[^>]*id="(contribution-day-component-[^"]+)"/g;
-  while ((m = tdRegex2.exec(html)) !== null) {
-    idToDate.set(m[2], m[1]);
-  }
-
-  const days = [];
-  const tipRegex = /<tool-tip[^>]*for="(contribution-day-component-[^"]+)"[^>]*>([^<]+)<\/tool-tip>/g;
-  while ((m = tipRegex.exec(html)) !== null) {
-    const date = idToDate.get(m[1]);
-    if (!date) continue;
-    const text = m[2].trim();
-    let count = 0;
-    const numMatch = text.match(/^(\d+)\s+contributions?/i);
-    if (numMatch) count = Number(numMatch[1]);
-    days.push({ date, count });
-  }
-
-  days.sort((a, b) => a.date.localeCompare(b.date));
-  const sumDays = days.reduce((acc, d) => acc + d.count, 0);
+async function fetchUserProfile() {
+  const { data } = await fetchJson(`https://api.github.com/users/${OWNER}`);
   return {
-    source: "github-contributions-html",
-    total: totalFromHeading ?? sumDays,
-    days,
+    login: data.login,
+    publicRepos: data.public_repos ?? 0,
+    followers: data.followers ?? 0,
+    following: data.following ?? 0,
   };
 }
 
@@ -152,11 +77,113 @@ async function fetchAllOwnRepos() {
   return repos;
 }
 
+async function fetchGraphQLContributions() {
+  if (!TOKEN) return null;
+  const query = `
+    query($login: String!) {
+      user(login: $login) {
+        contributionsCollection {
+          totalCommitContributions
+          restrictedContributionsCount
+          totalPullRequestContributions
+          totalIssueContributions
+          totalPullRequestReviewContributions
+          contributionCalendar {
+            totalContributions
+            weeks {
+              contributionDays {
+                date
+                contributionCount
+              }
+            }
+          }
+        }
+      }
+    }
+  `;
+  const res = await fetch("https://api.github.com/graphql", {
+    method: "POST",
+    headers: apiHeaders({ "Content-Type": "application/json" }),
+    body: JSON.stringify({ query, variables: { login: OWNER } }),
+  });
+  if (!res.ok) return null;
+  const json = await res.json();
+  const col = json?.data?.user?.contributionsCollection;
+  if (!col?.contributionCalendar) return null;
+  const days = col.contributionCalendar.weeks.flatMap((w) =>
+    w.contributionDays.map((d) => ({ date: d.date, count: d.contributionCount }))
+  );
+  return {
+    source: "graphql",
+    total: col.contributionCalendar.totalContributions,
+    commits: (col.totalCommitContributions || 0) + (col.restrictedContributionsCount || 0),
+    prs: col.totalPullRequestContributions || 0,
+    issues: col.totalIssueContributions || 0,
+    reviews: col.totalPullRequestReviewContributions || 0,
+    days,
+  };
+}
+
+async function fetchContributionsFallback() {
+  const res = await fetch(`https://github.com/users/${OWNER}/contributions`, {
+    headers: { "User-Agent": "Mozilla/5.0" },
+  });
+  if (!res.ok) throw new Error(`Failed contributions HTML: ${res.status}`);
+  const html = await res.text();
+  const totalMatch = html.match(/(\d[\d,]*)\s+contributions?\s+in\s+the\s+last\s+year/i);
+  const totalFromHeading = totalMatch ? Number(totalMatch[1].replaceAll(",", "")) : null;
+
+  const idToDate = new Map();
+  let m;
+  const r1 = /id="(contribution-day-component-[^"]+)"[^>]*data-date="(\d{4}-\d{2}-\d{2})"/g;
+  while ((m = r1.exec(html)) !== null) idToDate.set(m[1], m[2]);
+  const r2 = /data-date="(\d{4}-\d{2}-\d{2})"[^>]*id="(contribution-day-component-[^"]+)"/g;
+  while ((m = r2.exec(html)) !== null) idToDate.set(m[2], m[1]);
+
+  const days = [];
+  const tipRegex = /<tool-tip[^>]*for="(contribution-day-component-[^"]+)"[^>]*>([^<]+)<\/tool-tip>/g;
+  while ((m = tipRegex.exec(html)) !== null) {
+    const date = idToDate.get(m[1]);
+    if (!date) continue;
+    const text = m[2].trim();
+    const numMatch = text.match(/^(\d+)\s+contributions?/i);
+    days.push({ date, count: numMatch ? Number(numMatch[1]) : 0 });
+  }
+  days.sort((a, b) => a.date.localeCompare(b.date));
+  const sumDays = days.reduce((a, d) => a + d.count, 0);
+  return {
+    source: "github-contributions-html",
+    total: totalFromHeading ?? sumDays,
+    commits: totalFromHeading ?? sumDays, // fallback when no GraphQL token is available
+    days,
+  };
+}
+
+function computeStreaks(days) {
+  let longest = 0;
+  let run = 0;
+  for (const d of days) {
+    if (d.count > 0) {
+      run++;
+      if (run > longest) longest = run;
+    } else {
+      run = 0;
+    }
+  }
+  // Current streak: count backwards from most recent day (allow today to be 0 if yesterday was active)
+  let current = 0;
+  let idx = days.length - 1;
+  if (idx >= 0 && days[idx].count === 0) idx--;
+  while (idx >= 0 && days[idx].count > 0) {
+    current++;
+    idx--;
+  }
+  return { current, longest };
+}
+
 async function fetchLanguageBytes(repos) {
   const totals = {};
   let sampled = 0;
-  let skipped = 0;
-
   for (const r of repos) {
     try {
       const { data, remaining } = await fetchJson(
@@ -164,310 +191,411 @@ async function fetchLanguageBytes(repos) {
       );
       sampled++;
       for (const [lang, bytes] of Object.entries(data)) {
+        if (lang === "Jupyter Notebook") continue; // track real code share cleanly
         totals[lang] = (totals[lang] || 0) + bytes;
       }
-      if (remaining !== null && remaining <= 12) {
-        // Reserve remaining calls for commit counts
-        skipped = repos.length - sampled;
-        break;
-      }
+      if (remaining !== null && remaining <= 3) break;
     } catch {
-      skipped = repos.length - sampled;
+      // Fallback: if unauthenticated REST limit hits, count repo primary languages below
       break;
     }
   }
-  return { totals, sampled, skipped, totalOwnRepos: repos.length };
+  if (Object.keys(totals).length === 0 || (sampled < Math.min(10, repos.length) && !TOKEN)) {
+    const primary = {};
+    for (const r of repos) {
+      if (r.language && r.language !== "Jupyter Notebook") {
+        primary[r.language] = (primary[r.language] || 0) + Math.max(1, r.size || 1);
+      }
+    }
+    return { totals: primary, sampled: repos.length, source: "repo-primary-language" };
+  }
+  return { totals, sampled, source: "repo-languages-api" };
 }
 
-async function fetchCommitCount(repoName, defaultBranch) {
+async function fetchAchievements() {
   try {
-    const url = `https://api.github.com/repos/${OWNER}/${repoName}/commits?sha=${encodeURIComponent(defaultBranch)}&per_page=1`;
-    const res = await fetch(url, { headers: apiHeaders() });
-    if (res.ok) {
-      const link = res.headers.get("link") || "";
-      const m = link.match(/[?&]page=(\d+)>;\s*rel="last"/);
-      if (m) return Number(m[1]);
-      const arr = await res.json();
-      return Array.isArray(arr) ? arr.length : null;
-    }
-  } catch {
-    // Fallback below
-  }
-
-  // Public HTML fallback (0 REST API quota)
-  try {
-    const res = await fetch(`https://github.com/${OWNER}/${repoName}`, {
+    const res = await fetch(`https://github.com/${OWNER}?tab=achievements`, {
       headers: { "User-Agent": "Mozilla/5.0" },
     });
-    if (res.ok) {
-      const html = await res.text();
-      const m = html.match(/"commitCount"\s*:\s*(\d+)/) || html.match(/(\d[\d,]*)\s+Commits?/i);
-      if (m) return Number(m[1].replaceAll(",", ""));
+    if (!res.ok) return [];
+    const html = await res.text();
+    const found = new Set();
+    const re = /alt="Achievement:\s*([^"]+)"/gi;
+    let m;
+    while ((m = re.exec(html)) !== null) {
+      found.add(m[1].trim());
     }
-  } catch {}
-  return null;
+    return [...found];
+  } catch {
+    return [];
+  }
 }
 
-function buildActivitySvg(contrib) {
-  const days = contrib.days;
-  const activeDays = days.filter((d) => d.count > 0).length;
-  const maxDay = days.reduce((m, d) => Math.max(m, d.count), 0);
+function donutArcPath(cx, cy, rOuter, rInner, startDeg, endDeg) {
+  const rad = (deg) => ((deg - 90) * Math.PI) / 180;
+  const x1o = cx + rOuter * Math.cos(rad(startDeg));
+  const y1o = cy + rOuter * Math.sin(rad(startDeg));
+  const x2o = cx + rOuter * Math.cos(rad(endDeg));
+  const y2o = cy + rOuter * Math.sin(rad(endDeg));
+  const x1i = cx + rInner * Math.cos(rad(endDeg));
+  const y1i = cy + rInner * Math.sin(rad(endDeg));
+  const x2i = cx + rInner * Math.cos(rad(startDeg));
+  const y2i = cy + rInner * Math.sin(rad(startDeg));
+  const large = endDeg - startDeg > 180 ? 1 : 0;
+  return `M ${x1o.toFixed(2)} ${y1o.toFixed(2)} A ${rOuter} ${rOuter} 0 ${large} 1 ${x2o.toFixed(2)} ${y2o.toFixed(2)} L ${x1i.toFixed(2)} ${y1i.toFixed(2)} A ${rInner} ${rInner} 0 ${large} 0 ${x2i.toFixed(2)} ${y2i.toFixed(2)} Z`;
+}
 
-  // Aggregate by ISO week (7-day buckets from oldest to newest)
-  const weeks = [];
-  for (let i = 0; i < days.length; i += 7) {
-    const slice = days.slice(i, i + 7);
-    const sum = slice.reduce((a, d) => a + d.count, 0);
-    weeks.push({ start: slice[0].date, sum });
+function achievementBadgeSvg(name, x, y) {
+  const key = name.toLowerCase();
+  let c1 = "#6366f1", c2 = "#38bdf8", icon = "";
+  if (key.includes("galaxy")) {
+    c1 = "#8b5cf6"; c2 = "#22d3ee";
+    icon = `<ellipse cx="0" cy="0" rx="16" ry="6.5" transform="rotate(-24)" fill="none" stroke="#c4b5fd" stroke-width="2"/><circle cx="0" cy="0" r="9" fill="#6366f1"/><circle cx="-3" cy="-2" r="2" fill="#e0e7ff"/>`;
+  } else if (key.includes("pull shark")) {
+    c1 = "#3b82f6"; c2 = "#38bdf8";
+    icon = `<path d="M-8-10v20M8-4v14M-8-10a3 3 0 1 0 0 .1M-8 10a3 3 0 1 0 0 .1M8-4a3 3 0 1 0 0 .1M8 10a3 3 0 1 0 0 .1M-5-8c6 0 13 0 13 4" fill="none" stroke="#e0f2fe" stroke-width="2.1" stroke-linecap="round"/>`;
+  } else if (key.includes("quickdraw")) {
+    c1 = "#f59e0b"; c2 = "#fbbf24";
+    icon = `<path d="M2-13-8 2h7l-2 11L9-2H2l0-11Z" fill="#fef08a" stroke="#f59e0b" stroke-width="1"/>`;
+  } else if (key.includes("yolo")) {
+    c1 = "#ec4899"; c2 = "#a855f7";
+    icon = `<path d="M0-12l3.4 6.9 7.6 1.1-5.5 5.4 1.3 7.6L0 5.4-6.8 9-5.5 1.4-11-4l7.6-1.1Z" fill="#fbcfe8" stroke="#f472b6" stroke-width="1"/>`;
+  } else if (key.includes("starstruck")) {
+    c1 = "#facc15"; c2 = "#f59e0b";
+    icon = `<path d="M0-13l3.6 7.4 8.2 1.2-5.9 5.8 1.4 8.1L0 5.7-7.3 9.5-5.9 1.4-11.8-4.4-3.6-5.6Z" fill="#fef08a"/>`;
+  } else if (key.includes("pair")) {
+    c1 = "#14b8a6"; c2 = "#38bdf8";
+    icon = `<circle cx="-6" cy="-4" r="4.5" fill="#99f6e4"/><circle cx="6" cy="-4" r="4.5" fill="#7dd3fc"/><path d="M-13 9c0-4 3-7 7-7s7 3 7 7M-1 9c0-4 3-7 7-7s7 3 7 7" fill="none" stroke="#e0f2fe" stroke-width="2"/>`;
+  } else {
+    icon = `<circle cx="0" cy="0" r="10" fill="none" stroke="#cbd5e1" stroke-width="2"/><path d="M-4 0l3 3 6-6" fill="none" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round"/>`;
   }
-  const maxWeek = Math.max(1, ...weeks.map((w) => w.sum));
 
-  // Monthly totals for takeaway
-  const byMonth = {};
-  for (const d of days) {
-    const ym = d.date.slice(0, 7);
-    byMonth[ym] = (byMonth[ym] || 0) + d.count;
-  }
-  const peakMonthEntry = Object.entries(byMonth).sort((a, b) => b[1] - a[1])[0];
-  const peakMonthLabel = peakMonthEntry ? `${peakMonthEntry[0]} (${peakMonthEntry[1]} commits)` : "N/A";
+  return `  <g transform="translate(${x}, ${y})">
+    <polygon points="0,-32 28,-16 28,16 0,32 -28,16 -28,-16" fill="#10182b" stroke="${c1}" stroke-width="2"/>
+    <polygon points="0,-27 23,-13.5 23,13.5 0,27 -23,13.5 -23,-13.5" fill="${c2}" fill-opacity="0.16" stroke="${c2}" stroke-opacity="0.45" stroke-width="1"/>
+    ${icon}
+    <text x="0" y="50" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="#e2e8f0">${escXml(name)}</text>
+  </g>`;
+}
 
-  const chartX = 48;
-  const chartY = 92;
-  const chartW = 1112;
-  const chartH = 150;
-  const barGap = 4;
-  const barW = Math.max(6, (chartW - barGap * (weeks.length - 1)) / weeks.length);
+function buildDashboardSvg({ profile, totalStars, contrib, streaks, langInfo, achievements }) {
+  const W = 1050, H = 706;
+  const updated = new Date().toISOString().slice(0, 10);
 
-  let bars = "";
+  // KPI values (100% real data)
+  const commitsVal = formatNum(contrib.commits);
+  const commitsLabel = contrib.source === "graphql" ? "Total Commits (1y)" : "Contributions (1y)";
+  const starsVal = String(totalStars);
+  const reposVal = String(profile.publicRepos);
+  const followersVal = String(profile.followers);
+
+  // Heatmap grid: 52 weeks x 7 rows (clean gap below title!)
+  const days = contrib.days.slice(-364);
+  const maxDay = Math.max(1, ...days.map((d) => d.count));
+  const cell = 12.2, gap = 2.8, pitch = cell + gap;
+  const gridX = 96, gridY = 300;
+
+  // Pad to align first day to weekday row (0=Sun..6=Sat)
+  const firstDow = days.length ? new Date(days[0].date + "T00:00:00Z").getUTCDay() : 0;
+  let cellsSvg = "";
   let monthLabels = "";
   let lastMonth = "";
+  let curCol = 0;
 
-  weeks.forEach((w, idx) => {
-    const x = chartX + idx * (barW + barGap);
-    const h = w.sum === 0 ? 3 : Math.max(6, (w.sum / maxWeek) * chartH);
-    const y = chartY + chartH - h;
-    const fill = w.sum === 0 ? "#131D2E" : w.sum >= maxWeek * 0.65 ? "#00E5FF" : "#0EA5E9";
-    bars += `  <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${fill}"/>\n`;
+  for (let i = 0; i < days.length; i++) {
+    const pos = i + firstDow;
+    const col = Math.floor(pos / 7);
+    const row = pos % 7;
+    curCol = col;
+    const d = days[i];
+    const x = gridX + col * pitch;
+    const y = gridY + row * pitch;
 
-    const ym = w.start.slice(0, 7);
-    if (ym !== lastMonth && idx % 4 === 0 || (ym !== lastMonth && idx > 0)) {
-      // Show clean MMM label every time month changes (skip crowded first partial week)
-      if (idx > 1 && idx < weeks.length - 2) {
-        const dt = new Date(w.start + "T00:00:00Z");
-        const mStr = dt.toLocaleString("en-US", { month: "short", timeZone: "UTC" });
-        monthLabels += `  <text x="${x.toFixed(1)}" y="${chartY + chartH + 22}" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="12">${mStr}</text>\n`;
-      }
+    let fill = "#162032";
+    if (d.count > 0) {
+      const ratio = d.count / maxDay;
+      if (ratio <= 0.25) fill = "#0e4429";
+      else if (ratio <= 0.5) fill = "#006d32";
+      else if (ratio <= 0.75) fill = "#26a641";
+      else fill = "#39d353";
+    }
+    cellsSvg += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cell}" height="${cell}" rx="2.6" fill="${fill}"/>`;
+
+    const ym = d.date.slice(0, 7);
+    if (ym !== lastMonth && row === 0 && col >= 2 && col < 51) {
+      const mStr = new Date(d.date + "T00:00:00Z").toLocaleString("en-US", { month: "short", timeZone: "UTC" });
+      monthLabels += `<text x="${x.toFixed(1)}" y="${gridY - 10}" class="mono" font-size="10.5" fill="#94a3b8">${mStr}</text>`;
       lastMonth = ym;
     }
-  });
+  }
 
-  const takeaway = `Takeaway: ${contrib.total} contributions across ${activeDays} active days in the last 12 months (peak month: ${peakMonthLabel}).`;
+  // Donut chart from real language bytes
+  const entries = Object.entries(langInfo.totals).sort((a, b) => b[1] - a[1]);
+  const totalBytes = entries.reduce((a, [, b]) => a + b, 0) || 1;
+  const top4 = entries.slice(0, 4);
+  const otherBytes = entries.slice(4).reduce((a, [, b]) => a + b, 0);
+  const segments = otherBytes > 0 ? [...top4, ["Others", otherBytes]] : top4;
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" height="100%" role="img" aria-label="12-month GitHub activity chart: ${contrib.total} contributions across ${activeDays} active days">
-  <defs>
-    <pattern id="actGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#0F172A" stroke-width="0.7"/>
-    </pattern>
-  </defs>
-  <rect width="1200" height="320" rx="12" fill="#05080D"/>
-  <rect width="1200" height="320" rx="12" fill="url(#actGrid)"/>
-  <rect x="1" y="1" width="1198" height="318" rx="11" fill="none" stroke="#1E2D3D" stroke-width="1.2"/>
-
-  <text x="32" y="38" fill="#00E5FF" font-family="ui-monospace, monospace" font-size="13" font-weight="700">01 // CONTRIBUTION_ACTIVITY (LAST 12 MONTHS)</text>
-  <text x="1168" y="38" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="13">WEEKLY_BUCKETS · MAX/DAY: ${maxDay}</text>
-
-  <!-- KPI Strip -->
-  <text x="32" y="72" fill="#F8FAFC" font-family="ui-monospace, monospace" font-size="22" font-weight="800">${contrib.total} <tspan fill="#94A3B8" font-size="14" font-weight="400">total contributions</tspan></text>
-  <text x="390" y="72" fill="#10B981" font-family="ui-monospace, monospace" font-size="22" font-weight="800">${activeDays} <tspan fill="#94A3B8" font-size="14" font-weight="400">active days (${days.length}d window)</tspan></text>
-
-  <!-- Axis Baseline -->
-  <line x1="${chartX}" y1="${chartY + chartH}" x2="${chartX + chartW}" y2="${chartY + chartH}" stroke="#1E2D3D" stroke-width="1"/>
-${bars}${monthLabels}
-  <!-- One-line takeaway -->
-  <text x="32" y="298" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14">${escXml(takeaway)}</text>
-</svg>`;
-}
-
-function buildLanguagesSvg(langInfo) {
-  const nbBytes = langInfo.totals["Jupyter Notebook"] || 0;
-  const codeEntries = Object.entries(langInfo.totals)
-    .filter(([k]) => k !== "Jupyter Notebook")
-    .sort((a, b) => b[1] - a[1]);
-
-  const totalCodeBytes = codeEntries.reduce((a, [, b]) => a + b, 0) || 1;
-  const top5 = codeEntries.slice(0, 5);
-  const otherBytes = codeEntries.slice(5).reduce((a, [, b]) => a + b, 0);
-  const segments = otherBytes > 0 ? [...top5, ["Other", otherBytes]] : top5;
-
-  const barX = 32;
-  const barY = 92;
-  const barW = 1136;
-  const barH = 34;
-
-  let rects = "";
-  let curX = barX;
-  let legend = "";
-  let legX = 32;
-
+  let curDeg = 0;
+  let donutSvg = "";
+  let legendSvg = "";
   segments.forEach(([lang, bytes], idx) => {
-    const pct = (bytes / totalCodeBytes) * 100;
-    const w = idx === segments.length - 1 ? barX + barW - curX : (bytes / totalCodeBytes) * barW;
-    const color = LANG_COLORS[lang] || "#38BDF8";
-    rects += `  <rect x="${curX.toFixed(1)}" y="${barY}" width="${Math.max(2, w).toFixed(1)}" height="${barH}" fill="${color}"/>\n`;
-    curX += w;
+    const frac = bytes / totalBytes;
+    const pct = (frac * 100).toFixed(1);
+    const sweep = idx === segments.length - 1 ? 360 - curDeg : frac * 360;
+    const color = LANG_COLORS[lang] || PALETTE_FALLBACK[idx % PALETTE_FALLBACK.length];
+    if (sweep > 0.5) {
+      donutSvg += `  <path d="${donutArcPath(136, 128, 70, 46, curDeg, curDeg + sweep - 1.2)}" fill="${color}"/>\n`;
+    }
+    curDeg += sweep;
 
-    const kb = (bytes / 1024).toFixed(0);
-    legend += `  <rect x="${legX}" y="146" width="12" height="12" rx="2" fill="${color}"/>\n`;
-    legend += `  <text x="${legX + 18}" y="157" fill="#F1F5F9" font-family="ui-monospace, monospace" font-size="13">${escXml(lang)} <tspan fill="#94A3B8">${pct.toFixed(1)}%</tspan></text>\n`;
-    legX += 188;
+    const ly = 72 + idx * 29;
+    legendSvg += `  <circle cx="244" cy="${ly - 4}" r="4.8" fill="${color}"/>\n`;
+    legendSvg += `  <text x="258" y="${ly}" class="sans" font-size="13" fill="#e2e8f0">${escXml(lang)}</text>\n`;
+    legendSvg += `  <text x="454" y="${ly}" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#cbd5e1">${pct}%</text>\n`;
   });
 
-  const topLang = segments[0] ? `${segments[0][0]} (${((segments[0][1] / totalCodeBytes) * 100).toFixed(1)}%)` : "N/A";
-  const nbNote = nbBytes > 0 ? `Jupyter Notebooks tracked separately: ${(nbBytes / 1024).toFixed(0)} KB.` : "";
-  const scopeNote = `Sampled ${langInfo.sampled}/${langInfo.totalOwnRepos} non-fork public repos`;
-  const takeaway = `Takeaway: ${topLang} leads code share by bytes across non-fork repos. ${nbNote}`;
+  // Real GitHub Achievements badges (no fakes!)
+  let achSvg = "";
+  if (achievements.length > 0) {
+    const show = achievements.slice(0, 5);
+    const span = Math.min(410, show.length * 100);
+    const startX = 242 - span / 2 + span / (show.length * 2);
+    const stepX = span / show.length;
+    achSvg = show.map((name, i) => achievementBadgeSvg(name, startX + i * stepX, 118)).join("\n");
+  } else {
+    achSvg = `  <text x="242" y="128" text-anchor="middle" class="mono" font-size="12" fill="#94a3b8">No public achievements yet</text>`;
+  }
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="100%" height="100%" role="img" aria-label="Share of code by bytes across own public repositories">
+  // Streak circular ring progress (visual indicator capped at 100% of longest streak)
+  const ringR = 38;
+  const ringCirc = 2 * Math.PI * ringR;
+  const ringPct = streaks.longest > 0 ? Math.min(1, Math.max(0.08, streaks.current / streaks.longest)) : 0.08;
+  const dashOffset = ringCirc * (1 - ringPct);
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Dynamic GitHub Stats Dashboard for ${OWNER}">
   <defs>
-    <clipPath id="barClip"><rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="6"/></clipPath>
+    <linearGradient id="hdrBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#11192c"/>
+      <stop offset="55%" stop-color="#0b101d"/>
+      <stop offset="100%" stop-color="#0c1528"/>
+    </linearGradient>
+    <linearGradient id="hdrBrd" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.72"/>
+      <stop offset="45%" stop-color="#3b82f6" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.45"/>
+    </linearGradient>
+    <radialGradient id="hdrGlowL" cx="12%" cy="60%" r="40%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#0d1117" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hdrGlowR" cx="88%" cy="35%" r="36%">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#0d1117" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="statDots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="2.5" cy="2.5" r="0.85" fill="#79c0ff" fill-opacity="0.26"/>
+    </pattern>
+    <radialGradient id="dmRight" cx="92%" cy="85%" r="58%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="dotMask"><rect width="232" height="96" fill="url(#dmRight)"/></mask>
+    <linearGradient id="streakGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    ${[
+      ["cBlue", "#3b82f6", "#06b6d4"],
+      ["cPurp", "#a855f7", "#6366f1"],
+      ["cTeal", "#14b8a6", "#0ea5e9"],
+      ["cAmb", "#f59e0b", "#ea580c"],
+    ]
+      .map(
+        ([id, a, b]) => `
+    <radialGradient id="g_${id}" cx="82%" cy="88%" r="65%">
+      <stop offset="0%" stop-color="${a}" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#0b101d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="b_${id}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="${a}" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="${b}" stop-opacity="0.48"/>
+    </linearGradient>`
+      )
+      .join("")}
+    <linearGradient id="b_act" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#3b82f6" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.62"/>
+    </linearGradient>
+    <linearGradient id="b_lang" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.68"/>
+    </linearGradient>
+    <linearGradient id="b_ach" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.62"/>
+    </linearGradient>
   </defs>
-  <rect width="1200" height="220" rx="12" fill="#05080D" stroke="#1E2D3D" stroke-width="1.2"/>
 
-  <text x="32" y="38" fill="#00E5FF" font-family="ui-monospace, monospace" font-size="13" font-weight="700">04 // CODE_SHARE_BY_BYTES (NOT SKILL LEVEL)</text>
-  <text x="1168" y="38" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="12.5">${escXml(scopeNote)} · Excludes forks &amp; vendored files</text>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+  </style>
 
-  <text x="32" y="72" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15">Share of source code bytes across own public repositories</text>
+  <!-- Deep dark obsidian canvas -->
+  <rect width="${W}" height="${H}" fill="#0d1117"/>
 
-  <g clip-path="url(#barClip)">
-${rects}  </g>
-  <rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="6" fill="none" stroke="#1E2D3D" stroke-width="1"/>
+  <!-- 1. Header Banner -->
+  <g transform="translate(34, 16)">
+    <rect width="982" height="82" rx="14" fill="url(#hdrBg)" stroke="url(#hdrBrd)" stroke-width="1.35"/>
+    <rect width="982" height="82" rx="14" fill="url(#hdrGlowL)"/>
+    <rect width="982" height="82" rx="14" fill="url(#hdrGlowR)"/>
+    <!-- Bars icon -->
+    <g transform="translate(26, 25)" fill="#38bdf8">
+      <rect x="0" y="13" width="6.5" height="17" rx="2.5"/>
+      <rect x="10.5" y="5" width="6.5" height="25" rx="2.5" fill="#60a5fa"/>
+      <rect x="21" y="0" width="6.5" height="30" rx="2.5" fill="#a855f7"/>
+    </g>
+    <text x="68" y="42" class="sans" font-size="27" font-weight="700" letter-spacing="-0.4" fill="#f8fafc">GitHub Stats</text>
+    <text x="68" y="64" class="sans" font-size="13" fill="#9fb0c9">Live metrics for @${escXml(profile.login)} · synced ${updated}</text>
 
-${legend}
-  <text x="32" y="198" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14">${escXml(takeaway)}</text>
-</svg>`;
-}
+    <!-- Right status pill -->
+    <rect x="814" y="25" width="144" height="32" rx="16" fill="#111a2e" stroke="#31415e" stroke-width="1"/>
+    <path d="M836 41c0-3.2 4.5-6.2 4.5-1.5 0-4.7 4.5-1.7 4.5 1.5 0 3.2-4.5 5.8-4.5 5.8S836 44.2 836 41Z" fill="#a855f7"/>
+    <text x="854" y="45" class="sans" font-size="12" font-weight="600" fill="#e2e8f0">Keep Coding!</text>
+  </g>
 
-function buildTimelineSvg(projects) {
-  const valid = projects.filter((p) => p.created_at && p.pushed_at);
-  const minTime = Math.min(...valid.map((p) => Date.parse(p.created_at)));
-  const maxTime = Math.max(...valid.map((p) => Date.parse(p.pushed_at)));
-  const span = Math.max(1, maxTime - minTime);
+  <!-- 2. Four Glowing Overview KPI Cards -->
+  ${[
+    [34, "cBlue", "#38bdf8", commitsVal, commitsLabel, '<path d="M12 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm0 18a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM12 9v6M6 12h12" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>'],
+    [284, "cPurp", "#a855f7", starsVal, "Stars Earned", '<path d="M12 2.5l3 6.2 6.8 1-4.9 4.8 1.2 6.8L12 18.1l-6.1 3.2 1.2-6.8-4.9-4.8 6.8-1Z" fill="#a855f7"/>'],
+    [534, "cTeal", "#2dd4bf", reposVal, "Repositories", '<rect x="3" y="4" width="18" height="16" rx="3" fill="#14b8a6" opacity="0.28" stroke="#2dd4bf" stroke-width="2"/><path d="M8 9h8M8 14h5" stroke="#99f6e4" stroke-width="2" stroke-linecap="round"/>'],
+    [784, "cAmb", "#fbbf24", followersVal, "Followers", '<circle cx="9" cy="8.5" r="3.8" fill="#fbbf24"/><circle cx="16.5" cy="9.5" r="2.8" fill="#f59e0b"/><path d="M2.5 19.5c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6M15.5 19.5c0-2.4 1.6-4.4 4-4.8" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/>'],
+  ]
+    .map(
+      ([x, id, ac, val, lbl, ico], idx) => `
+  <g transform="translate(${x}, 116)">
+    <clipPath id="kc_${idx}"><rect width="232" height="96" rx="13"/></clipPath>
+    <g clip-path="url(#kc_${idx})">
+      <rect width="232" height="96" fill="#0e1424"/>
+      <rect width="232" height="96" fill="url(#g_${id})"/>
+      <rect width="232" height="96" fill="url(#statDots)" mask="url(#dotMask)"/>
+      <circle cx="248" cy="112" r="78" fill="none" stroke="${ac}" stroke-opacity="0.16" stroke-width="1.2"/>
+    </g>
+    <rect x="0.7" y="0.7" width="230.6" height="94.6" rx="13" fill="none" stroke="url(#b_${id})" stroke-width="1.3"/>
+    <g transform="translate(22, 34) scale(1.15)">${ico}</g>
+    <text x="66" y="48" class="sans" font-size="29" font-weight="700" fill="#f8fafc">${escXml(val)}</text>
+    <text x="66" y="70" class="sans" font-size="12.5" fill="#b4c0d4">${escXml(lbl)}</text>
+  </g>`
+    )
+    .join("")}
 
-  const leftPad = 230;
-  const rightPad = 195;
-  const trackW = 1200 - leftPad - rightPad;
-  const startY = 82;
-  const rowH = 26;
-  const height = startY + valid.length * rowH + 64;
+  <!-- 3. Contribution Activity Heatmap + Glowing Streak Ring -->
+  <g transform="translate(34, 228)">
+    <rect width="982" height="228" rx="14" fill="#0c1221" stroke="url(#b_act)" stroke-width="1.3"/>
+    <!-- Icon + Title -->
+    <g transform="translate(24, 18)">
+      <rect x="0" y="2" width="18" height="16" rx="3" fill="#38bdf8" opacity="0.22" stroke="#38bdf8" stroke-width="1.6"/>
+      <line x1="0" y1="7" x2="18" y2="7" stroke="#38bdf8" stroke-width="1.6"/>
+      <text x="28" y="15" class="sans" font-size="16" font-weight="700" fill="#f8fafc">Contribution Activity</text>
+    </g>
+    <rect x="822" y="16" width="136" height="26" rx="13" fill="#10182b" stroke="#2c3a57" stroke-width="1"/>
+    <text x="890" y="33" text-anchor="middle" class="mono" font-size="11" fill="#cbd5e1">Last 12 Months</text>
 
-  let rows = "";
-  valid.forEach((p, i) => {
-    const y = startY + i * rowH;
-    const t1 = Date.parse(p.created_at);
-    const t2 = Date.parse(p.pushed_at);
-    const x1 = leftPad + ((t1 - minTime) / span) * trackW;
-    const x2 = leftPad + ((t2 - minTime) / span) * trackW;
-    const d1 = p.created_at.slice(0, 7);
-    const d2 = p.pushed_at.slice(0, 10);
+    <!-- Weekday labels -->
+    <g transform="translate(-34, -228)">
+      <text x="58" y="${gridY + pitch * 1 + 9.5}" class="mono" font-size="10.5" fill="#94a3b8">Mon</text>
+      <text x="58" y="${gridY + pitch * 3 + 9.5}" class="mono" font-size="10.5" fill="#94a3b8">Wed</text>
+      <text x="58" y="${gridY + pitch * 5 + 9.5}" class="mono" font-size="10.5" fill="#94a3b8">Fri</text>
+      ${monthLabels}
+      ${cellsSvg}
+    </g>
 
-    rows += `  <text x="32" y="${y + 4}" fill="#F1F5F9" font-family="ui-monospace, monospace" font-size="13" font-weight="700">${escXml(p.label)}</text>\n`;
-    rows += `  <line x1="${leftPad}" y1="${y}" x2="${leftPad + trackW}" y2="${y}" stroke="#0F172A" stroke-width="1"/>\n`;
-    rows += `  <line x1="${x1.toFixed(1)}" y1="${y}" x2="${Math.max(x1 + 4, x2).toFixed(1)}" y2="${y}" stroke="#00E5FF" stroke-width="4" stroke-linecap="round"/>\n`;
-    rows += `  <circle cx="${x1.toFixed(1)}" cy="${y}" r="4.5" fill="#05080D" stroke="#00E5FF" stroke-width="2"/>\n`;
-    rows += `  <circle cx="${x2.toFixed(1)}" cy="${y}" r="5" fill="#10B981"/>\n`;
-    rows += `  <text x="1168" y="${y + 4}" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="11.5">${d1} → ${d2}</text>\n`;
-  });
+    <!-- Right Current Streak Glowing Ring -->
+    <g transform="translate(908, 120)">
+      <circle cx="0" cy="0" r="${ringR}" fill="none" stroke="#18263d" stroke-width="6.5"/>
+      <circle cx="0" cy="0" r="${ringR}" fill="none" stroke="url(#streakGrad)" stroke-width="6.5"
+        stroke-linecap="round" stroke-dasharray="${ringCirc.toFixed(1)}" stroke-dashoffset="${dashOffset.toFixed(1)}"
+        transform="rotate(-90)" filter="url(#softGlow)"/>
+      <!-- Flame glyph -->
+      <path d="M0-14c2 6 8 7 8 14a8 8 0 1 1-16 0c0-3 1.5-5.5 3.5-7 0 2.5 1.5 3.5 2.5 3.5-1-3.5 0-7.5 2-10.5Z" fill="#4ade80"/>
+      <text x="0" y="56" text-anchor="middle" class="sans" font-size="24" font-weight="700" fill="#f8fafc">${streaks.current}</text>
+      <text x="0" y="74" text-anchor="middle" class="sans" font-size="11.5" fill="#94a3b8">Day Streak</text>
+    </g>
 
-  const latest = [...valid].sort((a, b) => b.pushed_at.localeCompare(a.pushed_at))[0];
-  const takeaway = latest
-    ? `Takeaway: Active builds span ${new Date(minTime).toISOString().slice(0, 7)} to ${new Date(maxTime).toISOString().slice(0, 7)}; most recently updated is ${latest.label} (${latest.pushed_at.slice(0, 10)}).`
-    : "Takeaway: Project creation and latest push dates.";
+    <!-- Footer stats row -->
+    <text x="24" y="206" class="sans" font-size="13" fill="#cbd5e1">Longest Streak: <tspan font-weight="700" fill="#4ade80">${streaks.longest} days</tspan><tspan fill="#475569">   ·   </tspan>Total Contributions (12 mo): <tspan font-weight="700" fill="#38bdf8">${contrib.total}</tspan></text>
+  </g>
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 ${height}" width="100%" height="100%" role="img" aria-label="Project timeline showing created and last updated dates">
-  <rect width="1200" height="${height}" rx="12" fill="#05080D" stroke="#1E2D3D" stroke-width="1.2"/>
-  <text x="32" y="38" fill="#00E5FF" font-family="ui-monospace, monospace" font-size="13" font-weight="700">02 // PROJECT_TIMELINE (STARTED → LAST_PUSHED)</text>
-  <text x="1168" y="38" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="12">○ Created   ● Last Pushed</text>
+  <!-- 4. Bottom 2-Column Row: Top Languages Donut + Real GitHub Achievements -->
+  <!-- Top Languages -->
+  <g transform="translate(34, 472)">
+    <rect width="482" height="214" rx="14" fill="#0c1221" stroke="url(#b_lang)" stroke-width="1.3"/>
+    <path d="M24 22l-5 5 5 5m10-10 5 5-5 5m-3-12-4 14" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="50" y="33" class="sans" font-size="16" font-weight="700" fill="#f8fafc">Top Languages</text>
+    <text x="456" y="32" text-anchor="end" class="mono" font-size="10.5" fill="#60a5fa">${langInfo.sampled} repos</text>
+${donutSvg}
+    <circle cx="136" cy="128" r="44" fill="#0c1221"/>
+    <text x="136" y="126" text-anchor="middle" class="mono" font-size="11" fill="#94a3b8">CODE</text>
+    <text x="136" y="140" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#e2e8f0">SHARE</text>
+${legendSvg}
+  </g>
 
-${rows}
-  <text x="32" y="${height - 22}" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14">${escXml(takeaway)}</text>
-</svg>`;
-}
-
-function buildCommitsSvg(projects) {
-  const ranked = [...projects]
-    .filter((p) => typeof p.commits === "number")
-    .sort((a, b) => b.commits - a.commits);
-
-  const maxCommits = Math.max(1, ...ranked.map((p) => p.commits));
-  const barX = 240;
-  const maxBarW = 840;
-  const startY = 82;
-  const rowH = 28;
-  const height = startY + ranked.length * rowH + 64;
-
-  let rows = "";
-  ranked.forEach((p, i) => {
-    const y = startY + i * rowH;
-    const w = Math.max(12, (p.commits / maxCommits) * maxBarW);
-    const fill = i === 0 ? "#00E5FF" : i < 3 ? "#0EA5E9" : "#10B981";
-    rows += `  <text x="32" y="${y + 4}" fill="#F1F5F9" font-family="ui-monospace, monospace" font-size="13" font-weight="700">${escXml(p.label)}</text>\n`;
-    rows += `  <rect x="${barX}" y="${y - 9}" width="${maxBarW}" height="16" rx="3" fill="#0A101A"/>\n`;
-    rows += `  <rect x="${barX}" y="${y - 9}" width="${w.toFixed(1)}" height="16" rx="3" fill="${fill}"/>\n`;
-    rows += `  <text x="${barX + w + 12}" y="${y + 4}" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="13" font-weight="700">${p.commits}</text>\n`;
-  });
-
-  const top = ranked[0];
-  const takeaway = top
-    ? `Takeaway: ${top.label} leads with ${top.commits} commits on its default branch across ${ranked.length} tracked projects.`
-    : "Takeaway: Commit counts across main repositories.";
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 ${height}" width="100%" height="100%" role="img" aria-label="Ranked bar chart of commits per main project">
-  <rect width="1200" height="${height}" rx="12" fill="#05080D" stroke="#1E2D3D" stroke-width="1.2"/>
-  <text x="32" y="38" fill="#00E5FF" font-family="ui-monospace, monospace" font-size="13" font-weight="700">03 // COMMITS_PER_PROJECT (RANKED)</text>
-  <text x="1168" y="38" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="12">DEFAULT_BRANCH_COMMITS</text>
-
-${rows}
-  <text x="32" y="${height - 22}" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14">${escXml(takeaway)}</text>
-</svg>`;
+  <!-- Real GitHub Achievements (ZERO fakes!) -->
+  <g transform="translate(534, 472)">
+    <rect width="482" height="214" rx="14" fill="#0c1221" stroke="url(#b_ach)" stroke-width="1.3"/>
+    <path d="M25 19h14v6a7 7 0 0 1-14 0v-6Zm-2 2h2v3a2 2 0 0 1-2-2Zm16 0h2v1a2 2 0 0 1-2 2v-3ZM30 31v4h-4v2h12v-2h-4v-4" fill="#facc15"/>
+    <text x="52" y="33" class="sans" font-size="16" font-weight="700" fill="#f8fafc">GitHub Achievements</text>
+    <text x="456" y="32" text-anchor="end" class="mono" font-size="10.5" fill="#60a5fa">${achievements.length} earned</text>
+${achSvg}
+  </g>
+</svg>
+`;
 }
 
 async function main() {
-  const contrib = await fetchContributions();
-  const ownRepos = await fetchAllOwnRepos();
-  const repoMap = new Map(ownRepos.map((r) => [r.name, r]));
+  const [profile, ownRepos, gql, achievements] = await Promise.all([
+    fetchUserProfile(),
+    fetchAllOwnRepos(),
+    fetchGraphQLContributions().catch(() => null),
+    fetchAchievements(),
+  ]);
 
+  const contrib = gql || (await fetchContributionsFallback());
+  const streaks = computeStreaks(contrib.days);
+  const totalStars = ownRepos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
   const langInfo = await fetchLanguageBytes(ownRepos);
 
-  const mainProjects = [];
-  for (const item of MAIN_REPOS) {
-    const meta = repoMap.get(item.repo);
-    const defaultBranch = meta?.default_branch || "main";
-    const commits = await fetchCommitCount(item.repo, defaultBranch);
-    mainProjects.push({
-      ...item,
-      created_at: meta?.created_at || null,
-      pushed_at: meta?.pushed_at || null,
-      default_branch: defaultBranch,
-      commits,
-    });
-  }
+  const svg = buildDashboardSvg({ profile, totalStars, contrib, streaks, langInfo, achievements });
+  const outPath = path.join(ASSETS_DIR, "stats-dashboard.svg");
+  fs.writeFileSync(outPath, svg, "utf8");
 
-  fs.writeFileSync(path.join(ASSETS_DIR, "activity.svg"), buildActivitySvg(contrib), "utf8");
-  fs.writeFileSync(path.join(ASSETS_DIR, "languages.svg"), buildLanguagesSvg(langInfo), "utf8");
-  fs.writeFileSync(path.join(ASSETS_DIR, "timeline.svg"), buildTimelineSvg(mainProjects), "utf8");
-  fs.writeFileSync(path.join(ASSETS_DIR, "commits.svg"), buildCommitsSvg(mainProjects), "utf8");
-
-  const summary = {
-    contributions: {
-      source: contrib.source,
-      total: contrib.total,
-      activeDays: contrib.days.filter((d) => d.count > 0).length,
-      totalDays: contrib.days.length,
-    },
-    languages: langInfo,
-    mainProjects,
-  };
-  console.log(JSON.stringify(summary, null, 2));
+  console.log(
+    JSON.stringify(
+      {
+        owner: OWNER,
+        contributionSource: contrib.source,
+        totalContributions: contrib.total,
+        commits: contrib.commits,
+        totalStars,
+        publicRepos: profile.publicRepos,
+        followers: profile.followers,
+        streaks,
+        languageSource: langInfo.source,
+        languageSampled: langInfo.sampled,
+        achievements,
+        output: outPath,
+        bytes: svg.length,
+      },
+      null,
+      2
+    )
+  );
 }
 
 main().catch((err) => {
