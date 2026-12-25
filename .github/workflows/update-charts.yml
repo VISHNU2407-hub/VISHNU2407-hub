@@ -11,6 +11,8 @@ on:
       - "assets/stats-data.json"
       - "assets/stats-dashboard.svg"
       - "assets/stats-dashboard.gif"
+      - "assets/leetcode-data.json"
+      - "assets/problem-solving.svg"
   watch:
     types: [started]
   fork:
@@ -58,6 +60,11 @@ jobs:
           GITHUB_OWNER: ${{ github.repository_owner }}
         run: node scripts/generate_charts.mjs
 
+      - name: Fetch real LeetCode stats and render Problem Solving SVG
+        env:
+          LEETCODE_USER: "vishnu_potteti"
+        run: node scripts/generate_leetcode.mjs
+
       - name: Render animated GIF dashboard with integrated neural network
         run: python scripts/generate_gifs.py --skip-banner
 
@@ -65,7 +72,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/stats-data.json assets/stats-dashboard.svg assets/stats-dashboard.gif
+          git add assets/stats-data.json assets/stats-dashboard.svg assets/stats-dashboard.gif assets/leetcode-data.json assets/problem-solving.svg
           if git diff --cached --quiet; then
             echo "No stats changes to commit."
           else

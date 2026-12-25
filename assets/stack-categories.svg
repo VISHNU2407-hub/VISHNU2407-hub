@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 240" width="1050" height="240" role="img" aria-label="Categorized Tech Stack">
+  <defs>
+    <linearGradient id="stLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#30363d" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#30363d" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#79c0ff" stop-opacity="0.65"/>
+      <stop offset="78%" stop-color="#30363d" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#30363d" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+  </style>
+  <rect width="1050" height="240" fill="#0d1117"/>
+  <rect x="34" y="4" width="982" height="1" fill="url(#stLine)"/>
+  <circle cx="44" cy="31" r="2.6" fill="#38bdf8"/>
+  <text x="56" y="35.5" class="mono" font-size="11" font-weight="600" fill="#8b949e">FRONTEND</text>
+  <rect x="198" y="19" width="58" height="24" rx="12" fill="#141a22" stroke="#28323e" stroke-width="1"/>
+  <text x="227.0" y="34.5" text-anchor="middle" class="mono" font-size="10.8" fill="#d0d7de">React</text>
+  <rect x="264" y="19" width="72" height="24" rx="12" fill="#141a22" stroke="#28323e" stroke-width="1"/>
+  <text x="300.0" y="34.5" text-anchor="middle" class="mono" font-size="10.8" fill="#d0d7de">Next.js</text>
+  <rect x="344" y="19" width="94" height="24" rx="12" fill="#141a22" stroke="#28323e" stroke-width="1"/>
+  <text x="391.0" y="34.5" text-anchor="middle" class="mono" font-size="10.8" fill="#d0d7de">TypeScript</text>
+  <rect x="446" y="19" width="94" height="24" rx="12" fill="#141a22" stroke="#28323e" stroke-width="1"/>
+  <text x="493.0" y="34.5" text-anchor="middle" class="mono" font-size="10.8" fill="#d0d7de">JavaScript</text>
+  <rect x="548" y="19" width="108" height="24" rx="12" fill="#141a22" stroke="#28323e" stroke-width="1"/>
+  <text x="602.0" y="34.5" text-anchor="middle" class="mono" font-size="10.8" fill="#d0d7de">Tailwind CSS</text>
+  <rect x="664" y="19" width="56" height="24" rx="12" fill="#141a22" stroke="#28323e" stroke-width="1"/>
+  <text x="692.0" y="34.5" text-anchor="middle" class="mono" font-size="10.8" fill="#d0d7de">Vite</text>
+  <rect x="728" y="19" width="58" height="24" rx="12" fill="#141a22" stroke="#28323e" stroke-width="1"/>
+  <text x="757.0" y="34.5" text-anchor="middle" class="mono" font-size="10.8" fill="#d0d7de">HTML5</text>
+  <rect x="794" y="19" width="56" height="24" rx="12" fill="#141a22" stroke="#28323e" stroke-width="1"/>
+  <text x="822.0" y="34.5" text-anchor="middle" class="mono" font-size="10.8" fill="#d0d7de">CSS3</text>
+  <circle cx="44" cy="65" r="2.6" fill="#3fb950"/>
+  <text x="56" y="69.5" class="mono" font-size="11" font-weight="600" fill="#8b949e">BACKEND</text>
+  <rect x="198" y="53" width="72" height="24" rx="12" fill="#141a22" stroke="#28323e" stroke-width="1"/>
+  <text x="234.0" y="68.5" text-anchor="middle" class="mono" font-size="10.8" fill="#d0d7de">Node.js</text>
+  <rect x="278" y="53" width="72" height="24" rx="12" fill="#141a22" stroke="#28323e" stroke-width="1"/>
+  <text x="314.0" y="68.5" text-anchor="middle" class="mono" font-size="10.8" fill="#d0d7de">Express</text>
+  <rect x="358" y="53" width="72" height="24" rx="12" fill="#141a22" stroke="#28323e" stroke-width="1"/>
+  <text x="394.0" y="68.5" text-anchor="middle" class="mono" font-size="10.8" fill="#d0d7de">FastAPI</text>
+  <rect x="438" y="53" width="86" height="24" rx="12" fill="#141a22" stroke="#28323e" stroke-width="1"/>
+  <text x="481.0" y="68.5" text-anchor="middle" class="mono" font-size="10.8" fill="#d0d7de">Socket.IO</text>
+  <rect x="532" y="53" width="65" height="24" rx="12" fill="#141a22" stroke="#28323e" stroke-width="1"/>
+  <text x="564.5" y="68.5" text-anchor="middle" class="mono" font-size="10.8" fill="#d0d7de">Python</text>
+  <circle cx="44" cy="99" r="2.6" fill="#a855f7"/>
+  <text x="56" y="103.5" class="mono" font-size="11" font-weight="600" fill="#8b949e">MOBILE / DESKTOP</text>
+  <rect x="198" y="87" width="72" height="24" rx="12" fill="#141a22" stroke="#28323e" stroke-width="1"/>
+  <text x="234.0" y="102.5" text-anchor="middle" class="mono" font-size="10.8" fill="#d0d7de">Flutter</text>
+  <rect x="278" y="87" width="56" height="24" rx="12" fill="#141a22" stroke="#28323e" stroke-width="1"/>
+  <text x="306.0" y="102.5" text-anchor="middle" class="mono" font-size="10.8" fill="#d0d7de">Dart</text>
+  <rect x="342" y="87" width="86" height="24" rx="12" fill="#141a22" stroke="#28323e" stroke-width="1"/>
+  <text x="385.0" y="102.5" text-anchor="middle" class="mono" font-size="10.8" fill="#d0d7de">Capacitor</text>
+  <rect x="436" y="87" width="79" height="24" rx="12" fill="#141a22" stroke="#28323e" stroke-width="1"/>
+  <text x="475.5" y="102.5" text-anchor="middle" class="mono" font-size="10.8" fill="#d0d7de">Electron</text>
+  <rect x="523" y="87" width="144" height="24" rx="12" fill="#141a22" stroke="#28323e" stroke-width="1"/>
+  <text x="595.0" y="102.5" text-anchor="middle" class="mono" font-size="10.8" fill="#d0d7de">Chrome Extensions</text>
+  <circle cx="44" cy="133" r="2.6" fill="#f59e0b"/>
+  <text x="56" y="137.5" class="mono" font-size="11" font-weight="600" fill="#8b949e">DATABASE / CLOUD</text>
+  <rect x="198" y="121" width="79" height="24" rx="12" fill="#141a22" stroke="#28323e" stroke-width="1"/>
+  <text x="237.5" y="136.5" text-anchor="middle" class="mono" font-size="10.8" fill="#d0d7de">Firebase</text>
+  <rect x="285" y="121" width="65" height="24" rx="12" fill="#141a22" stroke="#28323e" stroke-width="1"/>
+  <text x="317.5" y="136.5" text-anchor="middle" class="mono" font-size="10.8" fill="#d0d7de">Vercel</text>
+  <rect x="358" y="121" width="65" height="24" rx="12" fill="#141a22" stroke="#28323e" stroke-width="1"/>
+  <text x="390.5" y="136.5" text-anchor="middle" class="mono" font-size="10.8" fill="#d0d7de">Render</text>
+  <circle cx="44" cy="167" r="2.6" fill="#f97316"/>
+  <text x="56" y="171.5" class="mono" font-size="11" font-weight="600" fill="#8b949e">AI / ML &amp; DATA</text>
+  <rect x="198" y="155" width="65" height="24" rx="12" fill="#141a22" stroke="#28323e" stroke-width="1"/>
+  <text x="230.5" y="170.5" text-anchor="middle" class="mono" font-size="10.8" fill="#d0d7de">Python</text>
+  <rect x="271" y="155" width="58" height="24" rx="12" fill="#141a22" stroke="#28323e" stroke-width="1"/>
+  <text x="300.0" y="170.5" text-anchor="middle" class="mono" font-size="10.8" fill="#d0d7de">NumPy</text>
+  <rect x="337" y="155" width="137" height="24" rx="12" fill="#141a22" stroke="#28323e" stroke-width="1"/>
+  <text x="405.5" y="170.5" text-anchor="middle" class="mono" font-size="10.8" fill="#d0d7de">Jupyter Notebook</text>
+  <rect x="482" y="155" width="79" height="24" rx="12" fill="#141a22" stroke="#28323e" stroke-width="1"/>
+  <text x="521.5" y="170.5" text-anchor="middle" class="mono" font-size="10.8" fill="#d0d7de">Groq API</text>
+  <circle cx="44" cy="201" r="2.6" fill="#94a3b8"/>
+  <text x="56" y="205.5" class="mono" font-size="11" font-weight="600" fill="#8b949e">TOOLS</text>
+  <rect x="198" y="189" width="56" height="24" rx="12" fill="#141a22" stroke="#28323e" stroke-width="1"/>
+  <text x="226.0" y="204.5" text-anchor="middle" class="mono" font-size="10.8" fill="#d0d7de">Git</text>
+  <rect x="262" y="189" width="122" height="24" rx="12" fill="#141a22" stroke="#28323e" stroke-width="1"/>
+  <text x="323.0" y="204.5" text-anchor="middle" class="mono" font-size="10.8" fill="#d0d7de">GitHub Actions</text>
+  <rect x="392" y="189" width="72" height="24" rx="12" fill="#141a22" stroke="#28323e" stroke-width="1"/>
+  <text x="428.0" y="204.5" text-anchor="middle" class="mono" font-size="10.8" fill="#d0d7de">esbuild</text>
+  <rect x="472" y="189" width="65" height="24" rx="12" fill="#141a22" stroke="#28323e" stroke-width="1"/>
+  <text x="504.5" y="204.5" text-anchor="middle" class="mono" font-size="10.8" fill="#d0d7de">FFmpeg</text>
+  <rect x="545" y="189" width="65" height="24" rx="12" fill="#141a22" stroke="#28323e" stroke-width="1"/>
+  <text x="577.5" y="204.5" text-anchor="middle" class="mono" font-size="10.8" fill="#d0d7de">yt-dlp</text>
+  <rect x="618" y="189" width="86" height="24" rx="12" fill="#141a22" stroke="#28323e" stroke-width="1"/>
+  <text x="661.0" y="204.5" text-anchor="middle" class="mono" font-size="10.8" fill="#d0d7de">Puppeteer</text>
+  <rect x="120" y="234" width="810" height="1" fill="url(#stLine)"/>
+</svg>

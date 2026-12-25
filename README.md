@@ -5,7 +5,26 @@
   <img src="./assets/intro.svg" alt="P. Vishnu Vardhan Reddy — CS Undergrad @ GPREC, Kurnool" width="100%" />
 </p>
 <p align="center">
+  <img src="./assets/about.svg" alt="About Me — End-to-End Products, Realtime & AI Systems, DSA & Internships" width="100%" />
+</p>
+<p align="center">
   <img src="./assets/stack.svg" alt="Tech Stack — Animated Icon Marquee" width="100%" />
+</p>
+<p align="center">
+  <img src="./assets/stack-categories.svg" alt="Tech Stack by Category — Frontend, Backend, Mobile/Desktop, Database/Cloud, AI/ML, Tools" width="100%" />
+</p>
+
+<p align="center">
+  <img src="./assets/featured-work.svg" alt="Featured Work — BunkMate, AutoCorrect AI, Digital Diary" width="100%" />
+</p>
+<p align="center">
+  <sub>
+    <strong>BunkMate:</strong> <a href="https://github.com/VISHNU2407-hub/BunkMate">Code</a> · <a href="https://bunkmate-vks.vercel.app">Live</a>
+    &nbsp;&nbsp;|&nbsp;&nbsp;
+    <strong>AutoCorrect AI:</strong> <a href="https://github.com/VISHNU2407-hub/spell-check-extension">Code</a>
+    &nbsp;&nbsp;|&nbsp;&nbsp;
+    <strong>Digital Diary:</strong> <a href="https://github.com/VISHNU2407-hub/dairy">Code</a> · <a href="https://my-dairy-vks.vercel.app">Live</a>
+  </sub>
 </p>
 
 <!--
@@ -106,6 +125,34 @@
 </details>
 
 
+<details>
+  <summary><strong>Engineering Specs — Problem, Features &amp; Implementation Notes (all 15 projects)</strong></summary>
+  <br />
+
+| Project | Category | Problem &amp; Key Features | Technical Detail | Stack | Links |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **BunkMate** | Web &amp; Mobile | Students struggle to stay compliant under separate theory/lab rules; safe-bunk calculator, charts &amp; alerts. | Isolated theory vs. lab compliance math + offline-first sync + Android APK via Capacitor. | React, TypeScript, Firebase, Recharts, Capacitor | [Code](https://github.com/VISHNU2407-hub/BunkMate) · [Live](https://bunkmate-vks.vercel.app) |
+| **GenQr** | Web App | Managing many QR types in one workspace; URL/Text/Email/Phone/SMS/WiFi/Location/vCard, favorites, search &amp; analytics. | Client-side batch ZIP export (`jszip`) + Google Auth + Firebase persistence. | React, TypeScript, Vite, Tailwind, Firebase | [Code](https://github.com/VISHNU2407-hub/GenQr) · [Live](https://genqr-vks.vercel.app) |
+| **Stillness** | Web App (PWA) | Distraction-free focus audio without internet dependency; minimalist ambient audio mixer. | Offline-capable Progressive Web App bundled via `vite-plugin-pwa`. | React, TypeScript, Vite, Tailwind | [Code](https://github.com/VISHNU2407-hub/focus-player) |
+| **JS Playground** | Web Tool | Testing quick JS snippets without local setup; in-browser editor &amp; live output runner. | Zero-build browser execution integrated with CodeMirror editor assets. | HTML, CSS, JavaScript, CodeMirror | [Code](https://github.com/VISHNU2407-hub/Js-compiler) · [Live](https://vks-jscompiler.vercel.app) |
+| **SATS App** | Mobile App | Community safety &amp; emergency assistance workflows packaged in a mobile-first experience. | Smart Assistance and Tracking System implemented with Flutter/Dart cross-platform UI. | Flutter, Dart | [Code](https://github.com/VISHNU2407-hub/sats-app) · [Live](https://sats-csp.vercel.app) |
+| **Day Tracker VKS** | Mobile &amp; Web | Logging and reviewing daily routines cleanly across devices with a lightweight UI. | Deployed responsive daily activity tracker with minimal footprint. | Web / Mobile | [Code](https://github.com/VISHNU2407-hub/Day-tracker-VKS) · [Live](https://day-tracker-vks.vercel.app) |
+| **Digital Diary** | Cross-Platform | Keeping one password-protected diary synced across web, Windows &amp; Android. | Single shared React codebase compiled to Web, Electron `.exe`, and Capacitor `.apk`. | React, Vite, Electron, Capacitor | [Code](https://github.com/VISHNU2407-hub/dairy) · [Live](https://my-dairy-vks.vercel.app) |
+| **AutoCorrect AI** | Extension | Cloud spellcheckers introduce lag and mid-word edits; real-time Chrome autocorrect. | Local dictionary + edit-distance pass on word boundaries + optional debounced Groq AI pass (off by default); Puppeteer-tested. | TypeScript, Chrome Extensions, esbuild, Groq API | [Code](https://github.com/VISHNU2407-hub/spell-check-extension) |
+| **yt-downloader** | Full-Stack Tool | Downloading and merging separate YouTube video/audio streams locally without API keys. | React/Vite frontend talking to Python FastAPI + `yt-dlp` + FFmpeg stream muxing. | React, TypeScript, FastAPI, Python, yt-dlp, FFmpeg | [Code](https://github.com/VISHNU2407-hub/yt-downloader) |
+| **Collaborative Scribble** | Realtime Game | Shared turnless drawing room for 2 players on a single live canvas. | Simultaneous stroke broadcasting across room participants without turn locking. | HTML5 Canvas, Node.js, Realtime Sockets | [Code](https://github.com/VISHNU2407-hub/skrible) |
+| **Type Racer** | Realtime Game | Competitive live multiplayer typing races with synchronized room progress. | Express + Socket.IO single-server production build configured for Render deployment. | React, Tailwind, Express, Socket.IO | [Code](https://github.com/VISHNU2407-hub/type-racer) |
+| **Guess the Imposter** | Realtime Game | Browser social-deduction party game requiring zero account creation. | In-memory server room state + random `localStorage` seat tokens on Next.js 16 App Router. | Next.js 16, TypeScript, Tailwind v4 | [Code](https://github.com/VISHNU2407-hub/imposter) |
+| **Fake-Seed-Detector** | AI / ML | Screening genuine vs. fake seeds using an automated AI classification workflow. | Applied model pipeline packaged as a dedicated standalone repository. | Python, ML | [Code](https://github.com/VISHNU2407-hub/Fake-Seed-Detector) |
+| **cvml** | AI / ML | Hands-on computer vision and machine learning exploration &amp; experiments. | Interactive notebook-based experiments covering core CV/ML pipelines. | Python, Jupyter Notebook | [Code](https://github.com/VISHNU2407-hub/cvml) |
+| **Numpys** | AI / ML | Structured quick-reference revision material for numerical computing in Python. | Topic-wise runnable code examples and concise NumPy notebooks. | Python, NumPy, Jupyter Notebook | [Code](https://github.com/VISHNU2407-hub/Numpys) |
+
+</details>
+
+<p align="center">
+  <a href="https://leetcode.com/u/vishnu_potteti/"><img src="./assets/problem-solving.svg" alt="Problem Solving — LeetCode Stats for @vishnu_potteti" width="100%" /></a>
+</p>
+
 <p align="center">
   <img src="./assets/stats-dashboard.gif" alt="Dynamic GitHub Stats Dashboard — VISHNU2407-hub" width="100%" />
 </p>
@@ -120,10 +167,11 @@
   <img src="./assets/contact-header.svg" alt="vishnu@github ~ $ cat contact.json" width="100%" />
 </p>
 <p align="center">
-  <a href="mailto:vr6047686@gmail.com"><img src="./assets/pill-email.svg" alt="Email — vr6047686@gmail.com" height="46" /></a>&nbsp;&nbsp;
-  <a href="https://www.linkedin.com/in/vishnuvardhanreddypotteti/"><img src="./assets/pill-linkedin.svg" alt="LinkedIn" height="46" /></a>&nbsp;&nbsp;
-  <a href="https://leetcode.com/u/vishnu_potteti/"><img src="./assets/pill-leetcode.svg" alt="LeetCode — @vishnu_potteti" height="46" /></a>&nbsp;&nbsp;
-  <a href="https://www.instagram.com/karna_24107/"><img src="./assets/pill-instagram.svg" alt="Instagram — @karna_24107" height="46" /></a>
+  <a href="https://github.com/VISHNU2407-hub"><img src="./assets/pill-github.svg" alt="GitHub — @VISHNU2407-hub" height="44" /></a>&nbsp;
+  <a href="mailto:vr6047686@gmail.com"><img src="./assets/pill-email.svg" alt="Email — vr6047686@gmail.com" height="44" /></a>&nbsp;
+  <a href="https://www.linkedin.com/in/vishnuvardhanreddypotteti/"><img src="./assets/pill-linkedin.svg" alt="LinkedIn" height="44" /></a>&nbsp;
+  <a href="https://leetcode.com/u/vishnu_potteti/"><img src="./assets/pill-leetcode.svg" alt="LeetCode — @vishnu_potteti" height="44" /></a>&nbsp;
+  <a href="https://www.instagram.com/karna_24107/"><img src="./assets/pill-instagram.svg" alt="Instagram — @karna_24107" height="44" /></a>
 </p>
 <p align="center">
   <img src="./assets/contact-footer.svg" alt="Open to Software Engineering / Full-Stack Internships" width="100%" />
