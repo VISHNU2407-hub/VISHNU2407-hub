@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 48" width="168" height="48" role="img" aria-label="LinkedIn">
+  <defs>
+    <linearGradient id="pillBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a212b"/>
+      <stop offset="100%" stop-color="#12171e"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+  </style>
+  <rect x="0.75" y="0.75" width="166.5" height="46.5" rx="12" fill="url(#pillBg)" stroke="#30363d" stroke-width="1"/>
+  <rect x="12" y="0.75" width="144" height="1" rx="0.5" fill="#58a6ff" fill-opacity="0.36"/>
+  <g transform="translate(18, 14)"><rect x="1" y="1" width="18" height="18" rx="3.2" fill="none" stroke="#58a6ff" stroke-width="1.65"/><circle cx="6.2" cy="6.4" r="1.25" fill="#58a6ff"/><path d="M6.2 9.4v5.6M10.2 15V9.4M10.2 11.4c0-1.3 1-2.2 2.2-2.2s2.1.9 2.1 2.2V15" fill="none" stroke="#58a6ff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="48" y="23" class="sans" font-size="13.5" font-weight="600" fill="#e6edf3">LinkedIn</text>
+  <text x="48" y="37" class="mono" font-size="10" fill="#8b949e">connect</text>
+</svg>

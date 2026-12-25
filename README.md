@@ -109,3 +109,22 @@
 <p align="center">
   <img src="./assets/stats-dashboard.gif" alt="Dynamic GitHub Stats Dashboard — VISHNU2407-hub" width="100%" />
 </p>
+
+<!--
+  CONTACT LINKS — All active pills below are verified and wired live.
+  Emails : vr6047686@gmail.com · 249xa33167@gmail.com
+  Resume / Portfolio : ready ayyaka uncomment this line with your URL:
+  <a href="YOUR_RESUME_OR_PORTFOLIO_URL"><img src="./assets/pill-resume.svg" alt="Resume / Portfolio" height="46" /></a>
+-->
+<p align="center">
+  <img src="./assets/contact-header.svg" alt="vishnu@github ~ $ cat contact.json" width="100%" />
+</p>
+<p align="center">
+  <a href="mailto:vr6047686@gmail.com"><img src="./assets/pill-email.svg" alt="Email — vr6047686@gmail.com" height="46" /></a>&nbsp;&nbsp;
+  <a href="https://www.linkedin.com/in/vishnuvardhanreddypotteti/"><img src="./assets/pill-linkedin.svg" alt="LinkedIn" height="46" /></a>&nbsp;&nbsp;
+  <a href="https://leetcode.com/u/vishnu_potteti/"><img src="./assets/pill-leetcode.svg" alt="LeetCode — @vishnu_potteti" height="46" /></a>&nbsp;&nbsp;
+  <a href="https://www.instagram.com/karna_24107/"><img src="./assets/pill-instagram.svg" alt="Instagram — @karna_24107" height="46" /></a>
+</p>
+<p align="center">
+  <img src="./assets/contact-footer.svg" alt="Open to Software Engineering / Full-Stack Internships" width="100%" />
+</p>
