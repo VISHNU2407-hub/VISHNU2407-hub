@@ -281,42 +281,36 @@ function achievementBadgeSvg(ach, x, y, idx = 0) {
 }
 
 function buildNeuralNetworkSvg() {
-  // Subtle ambient neural network nodes around edges, header & section gaps (low opacity, behind content!)
+  // Subtle neural network strictly inside the open Header Banner space (no outer perimeter frame!)
   const nodes = [
-    [18, 48, "#38bdf8"], [16, 152, "#6366f1"], [20, 290, "#22d3ee"], [16, 442, "#a855f7"], [22, 600, "#3b82f6"],
-    [1032, 54, "#a855f7"], [1034, 178, "#38bdf8"], [1028, 326, "#6366f1"], [1034, 480, "#22d3ee"], [1028, 622, "#8b5cf6"],
-    [220, 107, "#38bdf8"], [525, 107, "#818cf8"], [820, 107, "#a855f7"],
-    [275, 220, "#22d3ee"], [525, 220, "#3b82f6"], [775, 220, "#a855f7"],
-    [275, 464, "#38bdf8"], [525, 464, "#a855f7"], [775, 464, "#22d3ee"],
+    [446, 22, "#38bdf8"], [488, 60, "#818cf8"], [536, 18, "#22d3ee"],
+    [578, 58, "#a855f7"], [626, 26, "#3b82f6"], [668, 62, "#22d3ee"],
+    [714, 20, "#a855f7"], [756, 54, "#38bdf8"], [794, 24, "#6366f1"],
   ];
   const edges = [
-    [0,1],[1,2],[2,3],[3,4],
-    [5,6],[6,7],[7,8],[8,9],
-    [0,10],[10,11],[11,12],[12,5],
-    [1,13],[13,14],[14,15],[15,6],
-    [3,16],[16,17],[17,18],[18,8],
-    [10,13],[11,14],[12,15],[14,17],[13,16],[15,18],
+    [0,1],[0,2],[1,2],[1,3],[2,4],[3,4],[3,5],
+    [4,5],[4,6],[5,6],[5,7],[6,7],[6,8],[7,8],
   ];
   let edgeLines = "";
   let particles = "";
   edges.forEach(([a, b], i) => {
     const [x1, y1, c1] = nodes[a];
     const [x2, y2] = nodes[b];
-    const dur = (5.0 + (i % 5) * 1.1).toFixed(1);
-    const begin = (i * 0.45).toFixed(2);
+    const dur = (4.2 + (i % 4) * 0.9).toFixed(1);
+    const begin = (i * 0.35).toFixed(2);
     const pid = `np_${i}`;
-    edgeLines += `<path id="${pid}" d="M ${x1} ${y1} L ${x2} ${y2}" fill="none" stroke="${c1}" stroke-opacity="0.22" stroke-width="0.9"/>\n`;
+    edgeLines += `<path id="${pid}" d="M ${x1} ${y1} L ${x2} ${y2}" fill="none" stroke="${c1}" stroke-opacity="0.28" stroke-width="0.9"/>\n`;
     if (i % 2 === 0) {
-      particles += `<circle r="1.9" fill="${c1}" opacity="0.85" filter="url(#nnGlow)"><animateMotion dur="${dur}s" begin="${begin}s" repeatCount="indefinite"><mpath href="#${pid}"/></animateMotion></circle>\n`;
+      particles += `<circle r="1.8" fill="${c1}" opacity="0.9" filter="url(#nnGlow)"><animateMotion dur="${dur}s" begin="${begin}s" repeatCount="indefinite"><mpath href="#${pid}"/></animateMotion></circle>\n`;
     }
   });
   let nodeDots = "";
   nodes.forEach(([cx, cy, col], i) => {
-    const begin = (i * 0.35).toFixed(2);
-    nodeDots += `<circle cx="${cx}" cy="${cy}" r="2.2" fill="${col}" opacity="0.55" filter="url(#nnGlow)"><animate attributeName="opacity" values="0.28;0.85;0.28" dur="${(3.2 + (i % 4) * 0.7).toFixed(1)}s" begin="${begin}s" repeatCount="indefinite"/></circle>\n`;
+    const begin = (i * 0.3).toFixed(2);
+    nodeDots += `<circle cx="${cx}" cy="${cy}" r="2.2" fill="${col}" opacity="0.65" filter="url(#nnGlow)"><animate attributeName="opacity" values="0.3;0.9;0.3" dur="${(3.0 + (i % 4) * 0.6).toFixed(1)}s" begin="${begin}s" repeatCount="indefinite"/></circle>\n`;
   });
-  return `  <!-- Subtle animated neural network background layer (behind all cards) -->
-  <g opacity="0.72">
+  return `  <!-- Subtle animated neural network inside header open space only -->
+  <g opacity="0.88">
 ${edgeLines}${particles}${nodeDots}  </g>`;
 }
 
@@ -564,13 +558,12 @@ function buildDashboardSvg({ profile, totalStars, contrib, streaks, langSegments
   <!-- Deep dark obsidian canvas -->
   <rect width="${W}" height="${H}" fill="#0d1117"/>
 
-${buildNeuralNetworkSvg()}
-
   <!-- 1. Header Banner -->
   <g transform="translate(34, 16)">
     <rect width="982" height="82" rx="14" fill="url(#hdrBg)" stroke="url(#hdrBrd)" stroke-width="1.35"/>
     <rect width="982" height="82" rx="14" fill="url(#hdrGlowL)"/>
     <rect width="982" height="82" rx="14" fill="url(#hdrGlowR)"/>
+${buildNeuralNetworkSvg()}
     <!-- Bars icon -->
     <g transform="translate(26, 25)" fill="#38bdf8">
       <rect x="0" y="13" width="6.5" height="17" rx="2.5"/>

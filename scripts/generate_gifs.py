@@ -695,25 +695,6 @@ def generate_stats_dashboard(data: dict, out_path: Path) -> dict:
     achievements = data.get("achievements", [])[:5]
     badge_imgs = [decode_badge_image(a.get("dataUri"), size=72) for a in achievements]
 
-    # Ambient neural network edges strictly in outer gutters & horizontal panel gaps (NEVER crossing text/cards!)
-    edge_nodes = [
-        (16, 56, hex_rgb("#38bdf8")), (16, 164, hex_rgb("#6366f1")), (16, 326, hex_rgb("#22d3ee")),
-        (16, 464, hex_rgb("#a855f7")), (16, 610, hex_rgb("#3b82f6")),
-        (1034, 56, hex_rgb("#a855f7")), (1034, 164, hex_rgb("#38bdf8")), (1034, 326, hex_rgb("#6366f1")),
-        (1034, 464, hex_rgb("#22d3ee")), (1034, 610, hex_rgb("#8b5cf6")),
-        (160, 107, hex_rgb("#38bdf8")), (395, 107, hex_rgb("#818cf8")), (655, 107, hex_rgb("#a855f7")), (890, 107, hex_rgb("#22d3ee")),
-        (190, 220, hex_rgb("#22d3ee")), (430, 220, hex_rgb("#3b82f6")), (670, 220, hex_rgb("#818cf8")), (880, 220, hex_rgb("#a855f7")),
-        (200, 464, hex_rgb("#38bdf8")), (525, 464, hex_rgb("#a855f7")), (850, 464, hex_rgb("#22d3ee")),
-    ]
-    edge_links = [
-        (0, 1), (1, 2), (2, 3), (3, 4),
-        (5, 6), (6, 7), (7, 8), (8, 9),
-        (10, 11), (11, 12), (12, 13),
-        (14, 15), (15, 16), (16, 17),
-        (3, 18), (18, 19), (19, 20), (20, 8),
-        (0, 10), (13, 5), (1, 14), (17, 6),
-    ]
-
     # Integrated subtle neural network strictly in open header space between subtitle & Keep Coding pill
     hdr_w, hdr_h = 982, 82
     hdr_nodes = [
@@ -914,26 +895,8 @@ def generate_stats_dashboard(data: dict, out_path: Path) -> dict:
     for f in range(n_frames):
         u_loop = f / n_frames  # 0..1 continuous loop phase
 
-        # ---- 0. Obsidian background + outer ambient neural network BEHIND all cards ----
+        # ---- 0. Clean obsidian canvas (NO outer neural network frame or perimeter dots) ----
         frame = Image.new("RGBA", (W, H), (*bg_rgb, 255))
-        nn = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        nd = ImageDraw.Draw(nn)
-        for ei, (a, b) in enumerate(edge_links):
-            x1, y1, c1 = edge_nodes[a]
-            x2, y2, c2 = edge_nodes[b]
-            ec = lerp_rgb(c1, c2, 0.5)
-            nd.line([(x1, y1), (x2, y2)], fill=(ec[0], ec[1], ec[2], 95), width=1)
-            t_p = (u_loop + ei * 0.13) % 1.0
-            px = x1 + (x2 - x1) * t_p
-            py = y1 + (y2 - y1) * t_p
-            nd.ellipse([px - 4.5, py - 4.5, px + 4.5, py + 4.5], fill=(ec[0], ec[1], ec[2], 140))
-            nd.ellipse([px - 2.0, py - 2.0, px + 2.0, py + 2.0], fill=(240, 249, 255, 245))
-        for ni, (nx, ny, col) in enumerate(edge_nodes):
-            npulse = 0.5 + 0.5 * math.sin(2.0 * math.pi * u_loop * 2 + ni * 0.6)
-            nr = 2.0 + 1.4 * npulse
-            nd.ellipse([nx - nr - 2.5, ny - nr - 2.5, nx + nr + 2.5, ny + nr + 2.5], fill=(col[0], col[1], col[2], int(65 + 85 * npulse)))
-            nd.ellipse([nx - nr, ny - nr, nx + nr, ny + nr], fill=(col[0], col[1], col[2], 240))
-        frame.alpha_composite(nn)
 
         # ---- 1. Header Banner with INTEGRATED Neural Network Backdrop ----
         hdr_comp = hdr_bg_static.copy()
