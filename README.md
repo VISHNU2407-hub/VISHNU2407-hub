@@ -107,5 +107,8 @@
 
 
 <p align="center">
-  <img src="./assets/stats-dashboard.svg" alt="Dynamic GitHub Stats Dashboard — VISHNU2407-hub" width="100%" />
+  <img src="./assets/neural-banner.gif" alt="Animated Neural Network Banner" width="100%" />
+</p>
+<p align="center">
+  <img src="./assets/stats-dashboard.gif" alt="Dynamic GitHub Stats Dashboard — VISHNU2407-hub" width="100%" />
 </p>

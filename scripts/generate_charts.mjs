@@ -654,6 +654,38 @@ async function main() {
   const outPath = path.join(ASSETS_DIR, "stats-dashboard.svg");
   fs.writeFileSync(outPath, svg, "utf8");
 
+  // Save real structured data so scripts/generate_gifs.py renders dynamic animated GIFs with ZERO hardcoded numbers
+  const entries = Object.entries(langInfo.totals).sort((a, b) => b[1] - a[1]);
+  const totalBytes = entries.reduce((a, [, b]) => a + b, 0) || 1;
+  const top5 = entries.slice(0, 5);
+  const otherBytes = entries.slice(5).reduce((a, [, b]) => a + b, 0);
+  const segs = (otherBytes > 0 ? [...top5, ["Others", otherBytes]] : top5).map(([name, bytes]) => ({
+    name,
+    pct: Number(((bytes / totalBytes) * 100).toFixed(1)),
+    color: LANG_COLORS[name] || "#64748b",
+  }));
+
+  const jsonData = {
+    owner: profile.login,
+    updated: new Date().toISOString().slice(0, 10),
+    contributionSource: contrib.source,
+    totalContributions: contrib.total,
+    commits: contrib.commits,
+    commitsLabel: contrib.source === "graphql" ? "Total Commits (1y)" : "Contributions (1y)",
+    totalStars,
+    publicRepos: profile.publicRepos,
+    followers: profile.followers,
+    streaks,
+    languageSampled: langInfo.sampled,
+    languages: segs,
+    days: contrib.days.slice(-364),
+    achievements: achievements.map((a) => ({
+      name: typeof a === "string" ? a : a.name,
+      dataUri: typeof a === "string" ? null : a.dataUri,
+    })),
+  };
+  fs.writeFileSync(path.join(ASSETS_DIR, "stats-data.json"), JSON.stringify(jsonData), "utf8");
+
   console.log(
     JSON.stringify(
       {
