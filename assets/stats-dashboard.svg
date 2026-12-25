@@ -190,7 +190,7 @@
     </g>
     <rect x="0.7" y="0.7" width="230.6" height="94.6" rx="13" fill="none" stroke="url(#b_cBlue)" stroke-width="1.3" class="hex-pulse"/>
     <g transform="translate(22, 34) scale(1.15)"><path d="M12 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm0 18a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM12 9v6M6 12h12" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/></g>
-    <text x="66" y="48" class="sans" font-size="29" font-weight="700" fill="#f8fafc">320</text>
+    <text x="66" y="48" class="sans" font-size="29" font-weight="700" fill="#f8fafc">321</text>
     <text x="66" y="70" class="sans" font-size="12.5" fill="#b4c0d4">Total Commits (1y)</text>
   </g>
   <g transform="translate(284, 116)">
@@ -278,7 +278,7 @@
     </g>
 
     <!-- Footer stats row -->
-    <text x="24" y="206" class="sans" font-size="13" fill="#cbd5e1">Longest Streak: <tspan font-weight="700" fill="#4ade80">15 days</tspan><tspan fill="#475569">   ·   </tspan>Total Contributions (12 mo): <tspan font-weight="700" fill="#38bdf8">394</tspan></text>
+    <text x="24" y="206" class="sans" font-size="13" fill="#cbd5e1">Longest Streak: <tspan font-weight="700" fill="#4ade80">15 days</tspan><tspan fill="#475569">   ·   </tspan>Total Contributions (12 mo): <tspan font-weight="700" fill="#38bdf8">395</tspan></text>
   </g>
 
   <!-- 4. Bottom 2-Column Row: Top Languages Donut + Real GitHub Achievements -->
