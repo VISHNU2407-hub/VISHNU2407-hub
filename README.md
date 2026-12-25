@@ -15,17 +15,15 @@
 </p>
 
 <p align="center">
-  <img src="./assets/featured-work.svg" alt="Featured Work — BunkMate, AutoCorrect AI, Digital Diary" width="100%" />
+  <img src="./assets/featured-work-header.svg" alt="Featured Work — vishnu@github ~ $ cat featured_work.md" width="100%" />
 </p>
-<p align="center">
-  <sub>
-    <strong>BunkMate:</strong> <a href="https://github.com/VISHNU2407-hub/BunkMate">Code</a> · <a href="https://bunkmate-vks.vercel.app">Live</a>
-    &nbsp;&nbsp;|&nbsp;&nbsp;
-    <strong>AutoCorrect AI:</strong> <a href="https://github.com/VISHNU2407-hub/spell-check-extension">Code</a>
-    &nbsp;&nbsp;|&nbsp;&nbsp;
-    <strong>Digital Diary:</strong> <a href="https://github.com/VISHNU2407-hub/dairy">Code</a> · <a href="https://my-dairy-vks.vercel.app">Live</a>
-  </sub>
-</p>
+<table align="center" width="100%">
+  <tr>
+    <td width="33.33%" valign="top"><a href="https://github.com/VISHNU2407-hub/BunkMate"><img src="./assets/fw-bunkmate-top.svg" alt="BunkMate" width="100%" align="top" /></a><a href="https://github.com/VISHNU2407-hub/BunkMate"><img src="./assets/fw-bunkmate-code.svg" alt="BunkMate GitHub Code" width="64%" align="top" /></a><a href="https://bunkmate-vks.vercel.app"><img src="./assets/fw-bunkmate-live.svg" alt="BunkMate Live Demo" width="36%" align="top" /></a></td>
+    <td width="33.33%" valign="top"><a href="https://github.com/VISHNU2407-hub/spell-check-extension"><img src="./assets/fw-autocorrect.svg" alt="AutoCorrect AI" width="100%" align="top" /></a></td>
+    <td width="33.33%" valign="top"><a href="https://github.com/VISHNU2407-hub/dairy"><img src="./assets/fw-diary-top.svg" alt="Digital Diary" width="100%" align="top" /></a><a href="https://github.com/VISHNU2407-hub/dairy"><img src="./assets/fw-diary-code.svg" alt="Digital Diary GitHub Code" width="64%" align="top" /></a><a href="https://my-dairy-vks.vercel.app"><img src="./assets/fw-diary-live.svg" alt="Digital Diary Live Demo" width="36%" align="top" /></a></td>
+  </tr>
+</table>
 
 <!--
   PROJECT DASHBOARD & LOGO SOURCE MAP

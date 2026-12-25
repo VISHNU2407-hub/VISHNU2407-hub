@@ -176,7 +176,7 @@
       <g transform="translate(120, 0)">
         <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
         <g transform="translate(32.2, 16) scale(1.65)"><circle cx="12" cy="12" r="9.2" fill="#34a853"/><path d="M12 2.8a9.2 9.2 0 0 1 8 4.6h-8a4.6 4.6 0 0 0-4 2.3L4 5.2A9.2 9.2 0 0 1 12 2.8Z" fill="#ea4335"/><path d="M20 7.4a9.2 9.2 0 0 1-8 13.8l4-6.9a4.6 4.6 0 0 0 0-4.6L20 7.4Z" fill="#fbbc05"/><circle cx="12" cy="12" r="4.3" fill="#ffffff"/><circle cx="12" cy="12" r="3.4" fill="#4285f4"/></g>
-        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">Chrome MV3</text>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">Chrome Ext.</text>
       </g>
       <g transform="translate(240, 0)">
         <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
@@ -226,7 +226,7 @@
       <g transform="translate(1320, 0)">
         <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
         <g transform="translate(32.2, 16) scale(1.65)"><circle cx="12" cy="12" r="9.2" fill="#34a853"/><path d="M12 2.8a9.2 9.2 0 0 1 8 4.6h-8a4.6 4.6 0 0 0-4 2.3L4 5.2A9.2 9.2 0 0 1 12 2.8Z" fill="#ea4335"/><path d="M20 7.4a9.2 9.2 0 0 1-8 13.8l4-6.9a4.6 4.6 0 0 0 0-4.6L20 7.4Z" fill="#fbbc05"/><circle cx="12" cy="12" r="4.3" fill="#ffffff"/><circle cx="12" cy="12" r="3.4" fill="#4285f4"/></g>
-        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">Chrome MV3</text>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">Chrome Ext.</text>
       </g>
       <g transform="translate(1440, 0)">
         <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>

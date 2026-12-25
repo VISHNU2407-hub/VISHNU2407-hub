@@ -259,7 +259,6 @@ def main() -> None:
     outputs = {
         "about.svg": build_about(),
         "stack-categories.svg": build_stack_categories(),
-        "featured-work.svg": build_featured_work(),
         "pill-github.svg": build_github_pill(),
     }
     for name, content in outputs.items():
