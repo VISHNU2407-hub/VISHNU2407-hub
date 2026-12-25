@@ -10,7 +10,7 @@
 
 <!--
   PROJECT DASHBOARD & LOGO SOURCE MAP
-  GitHub strips JS, so category tabs jump cleanly to section #anchors below.
+  GitHub sanitizes JS, so category tabs jump cleanly to section #anchors below.
   REAL REPO LOGOS (embedded): BunkMate, GenQr, Stillness, SATS App, Day Tracker VKS, Digital Diary, yt-downloader
   FALLBACK VECTOR MARKS: JS Playground, AutoCorrect AI, Collaborative Scribble, Type Racer, Guess the Imposter, Fake-Seed-Detector, cvml, Numpys
 -->
@@ -148,6 +148,35 @@
     </tr>
   </table>
 </details>
+
+<p align="center">
+  <img src="./assets/popular-header.svg" alt="Popular Repositories" width="100%" />
+</p>
+
+<table align="center" width="100%">
+  <tr>
+    <td width="33%" align="center">
+      <a href="https://github.com/VISHNU2407-hub/Fake-Seed-Detector"><img src="./assets/pin-fakeseed.svg" alt="Fake-Seed-Detector" width="100%" /></a>
+    </td>
+    <td width="33%" align="center">
+      <a href="https://github.com/VISHNU2407-hub/Numpys"><img src="./assets/pin-numpys.svg" alt="Numpys" width="100%" /></a>
+    </td>
+    <td width="33%" align="center">
+      <a href="https://github.com/VISHNU2407-hub/google-homepage-clone"><img src="./assets/pin-google.svg" alt="google-homepage-clone" width="100%" /></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" align="center">
+      <a href="https://github.com/VISHNU2407-hub/netflix-homepage-clone"><img src="./assets/pin-netflix.svg" alt="netflix-homepage-clone" width="100%" /></a>
+    </td>
+    <td width="33%" align="center">
+      <a href="https://github.com/VISHNU2407-hub/youtube-homepage-clone"><img src="./assets/pin-youtube.svg" alt="youtube-homepage-clone" width="100%" /></a>
+    </td>
+    <td width="33%" align="center">
+      <a href="https://github.com/VISHNU2407-hub/3d-circular-animation"><img src="./assets/pin-3dcss.svg" alt="3d-circular-animation" width="100%" /></a>
+    </td>
+  </tr>
+</table>
 
 <p align="right">
   <sub><a href="https://github.com/VISHNU2407-hub?tab=repositories">View all repositories on GitHub →</a></sub>

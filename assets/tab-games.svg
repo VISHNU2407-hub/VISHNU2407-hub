@@ -1,8 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 165 40" width="165" height="40" role="img" aria-label="Real-Time Games">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 163 40" width="163" height="40" role="img" aria-label="Real-Time Games">
   <defs></defs>
   <style>.sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }</style>
-  <rect x="1.5" y="2.5" width="162" height="35" rx="17.5" fill="#111722" stroke="#242e3d" stroke-width="1"/>
-  <g transform="translate(15, 11)" fill="none" stroke="#3fb950" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1.8" y="4.5" width="14.4" height="9" rx="4.2"/><path d="M6 7.5v3M4.5 9h3"/><circle cx="11.8" cy="8.2" r="0.8"/><circle cx="13.4" cy="9.8" r="0.8"/></g>
-  <text x="39" y="24.5" class="sans" font-size="12.5" font-weight="600" fill="#c9d1d9">Real-Time Games</text>
-  
+  <rect x="1.5" y="3" width="160" height="34" rx="17" fill="#101624" stroke="#243044" stroke-width="1"/>
+  <g transform="translate(15, 11.5)" fill="none" stroke="#818cf8" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="4.2" width="14" height="8.8" rx="4"/><path d="M5.6 7.2v2.8M4.2 8.6h2.8"/><circle cx="11.4" cy="7.9" r="0.8"/><circle cx="13" cy="9.4" r="0.8"/></g>
+  <text x="38" y="24.5" class="sans" font-size="12.5" font-weight="600" fill="#cbd5e1">Real-Time Games</text>
 </svg>

@@ -4,7 +4,7 @@
     .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
   </style>
   <rect width="1050" height="38" fill="#0d1117"/>
-  <path d="M38 11.5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7Z" fill="#38bdf8" transform="translate(6, 1)"/>
-  <text x="60" y="24" class="sans" font-size="17" font-weight="700" fill="#f1f5f9">Featured Projects</text>
-  <text x="1016" y="24" text-anchor="end" class="mono" font-size="11.5" fill="#79c0ff">2×2 showcase · click any card →</text>
+  <path d="M12 1.8l2.7 5.5 6 .9-4.3 4.2 1 6L12 15.6l-5.4 2.8 1-6-4.3-4.2 6-.9Z" fill="#38bdf8" transform="translate(34, 8)"/>
+  <text x="64" y="24.5" class="sans" font-size="17.5" font-weight="700" fill="#f8fafc">Featured Projects</text>
+  <text x="1016" y="24.5" text-anchor="end" class="mono" font-size="11.5" fill="#60a5fa">2×2 showcase  ·  click any card →</text>
 </svg>
