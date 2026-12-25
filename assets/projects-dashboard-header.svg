@@ -19,8 +19,8 @@
       <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.09"/>
       <stop offset="100%" stop-color="#0d1117" stop-opacity="0"/>
     </radialGradient>
-    <pattern id="hdrDots" width="44" height="44" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="0.7" fill="#94a3b8" fill-opacity="0.032"/>
+    <pattern id="hdrDots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#94a3b8" fill-opacity="0.11"/>
     </pattern>
     <linearGradient id="dotFade" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#fff" stop-opacity="0.35"/>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 38" width="1050" height="38" role="img" aria-label="Popular Repositories">
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+  </style>
+  <rect width="1050" height="38" fill="#0d1117"/>
+  <path d="M12 1.8l2.7 5.5 6 .9-4.3 4.2 1 6L12 15.6l-5.4 2.8 1-6-4.3-4.2 6-.9Z" fill="#facc15" transform="translate(34, 8)"/>
+  <text x="64" y="24.5" class="sans" font-size="17" font-weight="700" fill="#f8fafc">Popular Repositories</text>
+  <text x="1016" y="24.5" text-anchor="end" class="mono" font-size="11.5" fill="#60a5fa">pinned on GitHub →</text>
+</svg>

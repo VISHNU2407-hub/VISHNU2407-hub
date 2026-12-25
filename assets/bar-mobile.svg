@@ -15,9 +15,10 @@
     .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
     .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
   </style>
-  <rect x="0.8" y="0.8" width="980.4" height="46.4" rx="11" fill="url(#bg)" stroke="url(#brd)" stroke-width="1.1"/>
-  <g transform="translate(20, 15)" fill="none" stroke="#60a5fa" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="1.8" width="9" height="14.4" rx="2"/><circle cx="9" cy="13.5" r="0.8"/></g>
-  <text x="50" y="29" class="sans" font-size="14" font-weight="600" fill="#eef2f7">Mobile Apps</text>
+  <rect x="0.8" y="0.8" width="980.4" height="46.4" rx="11" fill="url(#bg)" stroke="url(#brd)" stroke-width="1.15"/>
+  <rect x="14" y="10" width="28" height="28" rx="8" fill="#60a5fa" fill-opacity="0.14" stroke="#60a5fa" stroke-opacity="0.32" stroke-width="0.9"/>
+  <g transform="translate(19.5, 15.5)" fill="none" stroke="#60a5fa" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="1.8" width="9" height="14.4" rx="2"/><circle cx="9" cy="13.5" r="0.8"/></g>
+  <text x="54" y="29" class="sans" font-size="14.2" font-weight="600" fill="#eef2f7">Mobile Apps</text>
   <text x="928" y="29" text-anchor="end" class="mono" font-size="11.2" fill="#94a3b8">3 projects · Flutter &amp; Capacitor</text>
   <path d="M946 21l6 6 6-6" fill="none" stroke="#cbd5e1" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

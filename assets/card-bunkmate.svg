@@ -16,12 +16,12 @@
       <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.14"/>
       <stop offset="100%" stop-color="#0d1117" stop-opacity="0"/>
     </radialGradient>
-    <!-- Whisper-subtle dot-grid confined strictly to far bottom-right corner -->
-    <pattern id="dt_bunkmate" width="26" height="26" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="0.65" fill="#a855f7" fill-opacity="0.08"/>
+    <!-- Delicate dot-grid pattern fading across bottom-right -->
+    <pattern id="dt_bunkmate" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8" fill="#a855f7" fill-opacity="0.22"/>
     </pattern>
-    <radialGradient id="dm_bunkmate" cx="96%" cy="94%" r="36%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
+    <radialGradient id="dm_bunkmate" cx="92%" cy="85%" r="58%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.8"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient>
     <mask id="mk_bunkmate"><rect width="500" height="158" fill="url(#dm_bunkmate)"/></mask>
@@ -61,14 +61,14 @@
     <rect width="500" height="158" fill="url(#g1_bunkmate)"/>
     <rect width="500" height="158" fill="url(#g2_bunkmate)"/>
     <rect width="500" height="158" fill="url(#dt_bunkmate)" mask="url(#mk_bunkmate)"/>
-    <!-- Whisper-light concentric arc accents strictly in far bottom-right -->
-    <circle cx="544" cy="212" r="142" fill="none" stroke="#a855f7" stroke-opacity="0.045" stroke-width="1"/>
-    <circle cx="544" cy="212" r="110" fill="none" stroke="#4f46e5" stroke-opacity="0.032" stroke-width="0.9"/>
-    <line x1="18" y1="1.5" x2="482" y2="1.5" stroke="url(#top_bunkmate)" stroke-width="1.4"/>
+    <!-- Delicate translucent curved arc accents -->
+    <circle cx="540" cy="208" r="145" fill="none" stroke="#a855f7" stroke-opacity="0.08" stroke-width="1.2"/>
+    <circle cx="540" cy="208" r="112" fill="none" stroke="#4f46e5" stroke-opacity="0.06" stroke-width="1"/>
+    <line x1="16" y1="1.5" x2="484" y2="1.5" stroke="url(#top_bunkmate)" stroke-width="1.6"/>
   </g>
 
-  <!-- Refined consistent ambient gradient border -->
-  <rect x="1" y="1" width="498" height="156" rx="13" fill="none" stroke="url(#brd_bunkmate)" stroke-width="1.15"/>
+  <!-- Soft ambient gradient border -->
+  <rect x="1" y="1" width="498" height="156" rx="13" fill="none" stroke="url(#brd_bunkmate)" stroke-width="1.2"/>
 
   <!-- Repo logo (real asset or crisp authentic mark with subtle shadow halo) -->
   <rect x="21" y="21" width="62" height="62" rx="15" fill="#a855f7" fill-opacity="0.12" filter="url(#iconShadow_bunkmate)"/>

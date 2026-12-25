@@ -15,9 +15,10 @@
     .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
     .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
   </style>
-  <rect x="0.8" y="0.8" width="980.4" height="46.4" rx="11" fill="url(#bg)" stroke="url(#brd)" stroke-width="1.1"/>
-  <g transform="translate(20, 15)" fill="none" stroke="#c084fc" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="2.2"/><path d="M9 2v2.4M9 13.6V16M2 9h2.4M13.6 9H16M4 4l1.7 1.7M12.3 12.3 14 14M14 4l-1.7 1.7M5.7 12.3 4 14"/></g>
-  <text x="50" y="29" class="sans" font-size="14" font-weight="600" fill="#eef2f7">AI / ML</text>
+  <rect x="0.8" y="0.8" width="980.4" height="46.4" rx="11" fill="url(#bg)" stroke="url(#brd)" stroke-width="1.15"/>
+  <rect x="14" y="10" width="28" height="28" rx="8" fill="#c084fc" fill-opacity="0.14" stroke="#c084fc" stroke-opacity="0.32" stroke-width="0.9"/>
+  <g transform="translate(19.5, 15.5)" fill="none" stroke="#c084fc" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="2.2"/><path d="M9 2v2.4M9 13.6V16M2 9h2.4M13.6 9H16M4 4l1.7 1.7M12.3 12.3 14 14M14 4l-1.7 1.7M5.7 12.3 4 14"/></g>
+  <text x="54" y="29" class="sans" font-size="14.2" font-weight="600" fill="#eef2f7">AI / ML</text>
   <text x="928" y="29" text-anchor="end" class="mono" font-size="11.2" fill="#94a3b8">3 projects · Python &amp; Jupyter</text>
   <path d="M946 21l6 6 6-6" fill="none" stroke="#cbd5e1" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
