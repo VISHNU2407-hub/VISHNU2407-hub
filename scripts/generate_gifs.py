@@ -677,17 +677,19 @@ def generate_stats_dashboard(data: dict, out_path: Path) -> dict:
     W, H = 1050, 706
     bg_rgb = hex_rgb("#0d1117")
     owner = data.get("owner", "VISHNU2407-hub")
+    status = data.get("status", "live")
+    is_error = status == "error"
     updated = data.get("updated", dt.date.today().isoformat())
-    commits_target = int(data.get("commits", data.get("totalContributions", 0)))
+    commits_target = int(data.get("commits", data.get("totalContributions", 0)) or 0)
     commits_label = data.get("commitsLabel", "Contributions (1y)")
-    total_contrib = int(data.get("totalContributions", commits_target))
-    stars_target = int(data.get("totalStars", 0))
-    repos_target = int(data.get("publicRepos", 0))
-    followers_target = int(data.get("followers", 0))
-    streaks = data.get("streaks", {"current": 0, "longest": 0})
-    streak_cur = int(streaks.get("current", 0))
-    streak_long = int(streaks.get("longest", 0))
-    lang_sampled = int(data.get("languageSampled", repos_target))
+    total_contrib = int(data.get("totalContributions", commits_target) or 0)
+    stars_target = int(data.get("totalStars", 0) or 0)
+    repos_target = int(data.get("publicRepos", 0) or 0)
+    followers_target = int(data.get("followers", 0) or 0)
+    streaks = data.get("streaks", {"current": 0, "longest": 0}) or {"current": 0, "longest": 0}
+    streak_cur = int(streaks.get("current", 0) or 0)
+    streak_long = int(streaks.get("longest", 0) or 0)
+    lang_sampled = int(data.get("languageSampled", repos_target) or 0)
     languages = data.get("languages", [])
     cells, months = parse_heatmap(data)
     achievements = data.get("achievements", [])[:5]
@@ -712,15 +714,29 @@ def generate_stats_dashboard(data: dict, out_path: Path) -> dict:
         (0, 10), (13, 5), (1, 14), (17, 6),
     ]
 
-    # ------------------------------------------------------------------
-    # Build static card layer (transparent outside cards so neural layer renders strictly behind!)
-    # ------------------------------------------------------------------
-    base = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    bd = ImageDraw.Draw(base)
-
-    # 1. Header Banner (34, 16, 1016, 98)
+    # Integrated subtle neural network strictly in open header space between subtitle & Keep Coding pill
     hdr_w, hdr_h = 982, 82
-    hdr = Image.new("RGBA", (hdr_w, hdr_h), (0, 0, 0, 0))
+    hdr_nodes = [
+        (446, 22, hex_rgb("#38bdf8"), 0.0), (488, 60, hex_rgb("#818cf8"), 1.1),
+        (536, 18, hex_rgb("#22d3ee"), 2.2), (578, 58, hex_rgb("#a855f7"), 3.1),
+        (626, 26, hex_rgb("#3b82f6"), 0.7), (668, 62, hex_rgb("#22d3ee"), 1.9),
+        (714, 20, hex_rgb("#a855f7"), 2.8), (756, 54, hex_rgb("#38bdf8"), 3.9),
+        (794, 24, hex_rgb("#6366f1"), 4.6),
+    ]
+    hdr_links = [
+        (0, 1), (0, 2), (1, 2), (1, 3), (2, 4), (3, 4), (3, 5),
+        (4, 5), (4, 6), (5, 6), (5, 7), (6, 7), (6, 8), (7, 8),
+    ]
+    hdr_mask = rounded_mask(hdr_w, hdr_h, 14)
+
+    # ------------------------------------------------------------------
+    # Build static card layer (transparent outside cards so outer neural layer renders strictly behind!)
+    # ------------------------------------------------------------------
+    base_no_hdr = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    bd = ImageDraw.Draw(base_no_hdr)
+
+    # Pre-render Header Banner background canvas (neural layer will be composited between bg and text!)
+    hdr_bg_static = Image.new("RGBA", (hdr_w, hdr_h), (0, 0, 0, 0))
     xs = np.linspace(0.0, 1.0, hdr_w)[None, :]
     ys = np.linspace(0.0, 1.0, hdr_h)[:, None]
     t = np.clip(0.65 * xs + 0.35 * ys, 0.0, 1.0)
@@ -729,27 +745,33 @@ def generate_stats_dashboard(data: dict, out_path: Path) -> dict:
     for ch in range(3):
         h_arr[..., ch] = (c0[ch] + (c1[ch] - c0[ch]) * t).astype(np.uint8)
     h_arr[..., 3] = 255
-    hdr = Image.fromarray(h_arr, mode="RGBA")
-    hdr.alpha_composite(radial_glow_layer(hdr_w, hdr_h, hdr_w * 0.12, hdr_h * 0.60, 320, hex_rgb("#6366f1"), 0.24))
-    hdr.alpha_composite(radial_glow_layer(hdr_w, hdr_h, hdr_w * 0.88, hdr_h * 0.35, 290, hex_rgb("#0ea5e9"), 0.20))
-    hdr.putalpha(rounded_mask(hdr_w, hdr_h, 14))
-    base.alpha_composite(hdr, (34, 16))
-    draw_gradient_rounded_border(
-        base, (34, 16, 1016, 98), 14, hex_rgb("#a855f7"), hex_rgb("#38bdf8"), width=2, alpha=190, c_mid=hex_rgb("#3b82f6")
-    )
-    draw_icon_bars(bd, 60, 41)
+    hdr_bg_static = Image.fromarray(h_arr, mode="RGBA")
+    hdr_bg_static.alpha_composite(radial_glow_layer(hdr_w, hdr_h, hdr_w * 0.12, hdr_h * 0.60, 320, hex_rgb("#6366f1"), 0.24))
+    hdr_bg_static.alpha_composite(radial_glow_layer(hdr_w, hdr_h, hdr_w * 0.64, hdr_h * 0.50, 260, hex_rgb("#22d3ee"), 0.14))
+    hdr_bg_static.alpha_composite(radial_glow_layer(hdr_w, hdr_h, hdr_w * 0.88, hdr_h * 0.35, 290, hex_rgb("#0ea5e9"), 0.20))
+
+    # Pre-render Header foreground (icon, title, subtitle, pill) to sit crisply ON TOP of header neural layer
+    hdr_fg_static = Image.new("RGBA", (hdr_w, hdr_h), (0, 0, 0, 0))
+    hfd = ImageDraw.Draw(hdr_fg_static)
+    draw_icon_bars(hfd, 26, 25)
     f_h1 = load_font("sans_bold", 27)
     f_sub = load_font("sans", 13)
     f_pill = load_font("sans_bold", 12)
-    bd.text((102, 28), "GitHub Stats", font=f_h1, fill=hex_rgba("#f8fafc"))
-    bd.text((114, 62), f"Live metrics for @{owner}  ·  synced {updated}", font=f_sub, fill=hex_rgba("#9fb0c9"))
+    hfd.text((68, 12), "GitHub Stats", font=f_h1, fill=hex_rgba("#f8fafc"))
+    if status == "error":
+        sub_txt = f"GitHub sync unavailable for @{owner}  ·  retrying automatically"
+    elif status == "cached":
+        sub_txt = f"Cached metrics for @{owner}  ·  last synced {updated}"
+    else:
+        sub_txt = f"Live metrics for @{owner}  ·  synced {updated}"
+    hfd.text((80, 46), sub_txt, font=f_sub, fill=hex_rgba("#9fb0c9"))
 
     # Keep Coding! pill
-    bd.rounded_rectangle([848, 41, 992, 73], radius=16, fill=hex_rgba("#111a2e"), outline=hex_rgba("#31415e"), width=1)
-    draw_icon_heart(bd, 874, 57, hex_rgba("#a855f7"))
-    bd.text((888, 49), "Keep Coding!", font=f_pill, fill=hex_rgba("#e2e8f0"))
+    hfd.rounded_rectangle([814, 25, 958, 57], radius=16, fill=hex_rgba("#111a2e"), outline=hex_rgba("#31415e"), width=1)
+    draw_icon_heart(hfd, 840, 41, hex_rgba("#a855f7"))
+    hfd.text((854, 33), "Keep Coding!", font=f_pill, fill=hex_rgba("#e2e8f0"))
 
-    # 2. Four KPI Cards (y=116, w=232, h=96)
+    # 2. Four KPI Cards (y=116, w=232, h=96) — real values ALWAYS visible (never flashing 0s!)
     kpi_specs = [
         (34, hex_rgb("#3b82f6"), hex_rgb("#06b6d4"), hex_rgb("#38bdf8"), commits_target, commits_label, draw_icon_commit),
         (284, hex_rgb("#a855f7"), hex_rgb("#6366f1"), hex_rgb("#a855f7"), stars_target, "Stars Earned", draw_icon_star),
@@ -757,20 +779,22 @@ def generate_stats_dashboard(data: dict, out_path: Path) -> dict:
         (784, hex_rgb("#f59e0b"), hex_rgb("#ea580c"), hex_rgb("#fbbf24"), followers_target, "Followers", draw_icon_users),
     ]
     f_kpi_lbl = load_font("sans", 12)
-    for x, ca, cb, ico_c, _val, lbl, ico_fn in kpi_specs:
+    f_kpi_num = load_font("sans_bold", 29)
+    for x, ca, cb, ico_c, val_target, lbl, ico_fn in kpi_specs:
         card = Image.new("RGBA", (232, 96), (*hex_rgb("#0e1424"), 255))
         card.alpha_composite(radial_glow_layer(232, 96, 232 * 0.84, 96 * 0.88, 165, ca, 0.34))
         card.alpha_composite(make_dot_overlay(232, 96, ico_c, step=16))
         card.putalpha(rounded_mask(232, 96, 13))
-        base.alpha_composite(card, (x, 116))
-        draw_gradient_rounded_border(base, (x, 116, x + 232, 116 + 96), 13, ca, cb, width=2, alpha=210)
+        base_no_hdr.alpha_composite(card, (x, 116))
+        draw_gradient_rounded_border(base_no_hdr, (x, 116, x + 232, 116 + 96), 13, ca, cb, width=2, alpha=210)
         ico_fn(bd, x + 36, 164, ico_c)
+        bd.text((x + 66, 134), "—" if is_error else format_num(val_target), font=f_kpi_num, fill=hex_rgba("#f8fafc"))
         bd.text((x + 66, 173), lbl, font=f_kpi_lbl, fill=hex_rgba("#b4c0d4"))
 
     # 3. Contribution Activity Panel (34, 228, 1016, 456)
     bd.rounded_rectangle([34, 228, 1016, 456], radius=14, fill=hex_rgba("#0c1221"))
     draw_gradient_rounded_border(
-        base, (34, 228, 1016, 456), 14, hex_rgb("#38bdf8"), hex_rgb("#8b5cf6"), width=2, alpha=175, c_mid=hex_rgb("#3b82f6")
+        base_no_hdr, (34, 228, 1016, 456), 14, hex_rgb("#38bdf8"), hex_rgb("#8b5cf6"), width=2, alpha=175, c_mid=hex_rgb("#3b82f6")
     )
     draw_icon_calendar(bd, 58, 246)
     f_sec = load_font("sans_bold", 16)
@@ -788,7 +812,7 @@ def generate_stats_dashboard(data: dict, out_path: Path) -> dict:
         mx = grid_x + m["col"] * pitch
         bd.text((mx, grid_y - 17), m["label"], font=f_mono_sm, fill=hex_rgba("#94a3b8"))
 
-    # Empty dark base cells so unrevealed heatmap columns look sleek
+    # Empty dark base cells
     for r in range(7):
         for c in range(52):
             cx = grid_x + c * pitch
@@ -799,15 +823,30 @@ def generate_stats_dashboard(data: dict, out_path: Path) -> dict:
     s_cx, s_cy, s_r = 942, 348, 38
     bd.ellipse([s_cx - s_r - 3, s_cy - s_r - 3, s_cx + s_r + 3, s_cy + s_r + 3], outline=hex_rgba("#18263d"), width=7)
     draw_flame(bd, s_cx, s_cy, hex_rgba("#4ade80"))
+    bd.text((s_cx, s_cy + 55), "—" if is_error else str(streak_cur), font=load_font("sans_bold", 24), fill=hex_rgba("#f8fafc"), anchor="mm")
     bd.text((s_cx, s_cy + 74), "Day Streak", font=load_font("sans", 11), fill=hex_rgba("#94a3b8"), anchor="mm")
 
-    # 4. Bottom Left: Top Languages Panel (34, 472, 516, 686)
+    # Footer row (real values always readable!)
+    f_footer = load_font("sans", 13)
+    f_footer_b = load_font("sans_bold", 13)
+    cx_txt = 58
+    footer_parts = [
+        ("Longest Streak: ", f_footer, hex_rgba("#cbd5e1")),
+        ("—" if is_error else f"{streak_long} days", f_footer_b, hex_rgba("#4ade80")),
+        ("   ·   ", f_footer, hex_rgba("#475569")),
+        ("Total Contributions (12 mo): ", f_footer, hex_rgba("#cbd5e1")),
+        ("—" if is_error else str(total_contrib), f_footer_b, hex_rgba("#38bdf8")),
+    ]
+    for txt, fnt, col in footer_parts:
+        bd.text((cx_txt, 426), txt, font=fnt, fill=col)
+        cx_txt += int(bd.textlength(txt, font=fnt))
+
+    # 4. Bottom Left: Top Languages Panel (34, 472, 516, 686) — supports up to 7 rows incl. Python!
     bd.rounded_rectangle([34, 472, 516, 686], radius=14, fill=hex_rgba("#0c1221"))
-    draw_gradient_rounded_border(base, (34, 472, 516, 686), 14, hex_rgb("#a855f7"), hex_rgb("#38bdf8"), width=2, alpha=190)
+    draw_gradient_rounded_border(base_no_hdr, (34, 472, 516, 686), 14, hex_rgb("#a855f7"), hex_rgb("#38bdf8"), width=2, alpha=190)
     draw_icon_code(bd, 54, 494)
     bd.text((86, 490), "Top Languages", font=f_sec, fill=hex_rgba("#f8fafc"))
-    bd.text((490, 499), f"{lang_sampled} repos", font=f_mono_sm, fill=hex_rgba("#60a5fa"), anchor="rm")
-    # Inner dark track circle for donut
+    bd.text((490, 499), f"{lang_sampled} repos" if not is_error else "—", font=f_mono_sm, fill=hex_rgba("#60a5fa"), anchor="rm")
     d_cx, d_cy = 170, 600
     bd.ellipse([d_cx - 70, d_cy - 70, d_cx + 70, d_cy + 70], outline=hex_rgba("#162032"), width=24)
     bd.ellipse([d_cx - 45, d_cy - 45, d_cx + 45, d_cy + 45], fill=hex_rgba("#0c1221"))
@@ -816,17 +855,12 @@ def generate_stats_dashboard(data: dict, out_path: Path) -> dict:
 
     # 5. Bottom Right: GitHub Achievements Panel (534, 472, 1016, 686)
     bd.rounded_rectangle([534, 472, 1016, 686], radius=14, fill=hex_rgba("#0c1221"))
-    draw_gradient_rounded_border(base, (534, 472, 1016, 686), 14, hex_rgb("#f59e0b"), hex_rgb("#8b5cf6"), width=2, alpha=190)
+    draw_gradient_rounded_border(base_no_hdr, (534, 472, 1016, 686), 14, hex_rgb("#f59e0b"), hex_rgb("#8b5cf6"), width=2, alpha=190)
     draw_icon_trophy(bd, 566, 500)
     bd.text((586, 490), "GitHub Achievements", font=f_sec, fill=hex_rgba("#f8fafc"))
-    bd.text((990, 499), f"{len(achievements)} earned", font=f_mono_sm, fill=hex_rgba("#60a5fa"), anchor="rm")
+    bd.text((990, 499), f"{len(achievements)} earned" if not is_error else "—", font=f_mono_sm, fill=hex_rgba("#60a5fa"), anchor="rm")
 
-    # Pre-load reusable fonts for frame loop
-    f_kpi_num = load_font("sans_bold", 29)
-    f_streak_num = load_font("sans_bold", 24)
-    f_footer = load_font("sans", 13)
-    f_footer_b = load_font("sans_bold", 13)
-    f_lang = load_font("sans", 13)
+    f_lang = load_font("sans", 12 if len(languages) >= 7 else 13)
     f_lang_pct = load_font("mono_bold", 12)
     f_ach = load_font("sans_bold", 11)
 
@@ -837,7 +871,7 @@ def generate_stats_dashboard(data: dict, out_path: Path) -> dict:
         hex_rgba("#26a641"),
         hex_rgba("#39d353"),
     ]
-    level_glow = hex_rgba("#56f274")
+    level_glow = hex_rgb("#86efac")
 
     # Precompute badge centers
     n_ach = len(achievements)
@@ -859,34 +893,28 @@ def generate_stats_dashboard(data: dict, out_path: Path) -> dict:
         lang_arcs.append((cur_deg, cur_deg + sweep, hex_rgb(lang.get("color", "#64748b")), lang.get("name", ""), float(lang.get("pct", 0.0))))
         cur_deg += sweep
 
-    # Legend vertical spacing (fits both 5 and 6 languages cleanly inside 214px card)
-    leg_step = 24 if len(languages) >= 6 else 29
-    leg_start_y = 536 if len(languages) >= 6 else 544
+    # Legend spacing (cleanly fits 5, 6, OR 7 languages incl. Python!)
+    if len(languages) >= 7:
+        leg_step, leg_start_y = 20, 534
+    elif len(languages) == 6:
+        leg_step, leg_start_y = 24, 536
+    else:
+        leg_step, leg_start_y = 29, 544
 
     # Streak target fraction
-    target_ring_frac = max(0.10, min(1.0, streak_cur / max(1, streak_long)))
+    target_ring_frac = 0.0 if is_error else max(0.14, min(1.0, streak_cur / max(1, streak_long)))
 
     # ------------------------------------------------------------------
-    # Frame generation: 22 entrance frames + 14 ambient resting frames = 36 total
+    # Frame generation: 36 smooth seamless-loop frames (REAL values visible on EVERY frame!)
     # ------------------------------------------------------------------
     n_frames = 36
-    reveal_frames = 22
-    durations: List[int] = []
+    durations: List[int] = [95] * n_frames  # ~10.5 fps, silky continuous ~3.4s loop
     frames_rgb: List[Image.Image] = []
 
     for f in range(n_frames):
-        u_loop = f / n_frames  # continuous ambient loop phase (0..1)
-        p_raw = min(1.0, f / (reveal_frames - 1)) if reveal_frames > 1 else 1.0
+        u_loop = f / n_frames  # 0..1 continuous loop phase
 
-        # Frame duration: brisk entrance, comfortable resting hold
-        if f < reveal_frames - 1:
-            durations.append(75)
-        elif f == n_frames - 1:
-            durations.append(240)
-        else:
-            durations.append(165)
-
-        # ---- 0. Obsidian background + ambient neural network BEHIND all cards ----
+        # ---- 0. Obsidian background + outer ambient neural network BEHIND all cards ----
         frame = Image.new("RGBA", (W, H), (*bg_rgb, 255))
         nn = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         nd = ImageDraw.Draw(nn)
@@ -906,137 +934,132 @@ def generate_stats_dashboard(data: dict, out_path: Path) -> dict:
             nd.ellipse([nx - nr - 2.5, ny - nr - 2.5, nx + nr + 2.5, ny + nr + 2.5], fill=(col[0], col[1], col[2], int(65 + 85 * npulse)))
             nd.ellipse([nx - nr, ny - nr, nx + nr, ny + nr], fill=(col[0], col[1], col[2], 240))
         frame.alpha_composite(nn)
-        frame.alpha_composite(base)
+
+        # ---- 1. Header Banner with INTEGRATED Neural Network Backdrop ----
+        hdr_comp = hdr_bg_static.copy()
+        hnn = Image.new("RGBA", (hdr_w, hdr_h), (0, 0, 0, 0))
+        hnd = ImageDraw.Draw(hnn)
+        wave_x = 430.0 + u_loop * 380.0
+        for ei, (a, b) in enumerate(hdr_links):
+            x1, y1, c1, _p1 = hdr_nodes[a]
+            x2, y2, c2, _p2 = hdr_nodes[b]
+            mid_x = 0.5 * (x1 + x2)
+            wave = max(0.0, 1.0 - abs(mid_x - wave_x) / 110.0)
+            ec = lerp_rgb(c1, c2, 0.5)
+            hnd.line([(x1, y1), (x2, y2)], fill=(ec[0], ec[1], ec[2], int(62 + 78 * wave)), width=1)
+            if ei % 2 == 0:
+                tp = (u_loop + ei * 0.17) % 1.0
+                px = x1 + (x2 - x1) * tp
+                py = y1 + (y2 - y1) * tp
+                tt = max(0.0, tp - 0.22)
+                tx = x1 + (x2 - x1) * tt
+                ty = y1 + (y2 - y1) * tt
+                hnd.line([(tx, ty), (px, py)], fill=(ec[0], ec[1], ec[2], 155), width=2)
+                hnd.ellipse([px - 4.0, py - 4.0, px + 4.0, py + 4.0], fill=(ec[0], ec[1], ec[2], 140))
+                hnd.ellipse([px - 1.8, py - 1.8, px + 1.8, py + 1.8], fill=(240, 249, 255, 240))
+        for ni, (nx, ny, col, ph) in enumerate(hdr_nodes):
+            npulse = 0.5 + 0.5 * math.sin(2.0 * math.pi * u_loop * 2 + ph)
+            nr = 2.1 + 1.3 * npulse
+            hnd.ellipse([nx - nr - 3, ny - nr - 3, nx + nr + 3, ny + nr + 3], fill=(col[0], col[1], col[2], int(50 + 70 * npulse)))
+            hnd.ellipse([nx - nr, ny - nr, nx + nr, ny + nr], fill=(col[0], col[1], col[2], 215))
+        hdr_comp.alpha_composite(hnn)
+        hdr_comp.alpha_composite(hdr_fg_static)
+        hdr_comp.putalpha(hdr_mask)
+        frame.alpha_composite(hdr_comp, (34, 16))
+        draw_gradient_rounded_border(
+            frame, (34, 16, 1016, 98), 14, hex_rgb("#a855f7"), hex_rgb("#38bdf8"), width=2, alpha=190, c_mid=hex_rgb("#3b82f6")
+        )
+
+        # Composite all static card layers
+        frame.alpha_composite(base_no_hdr)
         fd = ImageDraw.Draw(frame)
 
-        # ---- A. Live pulsing status dot in header ----
+        # Live pulsing status dot in header (amber if error/cached, cyan↔green if live)
         dot_p = 0.5 + 0.5 * math.sin(2.0 * math.pi * u_loop * 2)
-        dot_col = lerp_rgb(hex_rgb("#22d3ee"), hex_rgb("#4ade80"), dot_p)
+        if status == "error":
+            dot_col = lerp_rgb(hex_rgb("#f59e0b"), hex_rgb("#ea580c"), dot_p)
+        elif status == "cached":
+            dot_col = lerp_rgb(hex_rgb("#fbbf24"), hex_rgb("#38bdf8"), dot_p)
+        else:
+            dot_col = lerp_rgb(hex_rgb("#22d3ee"), hex_rgb("#4ade80"), dot_p)
         fd.ellipse([100, 65, 108, 73], fill=(*dot_col, 255))
-        fd.ellipse([98, 63, 110, 75], outline=(*dot_col, int(60 + 110 * dot_p)), width=1)
+        fd.ellipse([98, 63, 110, 75], outline=(*dot_col, int(60 + 115 * dot_p)), width=1)
 
-        # ---- C. KPI Card Count-Up Numbers + Subtle Sheen Sweep ----
-        for idx, (x, _ca, _cb, ico_c, val_target, _lbl, _ico_fn) in enumerate(kpi_specs):
-            # Staggered count-up start per card
-            st = idx * 0.08
-            kp = ease_out_cubic((p_raw - st) / max(0.01, 1.0 - st - 0.10))
-            cur_val = int(round(val_target * kp))
-            if kp >= 0.999:
-                cur_val = val_target
-            fd.text((x + 66, 134), format_num(cur_val), font=f_kpi_num, fill=hex_rgba("#f8fafc"))
-
-            # Diagonal sheen sweep across card during animation phase
-            sp = (u_loop * 1.4 - idx * 0.14)
-            if 0.0 < sp < 0.72:
-                sx = int(x - 40 + (232 + 80) * (sp / 0.72))
+        # ---- C. KPI Card Subtle Staggered Diagonal Sheen Sweep (real values stay crisp!) ----
+        for idx, (x, _ca, _cb, _ico_c, _val_target, _lbl, _ico_fn) in enumerate(kpi_specs):
+            sp = (u_loop * 1.4 - idx * 0.16) % 1.4
+            if 0.0 < sp < 0.65:
+                sx = int(-40 + (232 + 80) * (sp / 0.65))
                 sheen = Image.new("RGBA", (232, 96), (0, 0, 0, 0))
                 sd = ImageDraw.Draw(sheen)
-                lx = sx - x
-                sd.polygon([(lx, 0), (lx + 26, 0), (lx + 6, 96), (lx - 20, 96)], fill=(224, 242, 254, 26))
+                sd.polygon([(sx, 0), (sx + 28, 0), (sx + 6, 96), (sx - 22, 96)], fill=(224, 242, 254, 24))
                 sheen.putalpha(
                     Image.fromarray(
-                        np.minimum(
-                            np.array(sheen.split()[3]),
-                            np.array(rounded_mask(232, 96, 13)),
-                        )
+                        np.minimum(np.array(sheen.split()[3]), np.array(rounded_mask(232, 96, 13)))
                     )
                 )
                 frame.alpha_composite(sheen, (x, 116))
 
-        # ---- D. Heatmap Progressive Column-by-Column Reveal + Active Pulse ----
-        max_col_shown = 53.0 if p_raw >= 0.999 else (p_raw / 0.95) * 53.0
+        # ---- D. Heatmap Living Wave Pulse (ALL real cells always shown!) ----
+        wave_col = u_loop * 58.0 - 3.0
         for cell in cells:
             col = cell["col"]
             row = cell["row"]
             lvl = cell["level"]
-            if col > max_col_shown:
-                continue
             cx = grid_x + col * pitch
             cy = grid_y + row * pitch
             fill = level_colors[lvl]
-            if lvl >= 3:
-                # Subtle lively brightness pulse on high-contribution cells
-                wave = 0.5 + 0.5 * math.sin(2.0 * math.pi * u_loop * 2 + col * 0.25 + row * 0.4)
-                if p_raw >= 0.999:
-                    fill = (*lerp_rgb(fill[:3], level_glow[:3], 0.22 * wave), 255)
-            # Leading scanline pop right at reveal frontier
-            if p_raw < 0.999 and (max_col_shown - col) < 1.8 and lvl > 0:
-                fill = (*lerp_rgb(fill[:3], hex_rgb("#86efac"), 0.55), 255)
+            if lvl > 0:
+                dist = abs(col - wave_col)
+                w_boost = max(0.0, 1.0 - dist / 4.2) if dist < 4.2 else 0.0
+                if lvl >= 3:
+                    w_boost = max(w_boost, 0.28 * (0.5 + 0.5 * math.sin(2.0 * math.pi * u_loop * 2 + col * 0.25 + row * 0.4)))
+                if w_boost > 0.01:
+                    fill = (*lerp_rgb(fill[:3], level_glow, min(0.62, w_boost * 0.55)), 255)
             fd.rounded_rectangle([cx, cy, cx + cell_sz, cy + cell_sz], radius=2, fill=fill)
 
-        # ---- E. Streak Ring Progressive Sweep + Streak / Footer Count-Up ----
-        streak_p = ease_out_cubic(p_raw / 0.90)
-        tip_x, tip_y = draw_ring_arc_ss(
-            frame, s_cx, s_cy, s_r, 6.5, target_ring_frac * streak_p, hex_rgb("#34d399"), hex_rgb("#06b6d4")
-        )
-        # Subtle glowing beacon at ring tip
-        tip_pulse = 0.65 + 0.35 * math.sin(2.0 * math.pi * u_loop * 2)
-        fd.ellipse([tip_x - 4, tip_y - 4, tip_x + 4, tip_y + 4], fill=(167, 243, 208, int(190 * tip_pulse)))
-        cur_streak_disp = streak_cur if streak_p >= 0.999 else int(round(streak_cur * streak_p))
-        fd.text((s_cx, s_cy + 55), str(cur_streak_disp), font=f_streak_num, fill=hex_rgba("#f8fafc"), anchor="mm")
+        # ---- E. Streak Ring Glowing Chase Beacon ----
+        if target_ring_frac > 0:
+            tip_x, tip_y = draw_ring_arc_ss(
+                frame, s_cx, s_cy, s_r, 6.5, target_ring_frac, hex_rgb("#34d399"), hex_rgb("#06b6d4")
+            )
+            # Subtle orbiting highlight around full track so streak feels alive
+            orb_ang = math.radians(-90.0 + 360.0 * u_loop)
+            ox = s_cx + s_r * math.cos(orb_ang)
+            oy = s_cy + s_r * math.sin(orb_ang)
+            fd.ellipse([ox - 3.2, oy - 3.2, ox + 3.2, oy + 3.2], fill=(56, 189, 248, 120))
+            tip_pulse = 0.60 + 0.40 * math.sin(2.0 * math.pi * u_loop * 2)
+            fd.ellipse([tip_x - 4.2, tip_y - 4.2, tip_x + 4.2, tip_y + 4.2], fill=(167, 243, 208, int(210 * tip_pulse)))
 
-        long_disp = streak_long if streak_p >= 0.999 else int(round(streak_long * streak_p))
-        tot_disp = total_contrib if streak_p >= 0.999 else int(round(total_contrib * streak_p))
-        # Footer text with color-highlighted real values
-        fx, fy = 58, 426
-        parts = [
-            ("Longest Streak: ", f_footer, hex_rgba("#cbd5e1")),
-            (f"{long_disp} days", f_footer_b, hex_rgba("#4ade80")),
-            ("   ·   ", f_footer, hex_rgba("#475569")),
-            ("Total Contributions (12 mo): ", f_footer, hex_rgba("#cbd5e1")),
-            (str(tot_disp), f_footer_b, hex_rgba("#38bdf8")),
-        ]
-        cx_txt = fx
-        for txt, fnt, col in parts:
-            fd.text((cx_txt, fy), txt, font=fnt, fill=col)
-            cx_txt += int(fd.textlength(txt, font=fnt))
+        # ---- F. Top Languages Donut + Rotating Active Highlight + Python Included ----
+        active_deg = (u_loop * 360.0) % 360.0
+        active_idx = -1
+        for i, (s_deg, e_deg, col, name, pct) in enumerate(lang_arcs):
+            is_active = s_deg <= active_deg < e_deg
+            if is_active:
+                active_idx = i
+            draw_col = lerp_rgb(col, (248, 250, 252), 0.16) if is_active else col
+            r_out = 72.5 if is_active else 70.0
+            draw_donut_arc_ss(frame, d_cx, d_cy, r_out, 46, s_deg, e_deg - 1.4, draw_col)
 
-        # ---- F. Top Languages Donut Progressive Sweep + % Count-Up ----
-        donut_p = ease_out_cubic(p_raw / 0.92)
-        sweep_limit = 360.0 * donut_p
-        for s_deg, e_deg, col, _name, _pct in lang_arcs:
-            if s_deg >= sweep_limit:
-                break
-            draw_end = min(e_deg - 1.4, sweep_limit)
-            if draw_end > s_deg + 0.5:
-                draw_donut_arc_ss(frame, d_cx, d_cy, 70, 46, s_deg, draw_end, col)
-
-        # Clean center label re-draw just in case arc edge touches
         for i, (_s_deg, _e_deg, col, name, pct) in enumerate(lang_arcs):
             ly = leg_start_y + i * leg_step
-            row_p = ease_out_cubic((p_raw - i * 0.08) / 0.55)
-            # Keep subtly visible from frame 1 (never completely blank!)
-            alpha_f = 0.25 + 0.75 * row_p
-            dot_c = (col[0], col[1], col[2], int(255 * alpha_f))
-            txt_c = (226, 232, 240, int(255 * alpha_f))
-            pct_c = (203, 213, 225, int(255 * alpha_f))
-            fd.ellipse([273, ly - 5, 283, ly + 5], fill=dot_c)
-            fd.text((292, ly), name, font=f_lang, fill=txt_c, anchor="lm")
-            disp_pct = pct if row_p >= 0.999 else pct * row_p
-            fd.text((490, ly), f"{disp_pct:.1f}%", font=f_lang_pct, fill=pct_c, anchor="rm")
+            is_active = i == active_idx
+            dot_r = 5.4 if is_active else 4.4
+            fd.ellipse([278 - dot_r, ly - dot_r, 278 + dot_r, ly + dot_r], fill=(*col, 255))
+            fd.text((292, ly), name, font=f_lang, fill=hex_rgba("#ffffff" if is_active else "#e2e8f0"), anchor="lm")
+            fd.text((490, ly), f"{pct:.1f}%", font=f_lang_pct, fill=hex_rgba("#38bdf8" if is_active else "#cbd5e1"), anchor="rm")
 
-        # ---- G. Real Official GitHub Achievement Badges (Entrance + Gentle Float + Halo Glow) ----
+        # ---- G. Real Official GitHub Achievement Badges (Gentle Float + Halo Pulse) ----
         for i, (ach, bim, (bx, by)) in enumerate(zip(achievements, badge_imgs, badge_centers)):
-            bp = ease_out_cubic((p_raw - 0.08 - i * 0.11) / 0.55)
-            bob_y = math.sin(2.0 * math.pi * u_loop + i * 1.1) * 3.0 if p_raw > 0.35 else 0.0
-            glow_a = int((45 + 45 * (0.5 + 0.5 * math.sin(2.0 * math.pi * u_loop * 2 + i * 0.9))) * (0.35 + 0.65 * bp))
+            bob_y = math.sin(2.0 * math.pi * u_loop + i * 1.15) * 3.0
+            glow_a = int(50 + 50 * (0.5 + 0.5 * math.sin(2.0 * math.pi * u_loop * 2 + i * 0.9)))
             fd.ellipse([bx - 39, by + bob_y - 39, bx + 39, by + bob_y + 39], fill=(99, 102, 241, glow_a // 2), outline=(129, 140, 248, glow_a), width=2)
-
             if bim is not None:
-                scale = 0.80 + 0.20 * bp
-                sz = max(12, int(72 * scale))
-                b_scaled = bim.resize((sz, sz), Image.Resampling.BILINEAR)
-                # Blend opacity smoothly (start at 0.30 so badges never look like empty holes)
-                alpha_scale = 0.30 + 0.70 * bp
-                if alpha_scale < 0.99:
-                    r_ch, g_ch, b_ch, a_ch = b_scaled.split()
-                    a_ch = a_ch.point(lambda v: int(v * alpha_scale))
-                    b_scaled = Image.merge("RGBA", (r_ch, g_ch, b_ch, a_ch))
-                frame.alpha_composite(b_scaled, (int(bx - sz / 2), int(by + bob_y - sz / 2)))
+                frame.alpha_composite(bim, (int(bx - 36), int(by + bob_y - 36)))
             else:
                 fd.ellipse([bx - 30, by + bob_y - 30, bx + 30, by + bob_y + 30], fill=hex_rgba("#10182b"), outline=hex_rgba("#6366f1"), width=2)
-
-            fd.text((bx, by + 56), ach.get("name", ""), font=f_ach, fill=hex_rgba("#e2e8f0", int(140 + 115 * bp)), anchor="mm")
+            fd.text((bx, by + 56), ach.get("name", ""), font=f_ach, fill=hex_rgba("#e2e8f0"), anchor="mm")
 
         frames_rgb.append(frame.convert("RGB"))
 
@@ -1048,6 +1071,8 @@ def generate_stats_dashboard(data: dict, out_path: Path) -> dict:
         "frames": n_frames,
         "duration_ms_total": sum(durations),
         "bytes": out_path.stat().st_size,
+        "status": status,
+        "languages": [l.get("name") for l in languages],
     }
 
 

@@ -320,16 +320,59 @@ function buildNeuralNetworkSvg() {
 ${edgeLines}${particles}${nodeDots}  </g>`;
 }
 
-function buildDashboardSvg({ profile, totalStars, contrib, streaks, langInfo, achievements }) {
-  const W = 1050, H = 706;
-  const updated = new Date().toISOString().slice(0, 10);
+function loadPreviousStats() {
+  const p = path.join(ASSETS_DIR, "stats-data.json");
+  if (!fs.existsSync(p)) return null;
+  try {
+    const parsed = JSON.parse(fs.readFileSync(p, "utf8"));
+    if (parsed && parsed.status !== "error") return parsed;
+  } catch {}
+  return null;
+}
 
-  // KPI values (100% real data)
-  const commitsVal = formatNum(contrib.commits);
+function buildLanguageSegments(totals) {
+  const entries = Object.entries(totals || {})
+    .filter(([lang, bytes]) => lang !== "Jupyter Notebook" && bytes > 0)
+    .sort((a, b) => b[1] - a[1]);
+  const totalBytes = entries.reduce((a, [, b]) => a + b, 0);
+  if (totalBytes <= 0) return [];
+
+  // Keep top 6 languages (and explicitly preserve Python if it has real bytes!) so Python is never hidden
+  const picked = entries.slice(0, 6);
+  const pickedNames = new Set(picked.map(([n]) => n));
+  const pyEntry = entries.find(([n]) => n === "Python");
+  if (pyEntry && !pickedNames.has("Python")) {
+    picked.push(pyEntry);
+    pickedNames.add("Python");
+  }
+  const otherBytes = entries
+    .filter(([n]) => !pickedNames.has(n))
+    .reduce((a, [, b]) => a + b, 0);
+  const combined = otherBytes > 0 ? [...picked, ["Others", otherBytes]] : picked;
+  return combined.map(([name, bytes]) => ({
+    name,
+    bytes,
+    pct: Number(((bytes / totalBytes) * 100).toFixed(1)),
+    color: LANG_COLORS[name] || "#64748b",
+  }));
+}
+
+function buildDashboardSvg({ profile, totalStars, contrib, streaks, langSegments, langSampled, achievements, status, updated }) {
+  const W = 1050, H = 706;
+  const isError = status === "error";
+
+  // KPI values (100% real data, or clean em-dash on error — never fake zeros!)
+  const commitsVal = isError ? "—" : formatNum(contrib.commits);
   const commitsLabel = contrib.source === "graphql" ? "Total Commits (1y)" : "Contributions (1y)";
-  const starsVal = String(totalStars);
-  const reposVal = String(profile.publicRepos);
-  const followersVal = String(profile.followers);
+  const starsVal = isError ? "—" : String(totalStars);
+  const reposVal = isError ? "—" : String(profile.publicRepos);
+  const followersVal = isError ? "—" : String(profile.followers);
+  const subtitleText =
+    status === "error"
+      ? `GitHub sync unavailable for @${escXml(profile.login)} · retrying automatically`
+      : status === "cached"
+        ? `Cached metrics for @${escXml(profile.login)} · last synced ${updated}`
+        : `Live metrics for @${escXml(profile.login)} · synced ${updated}`;
 
   // Heatmap grid: 52 weeks x 7 rows (clean gap below title!)
   const days = contrib.days.slice(-364);
@@ -373,29 +416,29 @@ function buildDashboardSvg({ profile, totalStars, contrib, streaks, langInfo, ac
     }
   }
 
-  // Donut chart from real language bytes
-  const entries = Object.entries(langInfo.totals).sort((a, b) => b[1] - a[1]);
-  const totalBytes = entries.reduce((a, [, b]) => a + b, 0) || 1;
-  const top4 = entries.slice(0, 4);
-  const otherBytes = entries.slice(4).reduce((a, [, b]) => a + b, 0);
-  const segments = otherBytes > 0 ? [...top4, ["Others", otherBytes]] : top4;
+  // Donut chart from real language segments (includes Python dynamically!)
+  const segments = Array.isArray(langSegments) ? langSegments : [];
+  const totalPct = segments.reduce((a, s) => a + (Number(s.pct) || 0), 0) || 1;
+  const legStep = segments.length >= 7 ? 20 : segments.length === 6 ? 24 : 29;
+  const legStart = segments.length >= 7 ? 59 : segments.length === 6 ? 63 : 72;
 
   let curDeg = 0;
   let donutSvg = "";
   let legendSvg = "";
-  segments.forEach(([lang, bytes], idx) => {
-    const frac = bytes / totalBytes;
-    const pct = (frac * 100).toFixed(1);
+  segments.forEach((seg, idx) => {
+    const lang = seg.name;
+    const pct = Number(seg.pct || 0).toFixed(1);
+    const frac = Number(seg.pct || 0) / totalPct;
     const sweep = idx === segments.length - 1 ? 360 - curDeg : frac * 360;
-    const color = LANG_COLORS[lang] || PALETTE_FALLBACK[idx % PALETTE_FALLBACK.length];
+    const color = seg.color || LANG_COLORS[lang] || PALETTE_FALLBACK[idx % PALETTE_FALLBACK.length];
     if (sweep > 0.5) {
       donutSvg += `  <path d="${donutArcPath(136, 128, 70, 46, curDeg, curDeg + sweep - 1.2)}" fill="${color}"/>\n`;
     }
     curDeg += sweep;
 
-    const ly = 72 + idx * 29;
+    const ly = legStart + idx * legStep;
     const lDelay = (0.4 + idx * 0.1).toFixed(2);
-    legendSvg += `  <g class="legend-in" style="animation-delay:${lDelay}s"><circle cx="244" cy="${ly - 4}" r="4.8" fill="${color}"/><text x="258" y="${ly}" class="sans" font-size="13" fill="#e2e8f0">${escXml(lang)}</text><text x="454" y="${ly}" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#cbd5e1">${pct}%</text></g>\n`;
+    legendSvg += `  <g class="legend-in" style="animation-delay:${lDelay}s"><circle cx="244" cy="${ly - 4}" r="4.6" fill="${color}"/><text x="258" y="${ly}" class="sans" font-size="12.5" fill="#e2e8f0">${escXml(lang)}</text><text x="454" y="${ly}" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#cbd5e1">${pct}%</text></g>\n`;
   });
 
   // Real GitHub Achievements badges (no fakes!)
@@ -535,7 +578,7 @@ ${buildNeuralNetworkSvg()}
       <rect x="21" y="0" width="6.5" height="30" rx="2.5" fill="#a855f7"/>
     </g>
     <text x="68" y="42" class="sans" font-size="27" font-weight="700" letter-spacing="-0.4" fill="#f8fafc">GitHub Stats</text>
-    <text x="68" y="64" class="sans" font-size="13" fill="#9fb0c9">Live metrics for @${escXml(profile.login)} · synced ${updated}</text>
+    <text x="68" y="64" class="sans" font-size="13" fill="#9fb0c9">${subtitleText}</text>
 
     <!-- Right status pill -->
     <rect x="814" y="25" width="144" height="32" rx="16" fill="#111a2e" stroke="#31415e" stroke-width="1"/>
@@ -616,7 +659,7 @@ ${buildNeuralNetworkSvg()}
     <rect width="482" height="214" rx="14" fill="#0c1221" stroke="url(#b_lang)" stroke-width="1.3"/>
     <path d="M24 22l-5 5 5 5m10-10 5 5-5 5m-3-12-4 14" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="50" y="33" class="sans" font-size="16" font-weight="700" fill="#f8fafc">Top Languages</text>
-    <text x="456" y="32" text-anchor="end" class="mono" font-size="10.5" fill="#60a5fa">${langInfo.sampled} repos</text>
+    <text x="456" y="32" text-anchor="end" class="mono" font-size="10.5" fill="#60a5fa">${langSampled} repos</text>
     <g class="donut-pulse">
 ${donutSvg}    </g>
     <circle cx="136" cy="128" r="44" fill="#0c1221"/>
@@ -638,47 +681,148 @@ ${achSvg}
 }
 
 async function main() {
-  const [profile, ownRepos, gql, achievements] = await Promise.all([
+  const prev = loadPreviousStats();
+  const staleSources = [];
+  const today = new Date().toISOString().slice(0, 10);
+
+  const [profileRes, ownReposRes, gqlRes, achRes] = await Promise.allSettled([
     fetchUserProfile(),
     fetchAllOwnRepos(),
-    fetchGraphQLContributions().catch(() => null),
+    fetchGraphQLContributions(),
     fetchAchievements(),
   ]);
 
-  const contrib = gql || (await fetchContributionsFallback());
-  const streaks = computeStreaks(contrib.days);
-  const totalStars = ownRepos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
-  const langInfo = await fetchLanguageBytes(ownRepos);
+  let profile = profileRes.status === "fulfilled" ? profileRes.value : null;
+  if (!profile || (profile.publicRepos === 0 && (prev?.publicRepos || 0) > 0)) {
+    if (prev && (prev.publicRepos > 0 || prev.followers > 0)) {
+      staleSources.push("profile");
+      profile = { login: prev.owner || OWNER, publicRepos: prev.publicRepos, followers: prev.followers, following: 0 };
+    } else if (!profile) {
+      staleSources.push("profile");
+      profile = { login: OWNER, publicRepos: null, followers: null, following: 0 };
+    }
+  }
 
-  const svg = buildDashboardSvg({ profile, totalStars, contrib, streaks, langInfo, achievements });
+  let ownRepos = ownReposRes.status === "fulfilled" ? ownReposRes.value : null;
+  let totalStars = Array.isArray(ownRepos) ? ownRepos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0) : null;
+  if (totalStars === null || (ownRepos?.length === 0 && (prev?.totalStars || 0) > 0)) {
+    if (typeof prev?.totalStars === "number" && prev.totalStars > 0) {
+      staleSources.push("stars");
+      totalStars = prev.totalStars;
+    } else {
+      staleSources.push("stars");
+      totalStars = totalStars ?? null;
+    }
+  }
+
+  let contrib = gqlRes.status === "fulfilled" && gqlRes.value ? gqlRes.value : null;
+  if (!contrib) {
+    try {
+      contrib = await fetchContributionsFallback();
+    } catch {
+      contrib = null;
+    }
+  }
+  let streaks = contrib?.days?.length ? computeStreaks(contrib.days) : null;
+  if (!contrib || (contrib.total === 0 && (prev?.totalContributions || 0) > 0)) {
+    if (prev && prev.totalContributions > 0) {
+      staleSources.push("contributions");
+      contrib = {
+        source: prev.contributionSource || "cached",
+        total: prev.totalContributions,
+        commits: prev.commits ?? prev.totalContributions,
+        days: Array.isArray(prev.days) ? prev.days : [],
+      };
+      streaks = prev.streaks || { current: 0, longest: 0 };
+    } else {
+      staleSources.push("contributions");
+      contrib = { source: "unavailable", total: null, commits: null, days: [] };
+      streaks = { current: null, longest: null };
+    }
+  }
+
+  let langSegments = [];
+  let langSampled = 0;
+  let langSource = "unavailable";
+  if (Array.isArray(ownRepos) && ownRepos.length > 0) {
+    const langInfo = await fetchLanguageBytes(ownRepos);
+    langSegments = buildLanguageSegments(langInfo.totals);
+    langSampled = langInfo.sampled;
+    langSource = langInfo.source;
+  }
+  if (langSegments.length === 0 && Array.isArray(prev?.languages) && prev.languages.length > 0) {
+    staleSources.push("languages");
+    langSegments = prev.languages;
+    langSampled = prev.languageSampled || 0;
+    langSource = "cached";
+  }
+
+  let achievements = achRes.status === "fulfilled" ? achRes.value : [];
+  if (achievements.length === 0 && Array.isArray(prev?.achievements) && prev.achievements.length > 0) {
+    staleSources.push("achievements");
+    achievements = prev.achievements;
+  }
+
+  const hasAnyValid =
+    (typeof profile.publicRepos === "number" && profile.publicRepos > 0) ||
+    (typeof contrib.total === "number" && contrib.total > 0) ||
+    langSegments.length > 0;
+  const status = !hasAnyValid ? "error" : staleSources.length > 0 ? "cached" : "live";
+  const updated = status === "cached" && prev?.updated ? prev.updated : today;
+
+  // Never overwrite a valid cached JSON with an empty error payload!
+  if (status === "error" && prev) {
+    console.warn("GitHub API fetch failed completely; preserving existing valid stats-data.json.");
+    process.exit(0);
+  }
+
+  const safeContrib = {
+    source: contrib.source,
+    total: contrib.total ?? 0,
+    commits: contrib.commits ?? 0,
+    days: Array.isArray(contrib.days) ? contrib.days : [],
+  };
+  const safeProfile = {
+    login: profile.login,
+    publicRepos: profile.publicRepos ?? 0,
+    followers: profile.followers ?? 0,
+  };
+  const safeStreaks = { current: streaks?.current ?? 0, longest: streaks?.longest ?? 0 };
+  const safeStars = totalStars ?? 0;
+
+  const svg = buildDashboardSvg({
+    profile: safeProfile,
+    totalStars: safeStars,
+    contrib: safeContrib,
+    streaks: safeStreaks,
+    langSegments,
+    langSampled,
+    achievements,
+    status,
+    updated,
+  });
   const outPath = path.join(ASSETS_DIR, "stats-dashboard.svg");
   fs.writeFileSync(outPath, svg, "utf8");
 
-  // Save real structured data so scripts/generate_gifs.py renders dynamic animated GIFs with ZERO hardcoded numbers
-  const entries = Object.entries(langInfo.totals).sort((a, b) => b[1] - a[1]);
-  const totalBytes = entries.reduce((a, [, b]) => a + b, 0) || 1;
-  const top5 = entries.slice(0, 5);
-  const otherBytes = entries.slice(5).reduce((a, [, b]) => a + b, 0);
-  const segs = (otherBytes > 0 ? [...top5, ["Others", otherBytes]] : top5).map(([name, bytes]) => ({
-    name,
-    pct: Number(((bytes / totalBytes) * 100).toFixed(1)),
-    color: LANG_COLORS[name] || "#64748b",
-  }));
-
   const jsonData = {
-    owner: profile.login,
-    updated: new Date().toISOString().slice(0, 10),
-    contributionSource: contrib.source,
-    totalContributions: contrib.total,
-    commits: contrib.commits,
-    commitsLabel: contrib.source === "graphql" ? "Total Commits (1y)" : "Contributions (1y)",
-    totalStars,
-    publicRepos: profile.publicRepos,
-    followers: profile.followers,
-    streaks,
-    languageSampled: langInfo.sampled,
-    languages: segs,
-    days: contrib.days.slice(-364),
+    owner: safeProfile.login,
+    status,
+    staleSources,
+    updated,
+    contributionSource: safeContrib.source,
+    totalContributions: safeContrib.total,
+    commits: safeContrib.commits,
+    commitsLabel: safeContrib.source === "graphql" ? "Total Commits (1y)" : "Contributions (1y)",
+    totalStars: safeStars,
+    publicRepos: safeProfile.publicRepos,
+    followers: safeProfile.followers,
+    streaks: safeStreaks,
+    languageSampled: langSampled,
+    languageSource: langSource,
+    languages: langSegments.map(({ name, pct, color }) => ({ name, pct, color })),
+    days: safeContrib.days.length > 0 ? safeContrib.days.slice(-364) : undefined,
+    cells: safeContrib.days.length === 0 && prev?.cells ? prev.cells : undefined,
+    months: safeContrib.days.length === 0 && prev?.months ? prev.months : undefined,
     achievements: achievements.map((a) => ({
       name: typeof a === "string" ? a : a.name,
       dataUri: typeof a === "string" ? null : a.dataUri,
@@ -690,16 +834,19 @@ async function main() {
     JSON.stringify(
       {
         owner: OWNER,
-        contributionSource: contrib.source,
-        totalContributions: contrib.total,
-        commits: contrib.commits,
-        totalStars,
-        publicRepos: profile.publicRepos,
-        followers: profile.followers,
-        streaks,
-        languageSource: langInfo.source,
-        languageSampled: langInfo.sampled,
-        achievements,
+        status,
+        staleSources,
+        contributionSource: safeContrib.source,
+        totalContributions: safeContrib.total,
+        commits: safeContrib.commits,
+        totalStars: safeStars,
+        publicRepos: safeProfile.publicRepos,
+        followers: safeProfile.followers,
+        streaks: safeStreaks,
+        languageSource: langSource,
+        languageSampled: langSampled,
+        languages: jsonData.languages,
+        achievements: achievements.map((a) => (typeof a === "string" ? a : a.name)),
         output: outPath,
         bytes: svg.length,
       },
