@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 144" width="1050" height="144" role="img" aria-label="Full-stack developer building web apps, mobile apps, and backend APIs — React, TypeScript, Flutter, FastAPI, Chrome MV3 — GPREC, Kurnool">
+  <defs>
+    <linearGradient id="accentLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#30363d" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#30363d" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#79c0ff" stop-opacity="0.65"/>
+      <stop offset="75%" stop-color="#30363d" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#30363d" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="headlineGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e6edf3"/>
+      <stop offset="52%" stop-color="#f0f7ff"/>
+      <stop offset="100%" stop-color="#9ec6ef"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .sans {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+    }
+    .pulse {
+      animation: pulse 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+  </style>
+
+  <!-- Deep dark obsidian #0d1117 seamless background -->
+  <rect width="1050" height="144" fill="#0d1117"/>
+
+  <!-- Recruiter-scannable lead line -->
+  <text x="525" y="38" text-anchor="middle" class="sans" font-size="21.5" font-weight="600" letter-spacing="-0.2" fill="url(#headlineGrad)">Full-stack developer building web apps, mobile apps &amp; backend APIs.</text>
+
+  <!-- Concrete, keyword-rich supporting lines -->
+  <text x="525" y="72" text-anchor="middle" class="sans" font-size="14.5" font-weight="400" fill="#9aa4b2">Shipping end-to-end with <tspan fill="#e6edf3">React</tspan>, <tspan fill="#e6edf3">TypeScript</tspan>, <tspan fill="#e6edf3">Flutter</tspan>, <tspan fill="#e6edf3">FastAPI</tspan> &amp; <tspan fill="#e6edf3">Chrome MV3</tspan> — from UI to real-time servers.</text>
+  <text x="525" y="98" text-anchor="middle" class="sans" font-size="14.5" font-weight="400" fill="#8b949e">3rd-year B.Tech student at <tspan fill="#c9d1d9" font-weight="500">GPREC, Kurnool</tspan><tspan fill="#484f58">  ·  </tspan>Strong <tspan fill="#c9d1d9">DSA</tspan> fundamentals<tspan fill="#484f58">  ·  </tspan><tspan fill="#3fb950" font-weight="500">Open to Software / Full-Stack Internships</tspan></text>
+
+  <!-- Subtle fading cyan hairline accent -->
+  <rect x="130" y="126" width="790" height="1" fill="url(#accentLine)"/>
+  <circle cx="525" cy="126.5" r="2.2" fill="#79c0ff" class="pulse"/>
+</svg>
