@@ -14,14 +14,19 @@
       <stop offset="0%" stop-color="#d97706" stop-opacity="0.14"/>
       <stop offset="100%" stop-color="#0d1117" stop-opacity="0"/>
     </radialGradient>
-    <pattern id="dt_ytdl" width="16" height="16" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="0.8" fill="#f43f5e" fill-opacity="0.22"/>
+    <pattern id="dt_ytdl" width="15" height="15" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.05" fill="#f43f5e" fill-opacity="0.52"/>
     </pattern>
-    <radialGradient id="dm_ytdl" cx="92%" cy="85%" r="58%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.8"/>
+    <radialGradient id="dm_ytdl" cx="90%" cy="80%" r="54%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="62%" stop-color="#ffffff" stop-opacity="0.45"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient>
     <mask id="mk_ytdl"><rect width="500" height="166" fill="url(#dm_ytdl)"/></mask>
+    <filter id="dotBlur_ytdl" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="0.9" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
     <linearGradient id="brd_ytdl" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.65"/>
       <stop offset="48%" stop-color="#d97706" stop-opacity="0.32"/>
@@ -50,9 +55,10 @@
     <rect width="500" height="166" fill="url(#bg_ytdl)"/>
     <rect width="500" height="166" fill="url(#g1_ytdl)"/>
     <rect width="500" height="166" fill="url(#g2_ytdl)"/>
-    <rect width="500" height="166" fill="url(#dt_ytdl)" mask="url(#mk_ytdl)"/>
-    <circle cx="540" cy="216" r="145" fill="none" stroke="#f43f5e" stroke-opacity="0.08" stroke-width="1.2"/>
-    <circle cx="540" cy="216" r="112" fill="none" stroke="#d97706" stroke-opacity="0.06" stroke-width="1"/>
+    <rect width="500" height="166" fill="url(#dt_ytdl)" mask="url(#mk_ytdl)" filter="url(#dotBlur_ytdl)"/>
+    <circle cx="536" cy="214" r="150" fill="none" stroke="#f43f5e" stroke-opacity="0.16" stroke-width="1.25"/>
+    <circle cx="536" cy="214" r="116" fill="none" stroke="#d97706" stroke-opacity="0.12" stroke-width="1.05"/>
+    <circle cx="536" cy="214" r="84" fill="none" stroke="#f43f5e" stroke-opacity="0.09" stroke-width="0.9"/>
     <line x1="16" y1="1.5" x2="484" y2="1.5" stroke="url(#top_ytdl)" stroke-width="1.6"/>
   </g>
   <rect x="1" y="1" width="498" height="164" rx="13" fill="none" stroke="url(#brd_ytdl)" stroke-width="1.2"/>
