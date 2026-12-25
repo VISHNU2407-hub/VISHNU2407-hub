@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 40" width="104" height="40" role="img" aria-label="AI / ML">
+  <defs></defs>
+  <style>.sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }</style>
+  <rect x="1.5" y="2.5" width="101" height="35" rx="17.5" fill="#111722" stroke="#242e3d" stroke-width="1"/>
+  <g transform="translate(15, 11)" fill="none" stroke="#a78bfa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="2.2"/><path d="M9 2v2.4M9 13.6V16M2 9h2.4M13.6 9H16M4 4l1.7 1.7M12.3 12.3 14 14M14 4l-1.7 1.7M5.7 12.3 4 14"/></g>
+  <text x="39" y="24.5" class="sans" font-size="12.5" font-weight="600" fill="#c9d1d9">AI / ML</text>
+  
+</svg>

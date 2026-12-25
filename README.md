@@ -7,60 +7,58 @@
 <p align="center">
   <img src="./assets/stack.svg" alt="Tech Stack — Animated Icon Marquee" width="100%" />
 </p>
-<p align="center">
-  <img src="./assets/projects-header.svg" alt="Selected Projects by Category" width="100%" />
-</p>
 
 <!--
-  LOGO SOURCE MAP (swap/reorder cards inside any <details> block below):
-  REAL REPO LOGOS:
-    - BunkMate        -> public/bunkmate-logo.png
-    - GenQr           -> public/logo.png
-    - Stillness       -> public/icon.svg (focus-player)
-    - SATS App        -> assets/images/sats_logo.png
-    - Day Tracker VKS -> images/app_icon.png
-    - Digital Diary   -> assets/icon.png (dairy)
-    - yt-downloader   -> frontend/public/favicon.svg
-  CLEAN FALLBACK VECTOR MARKS (no logo found in repo):
-    - JS Playground (Js-compiler)
-    - AutoCorrect AI (spell-check-extension)
-    - Collaborative Scribble (skrible)
-    - Type Racer (type-racer)
-    - Guess the Imposter (imposter)
-    - Fake-Seed-Detector
-    - cvml
-    - Numpys
+  PROJECT DASHBOARD & LOGO SOURCE MAP
+  GitHub strips JS, so category tabs jump cleanly to section #anchors below.
+  REAL REPO LOGOS (embedded): BunkMate, GenQr, Stillness, SATS App, Day Tracker VKS, Digital Diary, yt-downloader
+  FALLBACK VECTOR MARKS: JS Playground, AutoCorrect AI, Collaborative Scribble, Type Racer, Guess the Imposter, Fake-Seed-Detector, cvml, Numpys
 -->
 
-<details open>
-  <summary><strong><code>01</code> &nbsp; Web Apps</strong> &nbsp; <sub>(4 projects)</sub></summary>
-  <br />
-  <table align="center" width="100%">
-    <tr>
-      <td width="50%" align="center">
-        <a href="https://github.com/VISHNU2407-hub/BunkMate"><img src="./assets/card-bunkmate.svg" alt="BunkMate" width="100%" /></a><br />
-        <sub><a href="https://github.com/VISHNU2407-hub/BunkMate">Code ↗</a> &nbsp;·&nbsp; <a href="https://bunkmate-vks.vercel.app">Live Demo ↗</a></sub>
-      </td>
-      <td width="50%" align="center">
-        <a href="https://github.com/VISHNU2407-hub/GenQr"><img src="./assets/card-genqr.svg" alt="GenQr" width="100%" /></a><br />
-        <sub><a href="https://github.com/VISHNU2407-hub/GenQr">Code ↗</a> &nbsp;·&nbsp; <a href="https://genqr-vks.vercel.app">Live Demo ↗</a></sub>
-      </td>
-    </tr>
-    <tr>
-      <td width="50%" align="center">
-        <a href="https://github.com/VISHNU2407-hub/focus-player"><img src="./assets/card-stillness.svg" alt="Stillness" width="100%" /></a><br />
-        <sub><a href="https://github.com/VISHNU2407-hub/focus-player">Code ↗</a></sub>
-      </td>
-      <td width="50%" align="center">
-        <a href="https://github.com/VISHNU2407-hub/Js-compiler"><img src="./assets/card-jscompiler.svg" alt="JS Playground" width="100%" /></a><br />
-        <sub><a href="https://github.com/VISHNU2407-hub/Js-compiler">Code ↗</a> &nbsp;·&nbsp; <a href="https://vks-jscompiler.vercel.app">Live Demo ↗</a></sub>
-      </td>
-    </tr>
-  </table>
-</details>
+<p align="center">
+  <img src="./assets/projects-dashboard-header.svg" alt="My Projects — vishnu@github" width="100%" />
+</p>
 
+<p align="center">
+  <a href="#featured-projects"><img src="./assets/tab-all.svg" alt="All Projects" height="36" /></a>&nbsp;
+  <a href="#featured-projects"><img src="./assets/tab-web.svg" alt="Web Apps" height="36" /></a>&nbsp;
+  <a href="#mobile-apps"><img src="./assets/tab-mobile.svg" alt="Mobile Apps" height="36" /></a>&nbsp;
+  <a href="#extensions"><img src="./assets/tab-ext.svg" alt="Extensions" height="36" /></a>&nbsp;
+  <a href="#real-time-games"><img src="./assets/tab-games.svg" alt="Real-Time Games" height="36" /></a>&nbsp;
+  <a href="#ai-ml"><img src="./assets/tab-aiml.svg" alt="AI / ML" height="36" /></a>
+</p>
+
+<a id="featured-projects"></a>
+<p align="center">
+  <img src="./assets/featured-header.svg" alt="Featured Projects" width="100%" />
+</p>
+
+<table align="center" width="100%">
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://github.com/VISHNU2407-hub/BunkMate"><img src="./assets/card-bunkmate.svg" alt="BunkMate" width="100%" /></a><br />
+      <sub><a href="https://github.com/VISHNU2407-hub/BunkMate">Code ↗</a> &nbsp;·&nbsp; <a href="https://bunkmate-vks.vercel.app">Live Demo ↗</a></sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="https://github.com/VISHNU2407-hub/GenQr"><img src="./assets/card-genqr.svg" alt="GenQr" width="100%" /></a><br />
+      <sub><a href="https://github.com/VISHNU2407-hub/GenQr">Code ↗</a> &nbsp;·&nbsp; <a href="https://genqr-vks.vercel.app">Live Demo ↗</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://github.com/VISHNU2407-hub/focus-player"><img src="./assets/card-stillness.svg" alt="Stillness" width="100%" /></a><br />
+      <sub><a href="https://github.com/VISHNU2407-hub/focus-player">Code ↗</a></sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="https://github.com/VISHNU2407-hub/Js-compiler"><img src="./assets/card-jscompiler.svg" alt="JS Playground" width="100%" /></a><br />
+      <sub><a href="https://github.com/VISHNU2407-hub/Js-compiler">Code ↗</a> &nbsp;·&nbsp; <a href="https://vks-jscompiler.vercel.app">Live Demo ↗</a></sub>
+    </td>
+  </tr>
+</table>
+
+<a id="mobile-apps"></a>
 <details>
-  <summary><strong><code>02</code> &nbsp; Mobile Apps</strong> &nbsp; <sub>(3 projects)</sub></summary>
+  <summary><img src="./assets/bar-mobile.svg" alt="Mobile Apps — 3 projects" width="96%" align="absmiddle" /></summary>
   <br />
   <table align="center" width="100%">
     <tr>
@@ -83,8 +81,9 @@
   </table>
 </details>
 
+<a id="extensions"></a>
 <details>
-  <summary><strong><code>03</code> &nbsp; Extensions</strong> &nbsp; <sub>(2 projects)</sub></summary>
+  <summary><img src="./assets/bar-extensions.svg" alt="Extensions — 2 projects" width="96%" align="absmiddle" /></summary>
   <br />
   <table align="center" width="100%">
     <tr>
@@ -100,8 +99,9 @@
   </table>
 </details>
 
+<a id="real-time-games"></a>
 <details>
-  <summary><strong><code>04</code> &nbsp; Real-Time Multiplayer Games</strong> &nbsp; <sub>(3 projects)</sub></summary>
+  <summary><img src="./assets/bar-games.svg" alt="Real-Time Multiplayer Games — 3 projects" width="96%" align="absmiddle" /></summary>
   <br />
   <table align="center" width="100%">
     <tr>
@@ -124,8 +124,9 @@
   </table>
 </details>
 
+<a id="ai-ml"></a>
 <details>
-  <summary><strong><code>05</code> &nbsp; AI / ML</strong> &nbsp; <sub>(3 projects)</sub></summary>
+  <summary><img src="./assets/bar-aiml.svg" alt="AI / ML — 3 projects" width="96%" align="absmiddle" /></summary>
   <br />
   <table align="center" width="100%">
     <tr>
@@ -147,3 +148,7 @@
     </tr>
   </table>
 </details>
+
+<p align="right">
+  <sub><a href="https://github.com/VISHNU2407-hub?tab=repositories">View all repositories on GitHub →</a></sub>
+</p>

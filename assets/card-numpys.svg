@@ -1,18 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 146" width="500" height="146" role="img" aria-label="Numpys">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 158" width="500" height="158" role="img" aria-label="Numpys">
   <defs>
-    <linearGradient id="bg_numpys" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#161b22"/>
+    <linearGradient id="bg_numpys" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#131c2b"/>
+      <stop offset="65%" stop-color="#0f1520"/>
       <stop offset="100%" stop-color="#0d1117"/>
     </linearGradient>
-    <linearGradient id="top_numpys" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.95"/>
-      <stop offset="60%" stop-color="#79c0ff" stop-opacity="0.72"/>
-      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.12"/>
+    <radialGradient id="aura_numpys" cx="8%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0d1117" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brd_numpys" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.62"/>
+      <stop offset="50%" stop-color="#4dabcf" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#2b3648" stop-opacity="0.65"/>
     </linearGradient>
-    <clipPath id="clip_numpys">
-      <rect x="1" y="1" width="498" height="144" rx="12"/>
-    </clipPath>
-    <filter id="liveGlow" x="-80%" y="-80%" width="260%" height="260%">
+    <filter id="lglow" x="-80%" y="-80%" width="260%" height="260%">
       <feGaussianBlur stdDeviation="2" result="blur"/>
       <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
@@ -25,31 +27,34 @@
     @keyframes pulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
   </style>
 
-  <rect x="1" y="1" width="498" height="144" rx="12" fill="url(#bg_numpys)" stroke="#30363d" stroke-width="1"/>
-  <g clip-path="url(#clip_numpys)">
-    <rect x="0" y="0" width="500" height="3" fill="url(#top_numpys)"/>
-  </g>
+  <!-- Glowing glass card surface + gradient border -->
+  <rect x="1.25" y="1.25" width="497.5" height="155.5" rx="14" fill="url(#bg_numpys)" stroke="url(#brd_numpys)" stroke-width="1.35"/>
+  <rect x="1.25" y="1.25" width="497.5" height="155.5" rx="14" fill="url(#aura_numpys)"/>
 
   <!-- Repo logo (real asset or clean fallback mark) -->
-  <rect x="22" y="22" width="46" height="46" rx="10" fill="#111720" stroke="#28323e" stroke-width="1"/>
-  <g transform="translate(32,32)"><rect x="3" y="3" width="7" height="7" rx="1.5" fill="none" stroke="#79c0ff" stroke-width="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.5" fill="none" stroke="#a78bfa" stroke-width="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.5" fill="none" stroke="#a78bfa" stroke-width="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="none" stroke="#79c0ff" stroke-width="1.6"/></g>
+  <rect x="24" y="24" width="54" height="54" rx="12" fill="#111824" stroke="#a78bfa" stroke-opacity="0.38" stroke-width="1"/>
+  <g transform="translate(39,39)"><rect x="3" y="3" width="7" height="7" rx="1.5" fill="none" stroke="#79c0ff" stroke-width="1.7"/><rect x="14" y="3" width="7" height="7" rx="1.5" fill="none" stroke="#a78bfa" stroke-width="1.7"/><rect x="3" y="14" width="7" height="7" rx="1.5" fill="none" stroke="#a78bfa" stroke-width="1.7"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="none" stroke="#79c0ff" stroke-width="1.7"/></g>
 
-  <!-- Title & 1-line description -->
-  <text x="82" y="42" class="sans" font-size="18.5" font-weight="700" letter-spacing="-0.2" fill="#e6edf3">Numpys</text>
-  <text x="82" y="64" class="sans" font-size="12.2" fill="#8b949e">Numerical computing &amp; array programming notebooks in Python.</text>
+  <!-- Project title & crisp description -->
+  <text x="94" y="44" class="sans" font-size="20" font-weight="700" letter-spacing="-0.25" fill="#f1f5f9">Numpys</text>
+  <text x="94" y="69" class="sans" font-size="11.8" fill="#9aa4b2">Numerical computing &amp; array programming notebooks in Python.</text>
 
 
-  <!-- Real tech pills -->
-  <rect x="22" y="104" width="70" height="23" rx="11.5" fill="#0d1117" stroke="#28323e" stroke-width="1"/>
-  <circle cx="33" cy="115.5" r="2.5" fill="#f37626"/>
-  <text x="42" y="119" class="mono" font-size="10.5" fill="#c9d1d9">Jupyter</text>
-  <rect x="100" y="104" width="64" height="23" rx="11.5" fill="#0d1117" stroke="#28323e" stroke-width="1"/>
-  <circle cx="111" cy="115.5" r="2.5" fill="#3776ab"/>
-  <text x="120" y="119" class="mono" font-size="10.5" fill="#c9d1d9">Python</text>
-  <rect x="172" y="104" width="58" height="23" rx="11.5" fill="#0d1117" stroke="#28323e" stroke-width="1"/>
-  <circle cx="183" cy="115.5" r="2.5" fill="#4dabcf"/>
-  <text x="192" y="119" class="mono" font-size="10.5" fill="#c9d1d9">NumPy</text>
+  <!-- Real brand-colored tech badges -->
+  <rect x="94" y="96" width="68" height="23" rx="6" fill="#0d131d" stroke="#243042" stroke-width="1"/>
+  <circle cx="104.5" cy="107.5" r="2.6" fill="#f37626"/>
+  <text x="113" y="111" class="mono" font-size="10.2" fill="#d1d9e6">Jupyter</text>
+  <rect x="169" y="96" width="62" height="23" rx="6" fill="#0d131d" stroke="#243042" stroke-width="1"/>
+  <circle cx="179.5" cy="107.5" r="2.6" fill="#3776ab"/>
+  <text x="188" y="111" class="mono" font-size="10.2" fill="#d1d9e6">Python</text>
+  <rect x="238" y="96" width="56" height="23" rx="6" fill="#0d131d" stroke="#243042" stroke-width="1"/>
+  <circle cx="248.5" cy="107.5" r="2.6" fill="#4dabcf"/>
+  <text x="257" y="111" class="mono" font-size="10.2" fill="#d1d9e6">NumPy</text>
 
-  <!-- Subtle vector arrow indicator -->
-  <path d="M466 119l8-8m0 0h-6m6 0v6" fill="none" stroke="#484f58" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bottom-right GitHub octicon + View Code link -->
+  <g transform="translate(382, 130)">
+    <path d="M8 1a7 7 0 0 0-2.2 13.6c.35.06.48-.15.48-.34v-1.2c-1.95.42-2.36-.83-2.36-.83-.32-.8-.78-1.02-.78-1.02-.64-.43.05-.42.05-.42.7.05 1.07.72 1.07.72.63 1.07 1.64.76 2.04.58.06-.45.24-.76.44-.94-1.56-.18-3.2-.78-3.2-3.47 0-.77.27-1.4.72-1.89-.07-.18-.31-.89.07-1.86 0 0 .59-.19 1.93.72a6.7 6.7 0 0 1 3.52 0c1.34-.91 1.93-.72 1.93-.72.38.97.14 1.68.07 1.86.45.49.72 1.12.72 1.89 0 2.7-1.64 3.29-3.21 3.47.25.22.48.65.48 1.3v1.93c0 .19.13.41.48.34A7 7 0 0 0 8 1Z" fill="#c9d1d9"/>
+    <text x="21" y="11.5" class="sans" font-size="11.5" font-weight="500" fill="#c9d1d9">View Code</text>
+    <path d="M82 8h9m0 0-3-3m3 3-3 3" fill="none" stroke="#a78bfa" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
 </svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 121 40" width="121" height="40" role="img" aria-label="Web Apps">
+  <defs></defs>
+  <style>.sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }</style>
+  <rect x="1.5" y="2.5" width="118" height="35" rx="17.5" fill="#111722" stroke="#242e3d" stroke-width="1"/>
+  <g transform="translate(15, 11)" fill="none" stroke="#79c0ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="6.8"/><path d="M2.5 9h13M9 2.2c2.2 2.2 2.2 11.4 0 13.6M9 2.2c-2.2 2.2-2.2 11.4 0 13.6"/></g>
+  <text x="39" y="24.5" class="sans" font-size="12.5" font-weight="600" fill="#c9d1d9">Web Apps</text>
+  
+</svg>
