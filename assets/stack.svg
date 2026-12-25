@@ -1,0 +1,282 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 298" width="1050" height="298" role="img" aria-label="Tech Stack — Animated Infinite Marquee">
+  <defs>
+    <clipPath id="marqueeClip">
+      <rect x="34" y="42" width="982" height="228" rx="8"/>
+    </clipPath>
+
+    <!-- Smooth left & right obsidian edge fade masks -->
+    <linearGradient id="fadeLeft" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0d1117" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#0d1117" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fadeRight" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0d1117" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0d1117" stop-opacity="1"/>
+    </linearGradient>
+
+    <linearGradient id="bottomLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#30363d" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#30363d" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#79c0ff" stop-opacity="0.65"/>
+      <stop offset="75%" stop-color="#30363d" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#30363d" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    }
+    .track-left {
+      animation: scrollLeft 28s linear infinite;
+    }
+    .track-right {
+      animation: scrollRight 32s linear infinite;
+    }
+    .pulse {
+      animation: pulse 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+    @keyframes scrollLeft {
+      0% { transform: translateX(0px); }
+      100% { transform: translateX(-1200px); }
+    }
+    @keyframes scrollRight {
+      0% { transform: translateX(-1200px); }
+      100% { transform: translateX(0px); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+  </style>
+
+  <!-- Deep dark obsidian #0d1117 background -->
+  <rect width="1050" height="298" fill="#0d1117"/>
+
+  <!-- Monospace terminal header matching intro.svg & hero.svg -->
+  <text x="38" y="27" class="mono" font-size="13.5" font-weight="600"><tspan fill="#8b949e">vishnu@github</tspan><tspan fill="#79c0ff"> ~ </tspan><tspan fill="#3fb950">$</tspan><tspan fill="#e6edf3"> ls ./stack</tspan></text>
+  <text x="1012" y="27" text-anchor="end" class="mono" font-size="11.5" fill="#484f58">verified from repos</text>
+
+  <!-- Dual-row opposite-direction infinite icon marquee -->
+  <g clip-path="url(#marqueeClip)">
+    <!-- Row 1: Languages & Frontend/Mobile (scrolls left) -->
+    <g transform="translate(34, 54)">
+      <g class="track-left">
+      <g transform="translate(0, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><rect x="2" y="2" width="20" height="20" rx="3" fill="#f7df1e"/><path d="M10.5 10.6v5.2c0 1.4-.8 2.2-2.1 2.2-.8 0-1.4-.3-1.9-.9" fill="none" stroke="#111720" stroke-width="1.9" stroke-linecap="round"/><path d="M17.2 11.4c-.3-.6-.9-.9-1.7-.9-1.1 0-1.8.6-1.8 1.4 0 .9.7 1.3 1.9 1.7 1.3.4 2.1 1 2.1 2.2 0 1.3-1 2.2-2.5 2.2-1.1 0-2-.5-2.5-1.3" fill="none" stroke="#111720" stroke-width="1.9" stroke-linecap="round"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">JavaScript</text>
+      </g>
+      <g transform="translate(120, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><rect x="2" y="2" width="20" height="20" rx="3" fill="#3178c6"/><path d="M6.2 10.7h5.4M8.9 10.7v7.3" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/><path d="M17.4 11.4c-.3-.6-.9-.9-1.7-.9-1.1 0-1.8.6-1.8 1.4 0 .9.7 1.3 1.9 1.7 1.3.4 2.1 1 2.1 2.2 0 1.3-1 2.2-2.5 2.2-1.1 0-2-.5-2.5-1.3" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">TypeScript</text>
+      </g>
+      <g transform="translate(240, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><path d="M12 2.5c-3.8 0-3.6 1.6-3.6 1.6v2.2h3.7v.8H6.8S3.5 6.8 3.5 10.6s2.9 3.6 2.9 3.6h1.7v-2s-.1-2.5 2.5-2.5h4.1s2.4 0 2.4-2.3V4.8s.4-2.3-5.1-2.3Z" fill="#3776ab"/><circle cx="9.7" cy="4.8" r="0.85" fill="#ffffff"/><path d="M12 21.5c3.8 0 3.6-1.6 3.6-1.6v-2.2h-3.7v-.8h5.3s3.3.3 3.3-3.5-2.9-3.6-2.9-3.6h-1.7v2s.1 2.5-2.5 2.5H9.3s-2.4 0-2.4 2.3v2.6s-.4 2.3 5.1 2.3Z" fill="#ffd43b"/><circle cx="14.3" cy="19.2" r="0.85" fill="#111720"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">Python</text>
+      </g>
+      <g transform="translate(360, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><path d="M6.4 6.4 13.8 2l5.8 5.8-1.4 10.2-10.2 1.4L2.2 13.6l4.2-7.2Z" fill="#0175c2" opacity="0.28"/><path d="M6.4 6.4 19.6 7.8l-11.6 11.6L6.4 6.4Z" fill="#13b9fd"/><path d="M6.4 6.4 18.2 18H8l-1.6-11.6Z" fill="#0175c2"/><path d="M2.2 13.6 6.4 6.4 8 18l-5.8-4.4Z" fill="#02569b"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">Dart</text>
+      </g>
+      <g transform="translate(480, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><path d="M4 2.5h16l-1.5 16.5L12 21.5l-6.5-2.5L4 2.5Z" fill="#e34f26"/><path d="M12 4.2h6.3L17.1 17.7 12 19.6V4.2Z" fill="#ef652a"/><path d="M8 7h8l-.3 2.7H8.5l.3 3.2h6.6l-.5 3.9L12 17.8l-2.9-.9-.2-2" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">HTML5</text>
+      </g>
+      <g transform="translate(600, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><path d="M4 2.5h16l-1.5 16.5L12 21.5l-6.5-2.5L4 2.5Z" fill="#1572b6"/><path d="M12 4.2h6.3L17.1 17.7 12 19.6V4.2Z" fill="#33a9dc"/><path d="M7.6 7h8.8l-.5 3.2H9.3l4.6 1.5-.3 3.7-1.6.7-2.7-.9-.2-1.8" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">CSS3</text>
+      </g>
+      <g transform="translate(720, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><circle cx="12" cy="12" r="2.2" fill="#61dafb"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" fill="none" stroke="#61dafb" stroke-width="1.45"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)" fill="none" stroke="#61dafb" stroke-width="1.45"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(-60 12 12)" fill="none" stroke="#61dafb" stroke-width="1.45"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">React</text>
+      </g>
+      <g transform="translate(840, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><path d="M2.8 4.4 12 20.6 21.2 4.4 12 7.2 2.8 4.4Z" fill="#bd34fe" opacity="0.28"/><path d="M2.8 4.4 12 20.6 21.2 4.4 12 7.2 2.8 4.4Z" fill="none" stroke="#646cff" stroke-width="1.5" stroke-linejoin="round"/><path d="M13.2 3.6 9.1 11.4h3.2l-1 5.4 4.5-7.6h-3.1l.5-5.6Z" fill="#ffd62e"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">Vite</text>
+      </g>
+      <g transform="translate(960, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><path d="M12 6c-2.6 0-4.2 1.3-4.8 3.9 1-1.3 2.1-1.8 3.4-1.5.7.2 1.3.7 1.9 1.3 1 1 2.1 2.1 4.5 2.1 2.6 0 4.2-1.3 4.8-3.9-1 1.3-2.1 1.8-3.4 1.5-.7-.2-1.3-.7-1.9-1.3C15.5 7.1 14.4 6 12 6ZM7.2 12c-2.6 0-4.2 1.3-4.8 3.9 1-1.3 2.1-1.8 3.4-1.5.7.2 1.3.7 1.9 1.3 1 1 2.1 2.1 4.5 2.1 2.6 0 4.2-1.3 4.8-3.9-1 1.3-2.1 1.8-3.4 1.5-.7-.2-1.3-.7-1.9-1.3C10.7 13.1 9.6 12 7.2 12Z" fill="#38bdf8"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">Tailwind CSS</text>
+      </g>
+      <g transform="translate(1080, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><path d="M14.2 2 4 12.2l3.1 3.1L20.4 2h-6.2Z" fill="#54c5f8"/><path d="M14.2 11.2 8.7 16.7 14.2 22h6.2l-5.5-5.3 5.5-5.5h-6.2Z" fill="#29b6f6"/><path d="m11.8 19.7 2.4 2.3h6.2l-5.5-5.3-3.1 3Z" fill="#01579b"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">Flutter</text>
+      </g>
+      <g transform="translate(1200, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><rect x="2" y="2" width="20" height="20" rx="3" fill="#f7df1e"/><path d="M10.5 10.6v5.2c0 1.4-.8 2.2-2.1 2.2-.8 0-1.4-.3-1.9-.9" fill="none" stroke="#111720" stroke-width="1.9" stroke-linecap="round"/><path d="M17.2 11.4c-.3-.6-.9-.9-1.7-.9-1.1 0-1.8.6-1.8 1.4 0 .9.7 1.3 1.9 1.7 1.3.4 2.1 1 2.1 2.2 0 1.3-1 2.2-2.5 2.2-1.1 0-2-.5-2.5-1.3" fill="none" stroke="#111720" stroke-width="1.9" stroke-linecap="round"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">JavaScript</text>
+      </g>
+      <g transform="translate(1320, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><rect x="2" y="2" width="20" height="20" rx="3" fill="#3178c6"/><path d="M6.2 10.7h5.4M8.9 10.7v7.3" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/><path d="M17.4 11.4c-.3-.6-.9-.9-1.7-.9-1.1 0-1.8.6-1.8 1.4 0 .9.7 1.3 1.9 1.7 1.3.4 2.1 1 2.1 2.2 0 1.3-1 2.2-2.5 2.2-1.1 0-2-.5-2.5-1.3" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">TypeScript</text>
+      </g>
+      <g transform="translate(1440, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><path d="M12 2.5c-3.8 0-3.6 1.6-3.6 1.6v2.2h3.7v.8H6.8S3.5 6.8 3.5 10.6s2.9 3.6 2.9 3.6h1.7v-2s-.1-2.5 2.5-2.5h4.1s2.4 0 2.4-2.3V4.8s.4-2.3-5.1-2.3Z" fill="#3776ab"/><circle cx="9.7" cy="4.8" r="0.85" fill="#ffffff"/><path d="M12 21.5c3.8 0 3.6-1.6 3.6-1.6v-2.2h-3.7v-.8h5.3s3.3.3 3.3-3.5-2.9-3.6-2.9-3.6h-1.7v2s.1 2.5-2.5 2.5H9.3s-2.4 0-2.4 2.3v2.6s-.4 2.3 5.1 2.3Z" fill="#ffd43b"/><circle cx="14.3" cy="19.2" r="0.85" fill="#111720"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">Python</text>
+      </g>
+      <g transform="translate(1560, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><path d="M6.4 6.4 13.8 2l5.8 5.8-1.4 10.2-10.2 1.4L2.2 13.6l4.2-7.2Z" fill="#0175c2" opacity="0.28"/><path d="M6.4 6.4 19.6 7.8l-11.6 11.6L6.4 6.4Z" fill="#13b9fd"/><path d="M6.4 6.4 18.2 18H8l-1.6-11.6Z" fill="#0175c2"/><path d="M2.2 13.6 6.4 6.4 8 18l-5.8-4.4Z" fill="#02569b"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">Dart</text>
+      </g>
+      <g transform="translate(1680, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><path d="M4 2.5h16l-1.5 16.5L12 21.5l-6.5-2.5L4 2.5Z" fill="#e34f26"/><path d="M12 4.2h6.3L17.1 17.7 12 19.6V4.2Z" fill="#ef652a"/><path d="M8 7h8l-.3 2.7H8.5l.3 3.2h6.6l-.5 3.9L12 17.8l-2.9-.9-.2-2" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">HTML5</text>
+      </g>
+      <g transform="translate(1800, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><path d="M4 2.5h16l-1.5 16.5L12 21.5l-6.5-2.5L4 2.5Z" fill="#1572b6"/><path d="M12 4.2h6.3L17.1 17.7 12 19.6V4.2Z" fill="#33a9dc"/><path d="M7.6 7h8.8l-.5 3.2H9.3l4.6 1.5-.3 3.7-1.6.7-2.7-.9-.2-1.8" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">CSS3</text>
+      </g>
+      <g transform="translate(1920, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><circle cx="12" cy="12" r="2.2" fill="#61dafb"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" fill="none" stroke="#61dafb" stroke-width="1.45"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)" fill="none" stroke="#61dafb" stroke-width="1.45"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(-60 12 12)" fill="none" stroke="#61dafb" stroke-width="1.45"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">React</text>
+      </g>
+      <g transform="translate(2040, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><path d="M2.8 4.4 12 20.6 21.2 4.4 12 7.2 2.8 4.4Z" fill="#bd34fe" opacity="0.28"/><path d="M2.8 4.4 12 20.6 21.2 4.4 12 7.2 2.8 4.4Z" fill="none" stroke="#646cff" stroke-width="1.5" stroke-linejoin="round"/><path d="M13.2 3.6 9.1 11.4h3.2l-1 5.4 4.5-7.6h-3.1l.5-5.6Z" fill="#ffd62e"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">Vite</text>
+      </g>
+      <g transform="translate(2160, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><path d="M12 6c-2.6 0-4.2 1.3-4.8 3.9 1-1.3 2.1-1.8 3.4-1.5.7.2 1.3.7 1.9 1.3 1 1 2.1 2.1 4.5 2.1 2.6 0 4.2-1.3 4.8-3.9-1 1.3-2.1 1.8-3.4 1.5-.7-.2-1.3-.7-1.9-1.3C15.5 7.1 14.4 6 12 6ZM7.2 12c-2.6 0-4.2 1.3-4.8 3.9 1-1.3 2.1-1.8 3.4-1.5.7.2 1.3.7 1.9 1.3 1 1 2.1 2.1 4.5 2.1 2.6 0 4.2-1.3 4.8-3.9-1 1.3-2.1 1.8-3.4 1.5-.7-.2-1.3-.7-1.9-1.3C10.7 13.1 9.6 12 7.2 12Z" fill="#38bdf8"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">Tailwind CSS</text>
+      </g>
+      <g transform="translate(2280, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><path d="M14.2 2 4 12.2l3.1 3.1L20.4 2h-6.2Z" fill="#54c5f8"/><path d="M14.2 11.2 8.7 16.7 14.2 22h6.2l-5.5-5.3 5.5-5.5h-6.2Z" fill="#29b6f6"/><path d="m11.8 19.7 2.4 2.3h6.2l-5.5-5.3-3.1 3Z" fill="#01579b"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">Flutter</text>
+      </g>
+      </g>
+    </g>
+
+    <!-- Row 2: Mobile/Ext, Backend, AI & Cloud (scrolls right) -->
+    <g transform="translate(34, 164)">
+      <g class="track-right">
+      <g transform="translate(0, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><path d="M4.5 14.5 14.5 4.5l5 5-10 10-5-5Z" fill="none" stroke="#119eff" stroke-width="1.8" stroke-linejoin="round"/><path d="m7.5 11.5 5 5M11.5 7.5l5 5" stroke="#5cc6ff" stroke-width="1.7" stroke-linecap="round"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">Capacitor</text>
+      </g>
+      <g transform="translate(120, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><circle cx="12" cy="12" r="9.2" fill="#34a853"/><path d="M12 2.8a9.2 9.2 0 0 1 8 4.6h-8a4.6 4.6 0 0 0-4 2.3L4 5.2A9.2 9.2 0 0 1 12 2.8Z" fill="#ea4335"/><path d="M20 7.4a9.2 9.2 0 0 1-8 13.8l4-6.9a4.6 4.6 0 0 0 0-4.6L20 7.4Z" fill="#fbbc05"/><circle cx="12" cy="12" r="4.3" fill="#ffffff"/><circle cx="12" cy="12" r="3.4" fill="#4285f4"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">Chrome MV3</text>
+      </g>
+      <g transform="translate(240, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><path d="M12 2.2 20.5 7v10L12 21.8 3.5 17V7L12 2.2Z" fill="none" stroke="#5fa04e" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 15.2V8.8l6 6.4V8.8" fill="none" stroke="#83cd29" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">Node.js</text>
+      </g>
+      <g transform="translate(360, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><text x="12" y="16" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" fill="#e6edf3">ex</text><rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="none" stroke="#c9d1d9" stroke-width="1.35"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">Express</text>
+      </g>
+      <g transform="translate(480, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><circle cx="12" cy="12" r="9.4" fill="#009688"/><path d="M13.3 5 7.4 13h4.3l-1 6 5.9-8h-4.3l1-6Z" fill="#ffffff"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">FastAPI</text>
+      </g>
+      <g transform="translate(600, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><circle cx="12" cy="12" r="9.2" fill="none" stroke="#e6edf3" stroke-width="1.6"/><path d="m14.2 6.8-5 5.4h3.5l-2.9 5 5-5.4h-3.5l2.9-5Z" fill="#e6edf3"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">Socket.IO</text>
+      </g>
+      <g transform="translate(720, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><path d="M6 18.7 8.4 3.4l3.8 7 3.9-4.1 2.1 12.4-6.1 3.4L6 18.7Z" fill="#ffa000"/><path d="M6 18.7 8.4 3.4l3.8 7-6.2 8.3Z" fill="#f57c00"/><path d="m6 18.7 6.1-8.3 6.1 8.3-6.1 3.4L6 18.7Z" fill="#ffca28"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">Firebase</text>
+      </g>
+      <g transform="translate(840, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><rect x="4.6" y="4.6" width="14.8" height="14.8" rx="2.5" transform="rotate(45 12 12)" fill="#f05032"/><circle cx="12" cy="8.5" r="1.45" fill="#ffffff"/><circle cx="12" cy="15.8" r="1.45" fill="#ffffff"/><circle cx="15.6" cy="12.2" r="1.45" fill="#ffffff"/><path d="M12 10v4.3M12 10l2.6 1.4" stroke="#ffffff" stroke-width="1.4"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">Git</text>
+      </g>
+      <g transform="translate(960, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><path d="M12 4 21 19.5H3L12 4Z" fill="#ffffff"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">Vercel</text>
+      </g>
+      <g transform="translate(1080, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><path d="M16.2 4a4.2 4.2 0 0 0-4.2 4.2v.4a3.4 3.4 0 0 1-3.4 3.4H6a2 2 0 0 0-2 2V20h6.4v-4.2a2.2 2.2 0 0 1 2.2-2.2h3.6a4.8 4.8 0 0 0 0-9.6Z" fill="#46e3b7"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">Render</text>
+      </g>
+      <g transform="translate(1200, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><path d="M4.5 14.5 14.5 4.5l5 5-10 10-5-5Z" fill="none" stroke="#119eff" stroke-width="1.8" stroke-linejoin="round"/><path d="m7.5 11.5 5 5M11.5 7.5l5 5" stroke="#5cc6ff" stroke-width="1.7" stroke-linecap="round"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">Capacitor</text>
+      </g>
+      <g transform="translate(1320, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><circle cx="12" cy="12" r="9.2" fill="#34a853"/><path d="M12 2.8a9.2 9.2 0 0 1 8 4.6h-8a4.6 4.6 0 0 0-4 2.3L4 5.2A9.2 9.2 0 0 1 12 2.8Z" fill="#ea4335"/><path d="M20 7.4a9.2 9.2 0 0 1-8 13.8l4-6.9a4.6 4.6 0 0 0 0-4.6L20 7.4Z" fill="#fbbc05"/><circle cx="12" cy="12" r="4.3" fill="#ffffff"/><circle cx="12" cy="12" r="3.4" fill="#4285f4"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">Chrome MV3</text>
+      </g>
+      <g transform="translate(1440, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><path d="M12 2.2 20.5 7v10L12 21.8 3.5 17V7L12 2.2Z" fill="none" stroke="#5fa04e" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 15.2V8.8l6 6.4V8.8" fill="none" stroke="#83cd29" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">Node.js</text>
+      </g>
+      <g transform="translate(1560, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><text x="12" y="16" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" fill="#e6edf3">ex</text><rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="none" stroke="#c9d1d9" stroke-width="1.35"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">Express</text>
+      </g>
+      <g transform="translate(1680, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><circle cx="12" cy="12" r="9.4" fill="#009688"/><path d="M13.3 5 7.4 13h4.3l-1 6 5.9-8h-4.3l1-6Z" fill="#ffffff"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">FastAPI</text>
+      </g>
+      <g transform="translate(1800, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><circle cx="12" cy="12" r="9.2" fill="none" stroke="#e6edf3" stroke-width="1.6"/><path d="m14.2 6.8-5 5.4h3.5l-2.9 5 5-5.4h-3.5l2.9-5Z" fill="#e6edf3"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">Socket.IO</text>
+      </g>
+      <g transform="translate(1920, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><path d="M6 18.7 8.4 3.4l3.8 7 3.9-4.1 2.1 12.4-6.1 3.4L6 18.7Z" fill="#ffa000"/><path d="M6 18.7 8.4 3.4l3.8 7-6.2 8.3Z" fill="#f57c00"/><path d="m6 18.7 6.1-8.3 6.1 8.3-6.1 3.4L6 18.7Z" fill="#ffca28"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">Firebase</text>
+      </g>
+      <g transform="translate(2040, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><rect x="4.6" y="4.6" width="14.8" height="14.8" rx="2.5" transform="rotate(45 12 12)" fill="#f05032"/><circle cx="12" cy="8.5" r="1.45" fill="#ffffff"/><circle cx="12" cy="15.8" r="1.45" fill="#ffffff"/><circle cx="15.6" cy="12.2" r="1.45" fill="#ffffff"/><path d="M12 10v4.3M12 10l2.6 1.4" stroke="#ffffff" stroke-width="1.4"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">Git</text>
+      </g>
+      <g transform="translate(2160, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><path d="M12 4 21 19.5H3L12 4Z" fill="#ffffff"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">Vercel</text>
+      </g>
+      <g transform="translate(2280, 0)">
+        <rect width="104" height="92" rx="14" fill="#161b22" stroke="#28323e" stroke-width="1"/>
+        <g transform="translate(32.2, 16) scale(1.65)"><path d="M16.2 4a4.2 4.2 0 0 0-4.2 4.2v.4a3.4 3.4 0 0 1-3.4 3.4H6a2 2 0 0 0-2 2V20h6.4v-4.2a2.2 2.2 0 0 1 2.2-2.2h3.6a4.8 4.8 0 0 0 0-9.6Z" fill="#46e3b7"/></g>
+        <text x="52" y="75" text-anchor="middle" class="mono" font-size="11" fill="#a8b3c2">Render</text>
+      </g>
+      </g>
+    </g>
+
+    <!-- Smooth #0d1117 left & right fade edges -->
+    <rect x="34" y="42" width="120" height="228" fill="url(#fadeLeft)"/>
+    <rect x="896" y="42" width="120" height="228" fill="url(#fadeRight)"/>
+  </g>
+
+  <!-- Subtle bottom fading cyan hairline accent -->
+  <rect x="120" y="284" width="810" height="1" fill="url(#bottomLine)"/>
+  <circle cx="525" cy="284.5" r="2.2" fill="#79c0ff" class="pulse"/>
+</svg>
