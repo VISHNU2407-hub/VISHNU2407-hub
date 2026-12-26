@@ -13,7 +13,7 @@
   </style>
   <rect width="1050" height="198" fill="#0d1117"/>
   <text x="38" y="32" class="mono" font-size="13.5" font-weight="600"><tspan fill="#8b949e">vishnu@github</tspan><tspan fill="#79c0ff"> ~ </tspan><tspan fill="#3fb950">$</tspan><tspan fill="#e6edf3"> cat leetcode.json</tspan></text>
-  <text x="1012" y="32" text-anchor="end" class="mono" font-size="11.5" fill="#484f58">@vishnu_potteti · synced 2026-12-25</text>
+  <text x="1012" y="32" text-anchor="end" class="mono" font-size="11.5" fill="#484f58">@vishnu_potteti · synced 2026-12-26</text>
 
   <!-- Main card -->
   <rect x="34" y="48" width="982" height="134" rx="14" fill="#101621" stroke="url(#lcBorder)" stroke-width="1.2"/>
@@ -26,8 +26,8 @@
       <path d="M8.8 13.6c1.5 2.4 5.2 2.8 7.2.6" fill="none" stroke="#c9d1d9" stroke-width="1.6" stroke-linecap="round"/>
     </g>
     <text x="28" y="19" class="sans" font-size="14" font-weight="600" fill="#e6edf3">LeetCode Solved</text>
-    <text x="0" y="64" class="sans" font-size="40" font-weight="700" fill="#f8fafc">569</text>
-    <text x="0" y="86" class="mono" font-size="11" fill="#8b949e">Global Rank <tspan fill="#e3b341" font-weight="600">#183,462</tspan></text>
+    <text x="0" y="64" class="sans" font-size="40" font-weight="700" fill="#f8fafc">576</text>
+    <text x="0" y="86" class="mono" font-size="11" fill="#8b949e">Global Rank <tspan fill="#e3b341" font-weight="600">#169,870</tspan></text>
   </g>
 
   <!-- Divider -->
@@ -36,9 +36,9 @@
   <!-- Activity summary column -->
   <g transform="translate(284, 78)">
     <text x="0" y="12" class="mono" font-size="10" fill="#6e7681">MAX STREAK</text>
-    <text x="0" y="34" class="sans" font-size="22" font-weight="700" fill="#3fb950">27d</text>
+    <text x="0" y="34" class="sans" font-size="22" font-weight="700" fill="#3fb950">28d</text>
     <text x="0" y="60" class="mono" font-size="10" fill="#6e7681">ACTIVE DAYS</text>
-    <text x="0" y="82" class="sans" font-size="22" font-weight="700" fill="#79c0ff">110</text>
+    <text x="0" y="82" class="sans" font-size="22" font-weight="700" fill="#79c0ff">111</text>
   </g>
 
   <!-- Difficulty breakdown bar & stats -->
@@ -47,23 +47,23 @@
 
   <rect x="422" y="102" width="556" height="14" rx="7" fill="#182230"/>
   <g clip-path="url(#lcBarClip)">
-    <rect x="422" y="102" width="263.8" height="14" fill="#3fb950"/>
-    <rect x="685.8" y="102" width="258.0" height="14" fill="#e3b341"/>
-    <rect x="943.8" y="102" width="34.2" height="14" fill="#f85149"/>
+    <rect x="422" y="102" width="261.6" height="14" fill="#3fb950"/>
+    <rect x="683.6" y="102" width="259.7" height="14" fill="#e3b341"/>
+    <rect x="943.3" y="102" width="34.8" height="14" fill="#f85149"/>
   </g>
 
   <!-- 3 difficulty readouts -->
   <g transform="translate(422, 148)">
     <circle cx="5" cy="-4" r="4" fill="#3fb950"/>
-    <text x="16" y="0" class="sans" font-size="13" fill="#c9d1d9">Easy <tspan font-weight="700" fill="#f0f6fc">270</tspan></text>
-    <text x="16" y="15" class="mono" font-size="10.5" fill="#6e7681">47.5%</text>
+    <text x="16" y="0" class="sans" font-size="13" fill="#c9d1d9">Easy <tspan font-weight="700" fill="#f0f6fc">271</tspan></text>
+    <text x="16" y="15" class="mono" font-size="10.5" fill="#6e7681">47.0%</text>
 
     <circle cx="205" cy="-4" r="4" fill="#e3b341"/>
-    <text x="216" y="0" class="sans" font-size="13" fill="#c9d1d9">Medium <tspan font-weight="700" fill="#f0f6fc">264</tspan></text>
-    <text x="216" y="15" class="mono" font-size="10.5" fill="#6e7681">46.4%</text>
+    <text x="216" y="0" class="sans" font-size="13" fill="#c9d1d9">Medium <tspan font-weight="700" fill="#f0f6fc">269</tspan></text>
+    <text x="216" y="15" class="mono" font-size="10.5" fill="#6e7681">46.7%</text>
 
     <circle cx="425" cy="-4" r="4" fill="#f85149"/>
-    <text x="436" y="0" class="sans" font-size="13" fill="#c9d1d9">Hard <tspan font-weight="700" fill="#f0f6fc">35</tspan></text>
-    <text x="436" y="15" class="mono" font-size="10.5" fill="#6e7681">6.2%</text>
+    <text x="436" y="0" class="sans" font-size="13" fill="#c9d1d9">Hard <tspan font-weight="700" fill="#f0f6fc">36</tspan></text>
+    <text x="436" y="15" class="mono" font-size="10.5" fill="#6e7681">6.3%</text>
   </g>
 </svg>
