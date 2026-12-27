@@ -2,8 +2,8 @@ name: Refresh GitHub Stats Dashboard
 
 on:
   schedule:
-    # Daily fallback refresh captures activity across all repositories
-    - cron: "0 2 * * *"
+    # Hourly refresh captures activity across all public repositories, stars, followers, and LeetCode
+    - cron: "0 * * * *"
   push:
     branches:
       - main
