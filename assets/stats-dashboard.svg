@@ -190,7 +190,7 @@
     </g>
     <rect x="0.7" y="0.7" width="230.6" height="94.6" rx="13" fill="none" stroke="url(#b_cBlue)" stroke-width="1.3" class="hex-pulse"/>
     <g transform="translate(22, 34) scale(1.15)"><path d="M12 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm0 18a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM12 9v6M6 12h12" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/></g>
-    <text x="66" y="48" class="sans" font-size="29" font-weight="700" fill="#f8fafc">342</text>
+    <text x="66" y="48" class="sans" font-size="29" font-weight="700" fill="#f8fafc">345</text>
     <text x="66" y="70" class="sans" font-size="12.5" fill="#b4c0d4">Total Commits (1y)</text>
   </g>
   <g transform="translate(284, 116)">
@@ -238,7 +238,7 @@
     </g>
     <rect x="0.7" y="0.7" width="230.6" height="94.6" rx="13" fill="none" stroke="url(#b_cAmb)" stroke-width="1.3" class="hex-pulse"/>
     <g transform="translate(22, 34) scale(1.15)"><circle cx="9" cy="8.5" r="3.8" fill="#fbbf24"/><circle cx="16.5" cy="9.5" r="2.8" fill="#f59e0b"/><path d="M2.5 19.5c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6M15.5 19.5c0-2.4 1.6-4.4 4-4.8" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/></g>
-    <text x="66" y="48" class="sans" font-size="29" font-weight="700" fill="#f8fafc">6</text>
+    <text x="66" y="48" class="sans" font-size="29" font-weight="700" fill="#f8fafc">7</text>
     <text x="66" y="70" class="sans" font-size="12.5" fill="#b4c0d4">Followers</text>
   </g>
 
@@ -278,7 +278,7 @@
     </g>
 
     <!-- Footer stats row -->
-    <text x="24" y="206" class="sans" font-size="13" fill="#cbd5e1">Longest Streak: <tspan font-weight="700" fill="#4ade80">15 days</tspan><tspan fill="#475569">   ·   </tspan>Total Contributions (12 mo): <tspan font-weight="700" fill="#38bdf8">429</tspan></text>
+    <text x="24" y="206" class="sans" font-size="13" fill="#cbd5e1">Longest Streak: <tspan font-weight="700" fill="#4ade80">15 days</tspan><tspan fill="#475569">   ·   </tspan>Total Contributions (12 mo): <tspan font-weight="700" fill="#38bdf8">432</tspan></text>
   </g>
 
   <!-- 4. Bottom 2-Column Row: Top Languages Donut + Real GitHub Achievements -->
@@ -289,22 +289,22 @@
     <text x="50" y="33" class="sans" font-size="16" font-weight="700" fill="#f8fafc">Top Languages</text>
     <text x="456" y="32" text-anchor="end" class="mono" font-size="10.5" fill="#60a5fa">84 repos</text>
     <g class="donut-pulse">
-  <path d="M 136.00 58.00 A 70 70 0 0 1 187.13 175.81 L 169.60 159.42 A 46 46 0 0 0 136.00 82.00 Z" fill="#3b82f6"/>
-  <path d="M 186.12 176.87 A 70 70 0 0 1 102.02 189.20 L 113.67 168.22 A 46 46 0 0 0 168.93 160.12 Z" fill="#14b8a6"/>
-  <path d="M 100.75 188.47 A 70 70 0 0 1 66.07 131.22 L 90.05 130.12 A 46 46 0 0 0 112.83 167.74 Z" fill="#38bdf8"/>
-  <path d="M 66.02 129.76 A 70 70 0 0 1 76.82 90.62 L 97.11 103.43 A 46 46 0 0 0 90.01 129.16 Z" fill="#f97316"/>
-  <path d="M 77.61 89.38 A 70 70 0 0 1 107.66 63.99 L 117.38 85.94 A 46 46 0 0 0 97.63 102.62 Z" fill="#a855f7"/>
+  <path d="M 136.00 58.00 A 70 70 0 0 1 183.70 179.23 L 167.35 161.66 A 46 46 0 0 0 136.00 82.00 Z" fill="#3b82f6"/>
+  <path d="M 182.62 180.22 A 70 70 0 0 1 100.49 188.33 L 112.67 167.64 A 46 46 0 0 0 166.64 162.31 Z" fill="#14b8a6"/>
+  <path d="M 99.24 187.57 A 70 70 0 0 1 66.15 132.54 L 90.10 130.98 A 46 46 0 0 0 111.84 167.15 Z" fill="#38bdf8"/>
+  <path d="M 66.07 131.08 A 70 70 0 0 1 76.58 90.99 L 96.96 103.68 A 46 46 0 0 0 90.04 130.02 Z" fill="#f97316"/>
+  <path d="M 77.37 89.75 A 70 70 0 0 1 107.66 63.99 L 117.38 85.94 A 46 46 0 0 0 97.47 102.87 Z" fill="#a855f7"/>
   <path d="M 109.01 63.41 A 70 70 0 0 1 117.60 60.46 L 123.91 83.62 A 46 46 0 0 0 118.26 85.56 Z" fill="#facc15"/>
   <path d="M 119.02 60.09 A 70 70 0 0 1 134.53 58.02 L 135.04 82.01 A 46 46 0 0 0 124.84 83.37 Z" fill="#64748b"/>
     </g>
     <circle cx="136" cy="128" r="44" fill="#0c1221"/>
     <text x="136" y="126" text-anchor="middle" class="mono" font-size="11" fill="#94a3b8">CODE</text>
     <text x="136" y="140" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#e2e8f0">SHARE</text>
-  <g class="legend-in" style="animation-delay:0.40s"><circle cx="244" cy="55" r="4.6" fill="#3b82f6"/><text x="258" y="59" class="sans" font-size="12.5" fill="#e2e8f0">JavaScript</text><text x="454" y="59" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#cbd5e1">37.3%</text></g>
-  <g class="legend-in" style="animation-delay:0.50s"><circle cx="244" cy="75" r="4.6" fill="#14b8a6"/><text x="258" y="79" class="sans" font-size="12.5" fill="#e2e8f0">Dart</text><text x="454" y="79" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#cbd5e1">21.1%</text></g>
-  <g class="legend-in" style="animation-delay:0.60s"><circle cx="244" cy="95" r="4.6" fill="#38bdf8"/><text x="258" y="99" class="sans" font-size="12.5" fill="#e2e8f0">TypeScript</text><text x="454" y="99" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#cbd5e1">16.2%</text></g>
-  <g class="legend-in" style="animation-delay:0.70s"><circle cx="244" cy="115" r="4.6" fill="#f97316"/><text x="258" y="119" class="sans" font-size="12.5" fill="#e2e8f0">HTML</text><text x="454" y="119" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#cbd5e1">9.7%</text></g>
-  <g class="legend-in" style="animation-delay:0.80s"><circle cx="244" cy="135" r="4.6" fill="#a855f7"/><text x="258" y="139" class="sans" font-size="12.5" fill="#e2e8f0">CSS</text><text x="454" y="139" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#cbd5e1">9.4%</text></g>
+  <g class="legend-in" style="animation-delay:0.40s"><circle cx="244" cy="55" r="4.6" fill="#3b82f6"/><text x="258" y="59" class="sans" font-size="12.5" fill="#e2e8f0">JavaScript</text><text x="454" y="59" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#cbd5e1">38.4%</text></g>
+  <g class="legend-in" style="animation-delay:0.50s"><circle cx="244" cy="75" r="4.6" fill="#14b8a6"/><text x="258" y="79" class="sans" font-size="12.5" fill="#e2e8f0">Dart</text><text x="454" y="79" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#cbd5e1">20.4%</text></g>
+  <g class="legend-in" style="animation-delay:0.60s"><circle cx="244" cy="95" r="4.6" fill="#38bdf8"/><text x="258" y="99" class="sans" font-size="12.5" fill="#e2e8f0">TypeScript</text><text x="454" y="99" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#cbd5e1">15.5%</text></g>
+  <g class="legend-in" style="animation-delay:0.70s"><circle cx="244" cy="115" r="4.6" fill="#f97316"/><text x="258" y="119" class="sans" font-size="12.5" fill="#e2e8f0">HTML</text><text x="454" y="119" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#cbd5e1">9.9%</text></g>
+  <g class="legend-in" style="animation-delay:0.80s"><circle cx="244" cy="135" r="4.6" fill="#a855f7"/><text x="258" y="139" class="sans" font-size="12.5" fill="#e2e8f0">CSS</text><text x="454" y="139" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#cbd5e1">9.5%</text></g>
   <g class="legend-in" style="animation-delay:0.90s"><circle cx="244" cy="155" r="4.6" fill="#facc15"/><text x="258" y="159" class="sans" font-size="12.5" fill="#e2e8f0">Python</text><text x="454" y="159" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#cbd5e1">2.4%</text></g>
   <g class="legend-in" style="animation-delay:1.00s"><circle cx="244" cy="175" r="4.6" fill="#64748b"/><text x="258" y="179" class="sans" font-size="12.5" fill="#e2e8f0">Others</text><text x="454" y="179" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#cbd5e1">3.9%</text></g>
 
