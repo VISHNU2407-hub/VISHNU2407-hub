@@ -26,8 +26,8 @@
       <path d="M8.8 13.6c1.5 2.4 5.2 2.8 7.2.6" fill="none" stroke="#c9d1d9" stroke-width="1.6" stroke-linecap="round"/>
     </g>
     <text x="28" y="19" class="sans" font-size="14" font-weight="600" fill="#e6edf3">LeetCode Solved</text>
-    <text x="0" y="64" class="sans" font-size="40" font-weight="700" fill="#f8fafc">645</text>
-    <text x="0" y="86" class="mono" font-size="11" fill="#8b949e">Global Rank <tspan fill="#e3b341" font-weight="600">#132,988</tspan></text>
+    <text x="0" y="64" class="sans" font-size="40" font-weight="700" fill="#f8fafc">648</text>
+    <text x="0" y="86" class="mono" font-size="11" fill="#8b949e">Global Rank <tspan fill="#e3b341" font-weight="600">#127,614</tspan></text>
   </g>
 
   <!-- Divider -->
@@ -47,23 +47,23 @@
 
   <rect x="422" y="102" width="556" height="14" rx="7" fill="#182230"/>
   <g clip-path="url(#lcBarClip)">
-    <rect x="422" y="102" width="248.3" height="14" fill="#3fb950"/>
-    <rect x="670.3" y="102" width="270.7" height="14" fill="#e3b341"/>
-    <rect x="940.9" y="102" width="37.1" height="14" fill="#f85149"/>
+    <rect x="422" y="102" width="248.0" height="14" fill="#3fb950"/>
+    <rect x="670.0" y="102" width="271.1" height="14" fill="#e3b341"/>
+    <rect x="941.1" y="102" width="36.9" height="14" fill="#f85149"/>
   </g>
 
   <!-- 3 difficulty readouts -->
   <g transform="translate(422, 148)">
     <circle cx="5" cy="-4" r="4" fill="#3fb950"/>
-    <text x="16" y="0" class="sans" font-size="13" fill="#c9d1d9">Easy <tspan font-weight="700" fill="#f0f6fc">288</tspan></text>
-    <text x="16" y="15" class="mono" font-size="10.5" fill="#6e7681">44.7%</text>
+    <text x="16" y="0" class="sans" font-size="13" fill="#c9d1d9">Easy <tspan font-weight="700" fill="#f0f6fc">289</tspan></text>
+    <text x="16" y="15" class="mono" font-size="10.5" fill="#6e7681">44.6%</text>
 
     <circle cx="205" cy="-4" r="4" fill="#e3b341"/>
-    <text x="216" y="0" class="sans" font-size="13" fill="#c9d1d9">Medium <tspan font-weight="700" fill="#f0f6fc">314</tspan></text>
-    <text x="216" y="15" class="mono" font-size="10.5" fill="#6e7681">48.7%</text>
+    <text x="216" y="0" class="sans" font-size="13" fill="#c9d1d9">Medium <tspan font-weight="700" fill="#f0f6fc">316</tspan></text>
+    <text x="216" y="15" class="mono" font-size="10.5" fill="#6e7681">48.8%</text>
 
     <circle cx="425" cy="-4" r="4" fill="#f85149"/>
     <text x="436" y="0" class="sans" font-size="13" fill="#c9d1d9">Hard <tspan font-weight="700" fill="#f0f6fc">43</tspan></text>
-    <text x="436" y="15" class="mono" font-size="10.5" fill="#6e7681">6.7%</text>
+    <text x="436" y="15" class="mono" font-size="10.5" fill="#6e7681">6.6%</text>
   </g>
 </svg>
