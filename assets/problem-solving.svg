@@ -26,7 +26,7 @@
       <path d="M8.8 13.6c1.5 2.4 5.2 2.8 7.2.6" fill="none" stroke="#c9d1d9" stroke-width="1.6" stroke-linecap="round"/>
     </g>
     <text x="28" y="19" class="sans" font-size="14" font-weight="600" fill="#e6edf3">LeetCode Solved</text>
-    <text x="0" y="64" class="sans" font-size="40" font-weight="700" fill="#f8fafc">640</text>
+    <text x="0" y="64" class="sans" font-size="40" font-weight="700" fill="#f8fafc">645</text>
     <text x="0" y="86" class="mono" font-size="11" fill="#8b949e">Global Rank <tspan fill="#e3b341" font-weight="600">#132,988</tspan></text>
   </g>
 
@@ -36,9 +36,9 @@
   <!-- Activity summary column -->
   <g transform="translate(284, 78)">
     <text x="0" y="12" class="mono" font-size="10" fill="#6e7681">MAX STREAK</text>
-    <text x="0" y="34" class="sans" font-size="22" font-weight="700" fill="#3fb950">34d</text>
+    <text x="0" y="34" class="sans" font-size="22" font-weight="700" fill="#3fb950">35d</text>
     <text x="0" y="60" class="mono" font-size="10" fill="#6e7681">ACTIVE DAYS</text>
-    <text x="0" y="82" class="sans" font-size="22" font-weight="700" fill="#79c0ff">117</text>
+    <text x="0" y="82" class="sans" font-size="22" font-weight="700" fill="#79c0ff">118</text>
   </g>
 
   <!-- Difficulty breakdown bar & stats -->
@@ -47,23 +47,23 @@
 
   <rect x="422" y="102" width="556" height="14" rx="7" fill="#182230"/>
   <g clip-path="url(#lcBarClip)">
-    <rect x="422" y="102" width="249.3" height="14" fill="#3fb950"/>
-    <rect x="671.3" y="102" width="270.2" height="14" fill="#e3b341"/>
-    <rect x="941.5" y="102" width="36.5" height="14" fill="#f85149"/>
+    <rect x="422" y="102" width="248.3" height="14" fill="#3fb950"/>
+    <rect x="670.3" y="102" width="270.7" height="14" fill="#e3b341"/>
+    <rect x="940.9" y="102" width="37.1" height="14" fill="#f85149"/>
   </g>
 
   <!-- 3 difficulty readouts -->
   <g transform="translate(422, 148)">
     <circle cx="5" cy="-4" r="4" fill="#3fb950"/>
-    <text x="16" y="0" class="sans" font-size="13" fill="#c9d1d9">Easy <tspan font-weight="700" fill="#f0f6fc">287</tspan></text>
-    <text x="16" y="15" class="mono" font-size="10.5" fill="#6e7681">44.8%</text>
+    <text x="16" y="0" class="sans" font-size="13" fill="#c9d1d9">Easy <tspan font-weight="700" fill="#f0f6fc">288</tspan></text>
+    <text x="16" y="15" class="mono" font-size="10.5" fill="#6e7681">44.7%</text>
 
     <circle cx="205" cy="-4" r="4" fill="#e3b341"/>
-    <text x="216" y="0" class="sans" font-size="13" fill="#c9d1d9">Medium <tspan font-weight="700" fill="#f0f6fc">311</tspan></text>
-    <text x="216" y="15" class="mono" font-size="10.5" fill="#6e7681">48.6%</text>
+    <text x="216" y="0" class="sans" font-size="13" fill="#c9d1d9">Medium <tspan font-weight="700" fill="#f0f6fc">314</tspan></text>
+    <text x="216" y="15" class="mono" font-size="10.5" fill="#6e7681">48.7%</text>
 
     <circle cx="425" cy="-4" r="4" fill="#f85149"/>
-    <text x="436" y="0" class="sans" font-size="13" fill="#c9d1d9">Hard <tspan font-weight="700" fill="#f0f6fc">42</tspan></text>
-    <text x="436" y="15" class="mono" font-size="10.5" fill="#6e7681">6.6%</text>
+    <text x="436" y="0" class="sans" font-size="13" fill="#c9d1d9">Hard <tspan font-weight="700" fill="#f0f6fc">43</tspan></text>
+    <text x="436" y="15" class="mono" font-size="10.5" fill="#6e7681">6.7%</text>
   </g>
 </svg>
